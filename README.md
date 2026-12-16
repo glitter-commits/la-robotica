@@ -8,7 +8,7 @@ Plan Page: [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f11
 
 ## Town layout
 
-- **Dirk's workshop** has a **media wing** off it. Joe works in its library, and Kojima and Tarantino share a film set and editing room there.
+- **Dirk's workshop** has a **media wing** off it. Joe works in its library, and Kojima and Rue Bennett share a film set and editing room there. Rue Bennett is Kimi's creative director (she took over from Tarantino) and codes for Kimi too.
 - **Nyx's witchy coding den** branches off the media wing.
 - **The town hall** has Elle and GLaDOS, with Moira in the records room.
 - **The music complex** has Bon's records room, the sesh & rap den and deadmau5's studio.
