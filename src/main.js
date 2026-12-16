@@ -37,7 +37,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setSize(window.innerWidth, window.innerHeight)
 app.appendChild(renderer.domElement)
 
-const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 90)
+const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 220)
 const scene = new Scene()
 const town = createTown(scene)
 const cycle = createCycle({ ...town, renderer })
@@ -89,7 +89,25 @@ const view = {
   moveTo(x, z) {
     player.group.position.set(x, 0, z)
   },
+  face(yaw) {
+    player.face(yaw)
+  },
+  lookFrom(px, py, pz, lx, ly, lz) {
+    cameraHold = { px, py, pz, lx, ly, lz }
+  },
+  releaseCamera() {
+    cameraHold = null
+  },
+  people() {
+    return npcs.map((npc) => ({
+      id: npc.resident.id,
+      name: npc.resident.name,
+      x: npc.x,
+      z: npc.z,
+    }))
+  },
 }
+let cameraHold = null
 window.__larobotica = view
 
 function nearestNpc() {
@@ -172,7 +190,13 @@ function frame(now) {
       radius: 0.45,
     })
   }
-  follow.update(dt, player.group.position, player.yaw, town.obstacles)
+  if (town.animate) town.animate(dt)
+  if (cameraHold) {
+    camera.position.set(cameraHold.px, cameraHold.py, cameraHold.pz)
+    camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)
+  } else {
+    follow.update(dt, player.group.position, player.yaw, town.obstacles)
+  }
 
   if (near) {
     status.textContent = `${near.resident.name} · ${near.resident.job}`

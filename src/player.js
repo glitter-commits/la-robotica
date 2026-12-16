@@ -8,11 +8,20 @@ import {
   Vector3,
 } from 'three'
 import { moveWithCollision } from './collision.js'
+import { WORLD_LIMIT } from './places.js'
 
 const WALK_SPEED = 1.85
 const RUN_SPEED = 4.35
 const FADE_SECONDS = 0.22
 const wish = new Vector3()
+
+export function cameraRelativeWish(cameraYaw, inputX, inputZ, target) {
+  const forwardX = Math.sin(cameraYaw)
+  const forwardZ = Math.cos(cameraYaw)
+  const rightX = -Math.cos(cameraYaw)
+  const rightZ = Math.sin(cameraYaw)
+  return target.set(rightX * inputX + forwardX * inputZ, 0, rightZ * inputX + forwardZ * inputZ)
+}
 
 const CLIP_ORDER = ['wave', 'run', 'walk', 'idle']
 
@@ -45,7 +54,7 @@ export function createPlayer(scene) {
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = 0.025
   group.add(shadow)
-  group.position.set(0, 0, -0.4)
+  group.position.set(0, 0, -5)
   scene.add(group)
 
   const actions = new Map()
@@ -87,11 +96,7 @@ export function createPlayer(scene) {
   }
 
   function update(dt, input, cameraYaw, boxes, circles) {
-    const forwardX = Math.sin(cameraYaw)
-    const forwardZ = Math.cos(cameraYaw)
-    const rightX = Math.cos(cameraYaw)
-    const rightZ = -Math.sin(cameraYaw)
-    wish.set(rightX * input.x + forwardX * input.z, 0, rightZ * input.x + forwardZ * input.z)
+    cameraRelativeWish(cameraYaw, input.x, input.z, wish)
     const length = wish.length()
     const moving = length > 0.12
     let moved = false
@@ -109,7 +114,7 @@ export function createPlayer(scene) {
         0.38,
         boxes,
         circles,
-        19,
+        WORLD_LIMIT,
       )
       group.position.x = next.x
       group.position.z = next.z
@@ -120,10 +125,16 @@ export function createPlayer(scene) {
     if (mixer) mixer.update(dt)
   }
 
+  function face(nextYaw) {
+    yaw = nextYaw
+    group.rotation.y = yaw
+  }
+
   return {
     group,
     setModel,
     update,
+    face,
     get yaw() {
       return yaw
     },

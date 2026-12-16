@@ -13,6 +13,11 @@ function axis(negative, positive) {
   return (positive ? 1 : 0) - (negative ? 1 : 0)
 }
 
+export function axesFromStick(nx, ny) {
+  if (Math.hypot(nx, ny) < 0.18) return { x: 0, z: 0 }
+  return { x: nx, z: -ny }
+}
+
 export function createInput() {
   const pressed = new Set()
   const touch = {
@@ -85,13 +90,9 @@ export function createInput() {
       knob.style.transform = `translate(${knobX}px, ${knobY}px)`
       const nx = knobX / maxRadius
       const ny = knobY / maxRadius
-      if (Math.hypot(nx, ny) < 0.18) {
-        touch.x = 0
-        touch.z = 0
-      } else {
-        touch.x = nx
-        touch.z = -ny
-      }
+      const axes = axesFromStick(nx, ny)
+      touch.x = axes.x
+      touch.z = axes.z
       touch.active = true
     }
 

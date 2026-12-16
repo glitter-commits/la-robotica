@@ -10,7 +10,9 @@ import {
 import { moveWithCollision } from './collision.js'
 import { tickGesture } from './gestures.js'
 import { makeLabel } from './labels.js'
-import { createPlaceholder, relaxHorizontalArms } from './residents.js'
+import { WORLD_LIMIT } from './places.js'
+import { createPlaceholder } from './residents.js'
+import { calmSkirtSprings, poseRelaxedArms, relaxHorizontalArms, settleSprings, stepVrm } from './vrm-pose.js'
 
 const discGeo = new CircleGeometry(0.42, 14)
 const discMat = new MeshBasicMaterial({
@@ -38,9 +40,10 @@ export function createNpc(scene, resident, loaded) {
   const actions = new Map()
 
   if (loaded) {
-    if (!loaded.animations?.length) relaxHorizontalArms(loaded.scene)
     bob.add(loaded.scene)
     vrm = loaded.vrm
+    if (vrm) calmSkirtSprings(vrm)
+    else if (!loaded.animations?.length) relaxHorizontalArms(loaded.scene)
     if (loaded.animations?.length) {
       mixer = new AnimationMixer(loaded.scene)
       for (const clip of loaded.animations) {
@@ -67,6 +70,10 @@ export function createNpc(scene, resident, loaded) {
   root.position.set(resident.position[0], 0, resident.position[2])
   root.rotation.y = resident.facing
   scene.add(root)
+  if (vrm) {
+    poseRelaxedArms(vrm, 0)
+    settleSprings(vrm)
+  }
 
   const points = [
     new Vector3(resident.position[0], 0, resident.position[2]),
@@ -118,7 +125,7 @@ export function createNpc(scene, resident, loaded) {
           0.32,
           obstacles,
           avoid,
-          19,
+          WORLD_LIMIT,
         )
         root.position.x = next.x
         root.position.z = next.z
@@ -132,7 +139,7 @@ export function createNpc(scene, resident, loaded) {
       play(mode === 'walk' && actions.has('walk') ? 'walk' : 'idle')
       mixer.update(dt)
     }
-    if (vrm) vrm.update(dt)
+    if (vrm) stepVrm(vrm, dt, time)
     circle.x = root.position.x
     circle.z = root.position.z
   }

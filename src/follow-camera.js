@@ -20,15 +20,15 @@ export function createFollowCamera(camera) {
       state.yaw += delta * (1 - Math.exp(-2.6 * dt))
     }
 
-    const distance = 5.4
-    const height = 2.45
+    const distance = 6.8
+    const height = 3.15
     desired.set(
       target.x - Math.sin(state.yaw) * distance,
       target.y + height,
       target.z - Math.cos(state.yaw) * distance,
     )
 
-    lookAt.set(target.x, target.y + 1.2, target.z)
+    lookAt.set(target.x, target.y + 1.4, target.z)
     let scale = 1
     for (let step = 0; step < 6; step += 1) {
       const x = MathUtils.lerp(lookAt.x, desired.x, scale)
