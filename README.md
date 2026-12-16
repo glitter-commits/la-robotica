@@ -33,9 +33,26 @@ One file per resident goes in `models/residents/`.
 | --- | --- |
 | `docs/plan.md` | The LaRobotica plan and decision log |
 | `docs/reference-sheets/` | 3D modelling reference sheets: cover, one per resident, the 18-page PDF, and Nyx renders |
+| `models/residents/nova-kandy.glb` | Nova Kandy, rigged, with idle, walk, run and wave |
 | `models/residents/ruby-da-cherry.glb` | Ruby da Cherry, scaled, decimated and rigged |
 | `models/residents/nyx.vrm` | Nyx. Made by Kimi (Nova) |
+| `index.html`, `src/` | Plum-night town viewer (Vite and Three.js) |
 | `art/tripo-refs/` | Tripo-ready front reference images |
 | `art/ruby-renders/` | Ruby da Cherry renders: front, side, back and test pose |
 
 Nyx's model is credited: **Made by Kimi (Nova)**.
+
+## Run the town locally
+
+The viewer is a static site. It needs Node.js 20 or newer. There are no API keys and no paid services.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL Vite prints, usually http://127.0.0.1:5173. Nova Kandy stands in a placeholder town. WASD or the arrow keys walk her, Shift runs, and E waves. The camera follows behind her. On a phone, a stick, Run, and Wave appear on screen.
+
+`npm run build` writes the static site to `dist/`. `npm run preview` serves that build.
+
+Resident models load from `models/residents/<id>.glb` (1 metre per unit, origin between the feet, facing +Z). To add someone, drop in their GLB under that name and add a placement in `src/residents.js`. A missing or broken file falls back to a simple stand-in. Nova Kandy is the character Kimi controls. Her clips are idle, walk, run and wave.
