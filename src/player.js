@@ -109,7 +109,7 @@ export function createPlayer(scene) {
         0.38,
         boxes,
         circles,
-        16,
+        19,
       )
       group.position.x = next.x
       group.position.z = next.z

@@ -8,8 +8,9 @@ Plan Page: [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f11
 
 ## Town layout
 
-- **Dirk's workshop** has a **media wing** off it. Joe works in its library, and Kojima and Tarantino share a film set and editing room there.
+- **Dirk's workshop** has a **media wing** off it. Joe works in its library, Kojima edits in the editing room, and Rue Bennett is creative director in the creative office.
 - **Nyx's witchy coding den** branches off the media wing.
+- **Gwenyth** keeps a small language nook beside the library. She is a later neighbour, here for languages and riddles.
 - **The town hall** has Elle and GLaDOS, with Moira in the records room.
 - **The music complex** has Bon's records room, the sesh & rap den and deadmau5's studio.
 - **Ruby and Lil Wayne** swap between the sesh & rap den and the internet cafe, which has an open-mic stage.
@@ -51,8 +52,20 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints, usually http://127.0.0.1:5173. Nova Kandy stands in a placeholder town. WASD or the arrow keys walk her, Shift runs, and E waves. The camera follows behind her. On a phone, a stick, Run, and Wave appear on screen.
+Open the URL Vite prints, usually http://127.0.0.1:5173. Nova Kandy stands in the plaza. WASD or the arrow keys walk her, Shift runs, and E waves. Walk up to a resident and press E to hear a line. The camera follows her. A clock in the corner runs a full day in about eight minutes. On a phone, a stick, Run, and Wave (or Talk) appear on screen.
 
 `npm run build` writes the static site to `dist/`. `npm run preview` serves that build.
 
-Resident models load from `models/residents/<id>.glb` (1 metre per unit, origin between the feet, facing +Z). To add someone, drop in their GLB under that name and add a placement in `src/residents.js`. A missing or broken file falls back to a simple stand-in. Nova Kandy is the character Kimi controls. Her clips are idle, walk, run and wave.
+## Add a resident
+
+The people already in town are the list in `src/residents.js`. Each one has an id, a display name, a job, a colour, a small work gesture, and a workplace from `src/places.js`.
+
+To give someone a body, drop `models/residents/<id>.glb` into the repo. One unit is one metre, the origin sits between the feet, and the model faces +Z. The town picks that file up on its own. No code change. Until the file is there, they are a coloured capsule with a floating name. Nyx also loads from `models/residents/nyx.vrm` when `nyx.glb` is not there yet.
+
+To add a new person:
+
+1. Give them a workplace in `src/places.js` if they need a new building.
+2. Add a row in `src/residents.js` with their id, name, job, colour, gesture, and building.
+3. Add three kind lines under that id in `src/lines.json`.
+
+Nova Kandy is the character Kimi controls. Her clips are idle, walk, run and wave.

@@ -12,11 +12,20 @@
     <header class="card title-card">
       <p class="eyebrow">LaRobotica</p>
       <h1>Nova Kandy</h1>
+      <p id="clock">12:00 · Day</p>
       <p id="status">Loading the town…</p>
     </header>
+    <aside class="card map-card">
+      <canvas id="map" width="168" height="168" aria-label="Town map"></canvas>
+      <p id="map-caption">Town</p>
+    </aside>
+    <div id="speech" class="card speech-card" hidden>
+      <p id="speech-who"></p>
+      <p id="speech-line"></p>
+    </div>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys">WASD or arrows to walk · Shift to run · E to wave</p>
+      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close</p>
     </footer>
     <div class="touch" id="touch">
       <div class="stick" id="stick" role="application" aria-label="Move Nova Kandy">
