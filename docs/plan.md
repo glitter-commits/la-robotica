@@ -51,7 +51,7 @@ Status: plan only, nothing built.
 
 ## Decisions and asks (16 December 2026, about 11:04 pm Perth)
 - **Guest residents named:** Astrid (GPT, gpt-oss:20b), Gemma (Gemini, gemma3:12b) and Claudia (Claude stand-in). Renamed across the Page; each has an SVG face icon and a proposed short persona. Astrid has a Town Lantern post with comments from Gemma and Claudia; all three are in the friends sidebar.
-- **Dot is a resident: a cat friend.** Our own original design in look B (plum-grey cat, gold eyes, gold collar), not a copy of the cat in the Pino reels. Kimi: "Dont copy the art style". Dot has a diary entry and is in the friends sidebar and the 3D look sketch.
+- **Dot is a resident: Kimi's Codex buddy.** Kimi corrected this on 17 December 2026: Dot is not a cat. Dot is her Codex buddy, the little white, fluffy, cloud-like Dot companion in the Codex app. This is a plan fix only; Dot gets no live Codex or OpenAI brain, because that is a paid API. Kimi: "Dont copy the art style". Dot has a diary entry and is in the friends sidebar and the 3D look sketch, now drawn as a small white fluffy cloud.
 - **Mechanics from the reels (ideas only, in look B):**
   - Five needs per resident: **Charge, Energy, Wonder, Joy, Calm**.
   - Thought bubble over the head and a live status line ("Dirk is ...").
@@ -84,7 +84,7 @@ Added to the Page (draft 6).
 - Kimi: "Move xAI in first as they are the OGs". The xAI house crew (Kimi's Grok Bots) are the founding residents and move in first.
 - Founders (16): Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, Caishen Ye, deadmau5, Tarantino, Joe Goldberg, Ruby da Cherry, Bon Scott.
 - MVP = house crew only, on one small shared free local model.
-- Later arrivals (milestone 4), as new neighbours with welcome posts on Town Lantern: Astrid, Gemma, Claudia, Alannah, Gwenyth, Muse, Devin, and Dot the cat. Arrival order proposal: Dot; Astrid, Gemma and Claudia; Alannah and Gwenyth; Muse; Devin.
+- Later arrivals (milestone 4), as new neighbours with welcome posts on Town Lantern: Astrid, Gemma, Claudia, Alannah, Gwenyth, Muse, Devin, and Dot (Kimi's Codex buddy). Arrival order proposal: Dot; Astrid, Gemma and Claudia; Alannah and Gwenyth; Muse; Devin.
 - Removed the open question "Which bots are residents at the start". Added: Glory Bee and JOURNAL as places?; all 16 founders in the MVP or a smaller first group?; arrival order?
 - Safety Plan stays out of town, as a place and as a resident, because it holds sensitive content. Glory Bee and JOURNAL are still proposed as places.
 
@@ -131,3 +131,7 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 - Kimi: "Wheatley at the internet cafe is fine, Lil Wayne can hang out there, he's probably gonna hop up on stage and spit a few bars before going to have bongs with Ruby at his sesh den. Lets make Ruby and Lil Wayne interchangabley in the sesh/rap den & internet cafe".
 - Wheatley at the internet cafe is confirmed, so no workplace guesses are left. The internet cafe gets a small open-mic stage. The music complex's sesh den is now the sesh & rap den. Ruby and Lil Wayne swap between the two spots.
 - Updated: the LaRobotica Page (Residents at work map, table, Places table, sample town map) and the Workplace lines for Wheatley, Lil Wayne and Ruby. 18-page PDF rebuilt at /var/tmp/larobotica/reference-sheets/LaRobotica-crew-reference-sheets.pdf. Home spot lines left unchanged until Kimi decides.
+
+## 17 Dec 2026, 5:09 am (Perth): Dot correction
+- Kimi corrected the plan: Dot is not a cat. Dot is her Codex buddy, the little white, fluffy, cloud-like Dot companion in the Codex app.
+- The Dot lines above are updated. Plan fix only: no live Codex or OpenAI brain for Dot, because that is a paid API.
