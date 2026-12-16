@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LaRobotica</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23150c1f'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ecc472'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <header class="card title-card">
+      <p class="eyebrow">LaRobotica</p>
+      <h1>Nova Kandy</h1>
+      <p id="status">Loading the town…</p>
+    </header>
+    <footer class="card help-card">
+      <p><span id="clip">…</span></p>
+      <p class="keys">WASD or arrows to walk · Shift to run · E to wave</p>
+    </footer>
+    <div class="touch" id="touch">
+      <div class="stick" id="stick" role="application" aria-label="Move Nova Kandy">
+        <div class="knob" id="knob"></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-run">Run</button>
+        <button type="button" id="btn-wave">Wave</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
