@@ -1,0 +1,204 @@
+import {
+  ACESFilmicToneMapping,
+  DoubleSide,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  RingGeometry,
+  Scene,
+  SRGBColorSpace,
+  WebGLRenderer,
+} from 'three'
+import { createCycle } from './cycle.js'
+import { createFollowCamera } from './follow-camera.js'
+import { createInput } from './input.js'
+import { createMinimap } from './minimap.js'
+import { createNpc } from './npc.js'
+import { createPlayer } from './player.js'
+import lines from './lines.json'
+import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, residents } from './residents.js'
+import { createTown } from './town.js'
+
+const app = document.querySelector('#app')
+const status = document.querySelector('#status')
+const clipLabel = document.querySelector('#clip')
+const clockLabel = document.querySelector('#clock')
+const speech = document.querySelector('#speech')
+const speechWho = document.querySelector('#speech-who')
+const speechLine = document.querySelector('#speech-line')
+const mapCaption = document.querySelector('#map-caption')
+const talkButton = document.querySelector('#btn-wave')
+
+const renderer = new WebGLRenderer({ antialias: true })
+renderer.outputColorSpace = SRGBColorSpace
+renderer.toneMapping = ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.05
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+renderer.setSize(window.innerWidth, window.innerHeight)
+app.appendChild(renderer.domElement)
+
+const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 90)
+const scene = new Scene()
+const town = createTown(scene)
+const cycle = createCycle({ ...town, renderer })
+const player = createPlayer(scene)
+const follow = createFollowCamera(camera)
+const input = createInput()
+input.attachTouch(
+  document.querySelector('#stick'),
+  document.querySelector('#knob'),
+  document.querySelector('#btn-run'),
+  talkButton,
+)
+
+const focusRing = new Mesh(
+  new RingGeometry(0.48, 0.6, 24),
+  new MeshBasicMaterial({ color: 0xecc472, side: DoubleSide }),
+)
+focusRing.rotation.x = -Math.PI / 2
+focusRing.position.y = 0.04
+focusRing.visible = false
+scene.add(focusRing)
+
+const npcs = []
+const minimap = createMinimap(document.querySelector('#map'), residents)
+let speechTimer = 0
+let speechId = null
+let speechIndex = 0
+
+const view = {
+  ruby: false,
+  nyx: false,
+  count: 0,
+  clips: [],
+  get clip() {
+    return player.clipName
+  },
+  get x() {
+    return player.group.position.x
+  },
+  get z() {
+    return player.group.position.z
+  },
+  get yaw() {
+    return player.yaw
+  },
+  setCycle(t) {
+    return cycle.setTime(t)
+  },
+  moveTo(x, z) {
+    player.group.position.set(x, 0, z)
+  },
+}
+window.__larobotica = view
+
+function nearestNpc() {
+  let best = null
+  let bestDistance = TALK_RADIUS
+  for (const npc of npcs) {
+    const distance = Math.hypot(npc.x - player.group.position.x, npc.z - player.group.position.z)
+    if (distance < bestDistance) {
+      best = npc
+      bestDistance = distance
+    }
+  }
+  return best
+}
+
+function showSpeech(npc) {
+  const set = lines[npc.resident.id]
+  if (!set?.length) return
+  speechIndex = speechId === npc.resident.id ? (speechIndex + 1) % set.length : 0
+  speechId = npc.resident.id
+  speechWho.textContent = npc.resident.name
+  speechLine.textContent = set[speechIndex]
+  speech.hidden = false
+  speechTimer = 6.5
+}
+
+async function boot() {
+  const novaPromise = loadResidentModel(PLAYER_ID)
+  await Promise.all(
+    residents.map(async (resident) => {
+      const loaded = await loadResidentModel(resident.id)
+      const npc = createNpc(scene, resident, loaded)
+      npcs.push(npc)
+      if (resident.id === 'ruby-da-cherry') view.ruby = Boolean(loaded)
+      if (resident.id === 'nyx') view.nyx = Boolean(loaded)
+      view.count = npcs.length
+    }),
+  )
+
+  const nova = await novaPromise
+  view.clips = nova ? nova.animations.map((clip) => clip.name) : []
+  if (nova) player.setModel(nova.scene, nova.animations)
+  else {
+    const standIn = createPlaceholder({
+      name: 'Nova Kandy',
+      color: 0xc890e0,
+      gesture: 'note',
+    })
+    player.setModel(standIn.group, [])
+  }
+  status.textContent = 'Walk up to someone.'
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(window.innerWidth, window.innerHeight)
+})
+
+let last = performance.now()
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000)
+  last = now
+  const control = input.snapshot()
+  const near = nearestNpc()
+  if (control.wavePressed && near) showSpeech(near)
+  const cycleInfo = cycle.update(dt)
+  player.update(
+    dt,
+    control,
+    follow.yaw,
+    town.obstacles,
+    npcs.map((npc) => npc.circle),
+  )
+  for (const npc of npcs) {
+    npc.update(dt, town.obstacles, {
+      x: player.group.position.x,
+      z: player.group.position.z,
+      radius: 0.45,
+    })
+  }
+  follow.update(dt, player.group.position, player.yaw, town.obstacles)
+
+  if (near) {
+    status.textContent = `${near.resident.name} · ${near.resident.job}`
+    focusRing.visible = true
+    focusRing.position.x = near.x
+    focusRing.position.z = near.z
+    talkButton.textContent = 'Talk'
+    mapCaption.textContent = near.resident.workplace
+  } else {
+    if (speechTimer <= 0) status.textContent = 'The plaza is open.'
+    focusRing.visible = false
+    talkButton.textContent = 'Wave'
+    mapCaption.textContent = 'Town'
+  }
+
+  if (speechTimer > 0) {
+    speechTimer -= dt
+    if (speechTimer <= 0) speech.hidden = true
+  }
+
+  clockLabel.textContent = `${cycleInfo.clock} · ${cycleInfo.phase}`
+  clipLabel.textContent = player.clipName
+  minimap.draw(player.group.position.x, player.group.position.z, player.yaw, near?.resident.id ?? null)
+  renderer.render(scene, camera)
+  requestAnimationFrame(frame)
+}
+
+requestAnimationFrame(frame)
+boot()
