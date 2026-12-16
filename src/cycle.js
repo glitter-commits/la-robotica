@@ -10,6 +10,14 @@ const scratch = new Color()
 
 export const CYCLE_SECONDS = 8 * 60
 
+export function blockForClock(t) {
+  const hour = (t * 24 + 6) % 24
+  if (hour >= 6 && hour < 12) return 'morning'
+  if (hour >= 12 && hour < 17) return 'afternoon'
+  if (hour >= 17 && hour < 22) return 'evening'
+  return 'night'
+}
+
 function phaseFor(t, elev) {
   if (elev > 0.35) return 'Day'
   if (elev < -0.15) return 'Night'
@@ -34,6 +42,7 @@ export function describeCycle(t) {
     dayAmount: Math.max(0, elev),
     nightAmount: Math.max(0, -elev),
     phase: phaseFor(wrapped, elev),
+    block: blockForClock(wrapped),
     clock: clockFor(wrapped),
   }
 }

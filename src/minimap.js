@@ -32,10 +32,6 @@ export function createMinimap(canvas, people) {
         building.d * scale,
       )
     }
-    ctx.fillStyle = '#ecc472'
-    ctx.font = '12px Georgia, serif'
-    ctx.fillText('N', size / 2 - 4, 14)
-
     for (const person of people) {
       const [mx, my] = toMap(person.position[0], person.position[2])
       ctx.beginPath()

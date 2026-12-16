@@ -2,6 +2,7 @@ import {
   AnimationMixer,
   CircleGeometry,
   Group,
+  LoopOnce,
   LoopRepeat,
   Mesh,
   MeshBasicMaterial,
@@ -55,7 +56,7 @@ export function createNpc(scene, resident, loaded) {
       if (idle) idle.play()
     }
     const label = makeLabel(resident.name, 1.45)
-    label.position.y = 2.2
+    label.position.y = loaded.hover ? 1.9 : 2.2
     root.add(label)
   } else {
     const made = createPlaceholder(resident)
@@ -75,7 +76,7 @@ export function createNpc(scene, resident, loaded) {
     settleSprings(vrm)
   }
 
-  const points = [
+  let points = [
     new Vector3(resident.position[0], 0, resident.position[2]),
     ...resident.wander.map(([x, z]) => new Vector3(x, 0, z)),
   ]
@@ -85,52 +86,103 @@ export function createNpc(scene, resident, loaded) {
   let index = 0
   let clip = 'idle'
   let time = Math.random() * 4
+  let waving = false
+  let block = ''
+  let activity = resident.job
+  let allowWander = true
+  let goalFacing = resident.facing
+  const goal = new Vector3(resident.position[0], 0, resident.position[2])
   const circle = { x: root.position.x, z: root.position.z, radius: 0.42 }
 
-  function play(name) {
+  if (mixer) {
+    mixer.addEventListener('finished', (event) => {
+      if (event.action !== actions.get('wave')) return
+      waving = false
+      const nextName = mode === 'walk' && actions.has('walk') ? 'walk' : 'idle'
+      play(nextName, true)
+    })
+  }
+
+  function play(name, force = false) {
+    if (waving && !force) return
     const next = actions.get(name)
     if (!next || clip === name) return
     const previous = actions.get(clip)
+    next.setLoop(LoopRepeat, Infinity)
     next.reset().fadeIn(0.25).play()
-    if (previous) previous.fadeOut(0.25)
+    if (previous && previous !== next) previous.fadeOut(0.25)
     clip = name
   }
 
-  function update(dt, obstacles, player) {
+  function wave() {
+    const action = actions.get('wave')
+    if (!action) return
+    waving = true
+    action.setLoop(LoopOnce, 1)
+    action.clampWhenFinished = true
+    const previous = actions.get(clip)
+    action.reset().fadeIn(0.15).play()
+    if (previous && previous !== action) previous.fadeOut(0.15)
+    clip = 'wave'
+  }
+
+  function walkToward(dt, target, obstacles, player, arriveFacing) {
+    const dx = target.x - root.position.x
+    const dz = target.z - root.position.z
+    const distance = Math.hypot(dx, dz)
+    walkTime += dt
+    if (distance < 0.28 || walkTime > 18) {
+      mode = 'work'
+      timer = allowWander ? 4 + Math.random() * 5 : 999
+      root.rotation.y = arriveFacing
+      return
+    }
+    const step = Math.min(1.15 * dt, distance)
+    const avoid = player ? [player] : []
+    const next = moveWithCollision(
+      root.position.x + (dx / distance) * step,
+      root.position.z + (dz / distance) * step,
+      0.32,
+      obstacles,
+      avoid,
+      WORLD_LIMIT,
+    )
+    root.position.x = next.x
+    root.position.z = next.z
+    root.rotation.y = Math.atan2(dx, dz)
+  }
+
+  function update(dt, obstacles, player, routine) {
     time += dt
+    if (routine && routine.block !== block) {
+      block = routine.block
+      activity = routine.activity
+      allowWander = routine.status !== 'sleeping'
+      goal.set(routine.x, 0, routine.z)
+      goalFacing = routine.facing
+      const sideX = Math.cos(goalFacing)
+      const sideZ = -Math.sin(goalFacing)
+      points = [
+        goal,
+        new Vector3(routine.x + sideX * 1.25, 0, routine.z + sideZ * 1.25),
+        new Vector3(routine.x - sideZ * 1.1, 0, routine.z + sideX * 1.1),
+      ]
+      index = 0
+      mode = 'walk'
+      walkTime = 0
+    }
     timer -= dt
     const working = mode === 'work'
-    if (working && timer <= 0) {
+    if (working && allowWander && timer <= 0) {
       mode = 'walk'
       walkTime = 0
       index = (index + 1) % points.length
     }
 
     if (!working) {
-      const target = points[index]
-      const dx = target.x - root.position.x
-      const dz = target.z - root.position.z
-      const distance = Math.hypot(dx, dz)
-      walkTime += dt
-      if (distance < 0.18 || walkTime > 7) {
-        mode = 'work'
-        timer = 4 + Math.random() * 4
-        root.rotation.y = resident.facing
-      } else {
-        const step = Math.min(0.82 * dt, distance)
-        const avoid = player ? [player] : []
-        const next = moveWithCollision(
-          root.position.x + (dx / distance) * step,
-          root.position.z + (dz / distance) * step,
-          0.32,
-          obstacles,
-          avoid,
-          WORLD_LIMIT,
-        )
-        root.position.x = next.x
-        root.position.z = next.z
-        root.rotation.y = Math.atan2(dx, dz)
-      }
+      const local = index === 0 || !allowWander ? goal : points[index]
+      const arrive = index === 0 || !allowWander ? goalFacing : resident.facing
+      walkToward(dt, local, obstacles, player, arrive)
     }
 
     bob.position.y = mixer ? 0 : Math.sin(time * (working ? 2 : 7)) * (working ? 0.025 : 0.045)
@@ -147,7 +199,11 @@ export function createNpc(scene, resident, loaded) {
   return {
     resident,
     circle,
+    wave,
     update,
+    get activity() {
+      return activity
+    },
     get x() {
       return root.position.x
     },

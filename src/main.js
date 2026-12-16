@@ -16,13 +16,16 @@ import { createMinimap } from './minimap.js'
 import { createNpc } from './npc.js'
 import { createPlayer } from './player.js'
 import lines from './lines.json'
-import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, residents } from './residents.js'
+import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, portraitSrc, residents } from './residents.js'
+import { routinesFor } from './schedule.js'
 import { createTown } from './town.js'
 
 const app = document.querySelector('#app')
 const status = document.querySelector('#status')
 const clipLabel = document.querySelector('#clip')
-const clockLabel = document.querySelector('#clock')
+const clockText = document.querySelector('#clock-text')
+const clockIcon = document.querySelector('#clock-icon')
+const speechPortrait = document.querySelector('#speech-portrait')
 const speech = document.querySelector('#speech')
 const speechWho = document.querySelector('#speech-who')
 const speechLine = document.querySelector('#speech-line')
@@ -61,6 +64,7 @@ focusRing.visible = false
 scene.add(focusRing)
 
 const npcs = []
+const missing = []
 const minimap = createMinimap(document.querySelector('#map'), residents)
 let speechTimer = 0
 let speechId = null
@@ -104,7 +108,11 @@ const view = {
       name: npc.resident.name,
       x: npc.x,
       z: npc.z,
+      activity: npc.activity,
     }))
+  },
+  get missing() {
+    return missing.slice()
   },
 }
 let cameraHold = null
@@ -130,8 +138,11 @@ function showSpeech(npc) {
   speechId = npc.resident.id
   speechWho.textContent = npc.resident.name
   speechLine.textContent = set[speechIndex]
+  speechPortrait.src = portraitSrc(npc.resident.id)
+  speechPortrait.alt = npc.resident.name
   speech.hidden = false
   speechTimer = 6.5
+  npc.wave()
 }
 
 async function boot() {
@@ -139,6 +150,7 @@ async function boot() {
   await Promise.all(
     residents.map(async (resident) => {
       const loaded = await loadResidentModel(resident.id)
+      if (!loaded) missing.push(resident.id)
       const npc = createNpc(scene, resident, loaded)
       npcs.push(npc)
       if (resident.id === 'ruby-da-cherry') view.ruby = Boolean(loaded)
@@ -183,12 +195,13 @@ function frame(now) {
     town.obstacles,
     npcs.map((npc) => npc.circle),
   )
+  const routines = routinesFor(cycleInfo.block)
   for (const npc of npcs) {
     npc.update(dt, town.obstacles, {
       x: player.group.position.x,
       z: player.group.position.z,
       radius: 0.45,
-    })
+    }, routines[npc.resident.id])
   }
   if (town.animate) town.animate(dt)
   if (cameraHold) {
@@ -199,7 +212,7 @@ function frame(now) {
   }
 
   if (near) {
-    status.textContent = `${near.resident.name} · ${near.resident.job}`
+    status.textContent = `${near.resident.name} · ${near.activity || near.resident.job}`
     focusRing.visible = true
     focusRing.position.x = near.x
     focusRing.position.z = near.z
@@ -217,7 +230,10 @@ function frame(now) {
     if (speechTimer <= 0) speech.hidden = true
   }
 
-  clockLabel.textContent = `${cycleInfo.clock} · ${cycleInfo.phase}`
+  const nightBlock = cycleInfo.block === 'evening' || cycleInfo.block === 'night'
+  clockIcon.src = nightBlock ? '/ui/icon-moon.png' : '/ui/icon-sun.png'
+  clockIcon.alt = nightBlock ? 'Moon' : 'Sun'
+  clockText.textContent = `${cycleInfo.clock} · ${cycleInfo.block}`
   clipLabel.textContent = player.clipName
   minimap.draw(player.group.position.x, player.group.position.z, player.yaw, near?.resident.id ?? null)
   renderer.render(scene, camera)

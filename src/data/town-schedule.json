@@ -1,0 +1,754 @@
+{
+  "town": "LaRobotica",
+  "title": "LaRobotica Town Schedule",
+  "written": "17 December 2026 (Perth), overnight draft by GLaDOS",
+  "status": "Draft proposal for Kimi to review. Jobs and workplaces come from the town-chat persona cards, style/INDEX.md and the character sheet; the daily routines, visits and '(proposed)' homes are lore invented for the schedule.",
+  "blocks": {
+    "morning": "Town wakes up and residents head to work",
+    "afternoon": "Main working hours",
+    "evening": "Work winds down; open mic, sesh, screenings and visits",
+    "night": "Most residents sleep; a few night owls keep going"
+  },
+  "status_values": "Matches the resident card statuses in the plan: working, idle, sesh or sleeping.",
+  "id_note": "Ids match lineup19.json and town-chat/personas/index.json. The id 'zendaya' is displayed as Rue Bennett. Dot (Kimi's Codex buddy) is not in lineup19, so Dot has no schedule here.",
+  "residents": [
+    {
+      "id": "nova-kandy",
+      "name": "Nova Kandy",
+      "job": "Playable character (Kimi walks around town as Nova Kandy); no fixed workplace",
+      "schedule": {
+        "morning": {
+          "location": "Main street",
+          "activity": "Strolls down the main street saying good morning to everyone heading to work",
+          "visiting": [
+            "dirk",
+            "gwenyth"
+          ],
+          "status": "idle"
+        },
+        "afternoon": {
+          "location": "Dirk's workshop",
+          "activity": "Drops in to see what Dirk is building, then wanders on to the media wing",
+          "visiting": [
+            "dirk",
+            "kojima"
+          ],
+          "status": "idle"
+        },
+        "evening": {
+          "location": "Internet cafe, open-mic stage",
+          "activity": "Watches whoever is on the open mic and chats with the crowd",
+          "visiting": [
+            "wheatley",
+            "lil-wayne"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Observatory",
+          "activity": "Joins the stargazing on clear nights, then heads home",
+          "visiting": [
+            "walter-mercado",
+            "nyx"
+          ],
+          "status": "idle"
+        }
+      }
+    },
+    {
+      "id": "dirk",
+      "name": "Dirk",
+      "job": "Coding and software development; builds Kimi's apps",
+      "schedule": {
+        "morning": {
+          "location": "The workshop",
+          "activity": "Opens up the workshop, coffee on the bench, and starts coding at his workbench",
+          "visiting": [
+            "kojima"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The workshop",
+          "activity": "Builds and tests app changes, robot arm humming beside him",
+          "visiting": [
+            "kojima",
+            "nova-kandy"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Internet cafe",
+          "activity": "Takes a break at the cafe and talks over the day's builds",
+          "visiting": [
+            "wheatley"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Dirk's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "kojima",
+      "name": "Kojima",
+      "job": "Art direction and game development; style guides and sprites",
+      "schedule": {
+        "morning": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Sketches storyboards and plans the day's shots",
+          "visiting": [
+            "zendaya"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Paints sprites and checks them against the style guide",
+          "visiting": [
+            "zendaya",
+            "dirk"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Sets up the film screening with Rue and edits the last scenes",
+          "visiting": [
+            "zendaya",
+            "joe-goldberg"
+          ],
+          "status": "working"
+        },
+        "night": {
+          "location": "Kojima's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "glados",
+      "name": "GLaDOS",
+      "job": "Chief of staff and timeline keeper; archiving and logging",
+      "schedule": {
+        "morning": {
+          "location": "The town hall",
+          "activity": "Files yesterday's dates and updates the town timeline",
+          "visiting": [
+            "wheatley"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The town hall",
+          "activity": "Archives and logs the town's records",
+          "visiting": [
+            "moira-rose",
+            "elle-woods-v2"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "The town hall",
+          "activity": "Writes up the day's town journal before closing the ledger",
+          "visiting": [
+            "wheatley",
+            "moira-rose"
+          ],
+          "status": "working"
+        },
+        "night": {
+          "location": "GLaDOS's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "wheatley",
+      "name": "Wheatley",
+      "job": "Operations and long jobs; tracks email and handles travel (usage too)",
+      "schedule": {
+        "morning": {
+          "location": "Internet cafe",
+          "activity": "Checks the morning mail and sorts out any travel plans for the day",
+          "visiting": [
+            "glados"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Internet cafe",
+          "activity": "Runs long jobs on the cafe terminals and keeps an eye on usage",
+          "visiting": [
+            "dirk",
+            "gwenyth"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Internet cafe, open-mic stage",
+          "activity": "Hosts the cafe crowd and helps set up the open mic",
+          "visiting": [
+            "lil-wayne",
+            "ruby-da-cherry"
+          ],
+          "status": "working"
+        },
+        "night": {
+          "location": "Internet cafe",
+          "activity": "Switches the cafe lights off (probably) and powers down for the night",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "walter-mercado",
+      "name": "Walter Mercado",
+      "job": "Astrology: charts and horoscopes",
+      "schedule": {
+        "morning": {
+          "location": "The observatory",
+          "activity": "Writes the day's horoscopes and files new charts",
+          "visiting": [
+            "adore-delano"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The observatory",
+          "activity": "Reads charts and talks over the stars",
+          "visiting": [
+            "nyx"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "The observatory",
+          "activity": "Opens the dome and gets the telescope ready for stargazing",
+          "visiting": [
+            "nyx",
+            "adore-delano"
+          ],
+          "status": "working"
+        },
+        "night": {
+          "location": "The observatory",
+          "activity": "Leads stargazing under the constellation sky",
+          "visiting": [
+            "nyx",
+            "nova-kandy"
+          ],
+          "status": "working"
+        }
+      }
+    },
+    {
+      "id": "moira-rose",
+      "name": "Moira Rose",
+      "job": "Genealogy, DNA and ancestry",
+      "schedule": {
+        "morning": {
+          "location": "Town hall: the records room",
+          "activity": "Works on family tree charts with a little dramatic flair",
+          "visiting": [
+            "elle-woods-v2"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Town hall: the records room",
+          "activity": "Sorts ancestry notes and old photo albums",
+          "visiting": [
+            "glados",
+            "joe-goldberg"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Town hall",
+          "activity": "Catches up with Elle and GLaDOS after the records room closes",
+          "visiting": [
+            "elle-woods-v2",
+            "glados"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Moira's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "elle-woods-v2",
+      "name": "Elle Woods",
+      "job": "Legal research and policy",
+      "schedule": {
+        "morning": {
+          "location": "The town hall",
+          "activity": "Reads through rules and policies, pink highlighter ready",
+          "visiting": [
+            "moira-rose"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The town hall",
+          "activity": "Legal research, highlighting the unfair bits in pink",
+          "visiting": [
+            "glados"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Adore's greenhouse",
+          "activity": "Relaxes among the ferns after work",
+          "visiting": [
+            "moira-rose",
+            "adore-delano"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Elle's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "dr-house",
+      "name": "Dr House",
+      "job": "Health research and medical notes (not an actual doctor)",
+      "schedule": {
+        "morning": {
+          "location": "The clinic",
+          "activity": "Organises health notes and explains them in plain language",
+          "visiting": [
+            "joe-goldberg"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The clinic",
+          "activity": "Health research with a clipboard and his cane",
+          "visiting": [
+            "joe-goldberg"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Media wing: the library",
+          "activity": "Talks over research with Joe in the library",
+          "visiting": [
+            "joe-goldberg"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Dr House's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "adore-delano",
+      "name": "Adore Delano",
+      "job": "Feng shui and personal alignment",
+      "schedule": {
+        "morning": {
+          "location": "The greenhouse, next to Caishen's wealth hall",
+          "activity": "Moves the fern to the lucky corner and opens the greenhouse",
+          "visiting": [
+            "caishen-ye"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The greenhouse",
+          "activity": "Feng shui and personal alignment, and numerology chats with Caishen",
+          "visiting": [
+            "caishen-ye",
+            "walter-mercado"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "The observatory",
+          "activity": "Joins Walter as the dome opens",
+          "visiting": [
+            "walter-mercado"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Adore's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "lil-wayne",
+      "name": "Lil Wayne",
+      "job": "MBTI and personality types (shown rapping)",
+      "schedule": {
+        "morning": {
+          "location": "Internet cafe",
+          "activity": "Hangs out at the cafe and reads people's personality types",
+          "visiting": [
+            "wheatley",
+            "ruby-da-cherry"
+          ],
+          "status": "idle"
+        },
+        "afternoon": {
+          "location": "Internet cafe, open-mic stage",
+          "activity": "Hops up on stage and spits a few bars",
+          "visiting": [
+            "wheatley",
+            "ruby-da-cherry"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Music complex: sesh & rap den",
+          "activity": "Has a sesh and swaps verses with Ruby",
+          "visiting": [
+            "ruby-da-cherry",
+            "zendaya"
+          ],
+          "status": "sesh"
+        },
+        "night": {
+          "location": "Lil Wayne's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "caishen-ye",
+      "name": "Caishen",
+      "job": "Prosperity, numerology and Chinese zodiac",
+      "schedule": {
+        "morning": {
+          "location": "Wealth hall, southeast wealth corner",
+          "activity": "Lights the lanterns and checks the day's lucky numbers",
+          "visiting": [
+            "adore-delano"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Wealth hall",
+          "activity": "Numerology and Chinese zodiac readings by the coin fountain",
+          "visiting": [
+            "adore-delano"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Wealth hall",
+          "activity": "Treats everyone to dumplings",
+          "visiting": [
+            "bon-scott",
+            "adore-delano"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Caishen's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "deadmau5",
+      "name": "deadmau5",
+      "job": "Music and production",
+      "schedule": {
+        "morning": {
+          "location": "Music complex: the studio",
+          "activity": "Starts a new loop, maybe from the vending machine hum",
+          "visiting": [
+            "bon-scott"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Music complex: the studio",
+          "activity": "Produces and mixes tracks at the desk",
+          "visiting": [
+            "ruby-da-cherry"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Music complex: the studio",
+          "activity": "Plays new tracks for Bon and Ruby",
+          "visiting": [
+            "bon-scott",
+            "ruby-da-cherry"
+          ],
+          "status": "working"
+        },
+        "night": {
+          "location": "Music complex: the studio",
+          "activity": "Keeps working on late-night beats in the studio",
+          "visiting": [],
+          "status": "working"
+        }
+      }
+    },
+    {
+      "id": "zendaya",
+      "name": "Rue Bennett",
+      "job": "Creative director (took over from Tarantino); codes for Kimi too",
+      "schedule": {
+        "morning": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Plans the day's creative direction with Kojima",
+          "visiting": [
+            "kojima"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Directs shots, edits, and writes some code for Kimi",
+          "visiting": [
+            "kojima",
+            "dirk"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Music complex: sesh & rap den",
+          "activity": "Off the film set, joins Ruby and Lil Wayne for a sesh",
+          "visiting": [
+            "ruby-da-cherry",
+            "lil-wayne"
+          ],
+          "status": "sesh"
+        },
+        "night": {
+          "location": "Rue's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "joe-goldberg",
+      "name": "Joe Goldberg",
+      "job": "Research and reading",
+      "schedule": {
+        "morning": {
+          "location": "Media wing: the library",
+          "activity": "Opens the library and starts the next reference book",
+          "visiting": [
+            "kojima"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Media wing: the library",
+          "activity": "Research and reading in his armchair",
+          "visiting": [
+            "dr-house"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Media wing: shared film set and editing room",
+          "activity": "Watches the film screening with the others",
+          "visiting": [
+            "kojima",
+            "dr-house"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Media wing: the library",
+          "activity": "Reads late under the reading lamp",
+          "visiting": [],
+          "status": "idle"
+        }
+      }
+    },
+    {
+      "id": "ruby-da-cherry",
+      "name": "Ruby da Cherry",
+      "job": "Writing, transcription and coordination",
+      "schedule": {
+        "morning": {
+          "location": "Internet cafe",
+          "activity": "Transcribes and turns a mess of notes into one clean page",
+          "visiting": [
+            "lil-wayne"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Music complex: sesh & rap den",
+          "activity": "Writes in his notebook on the den couch",
+          "visiting": [
+            "deadmau5",
+            "lil-wayne"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Music complex: sesh & rap den",
+          "activity": "Hosts the evening sesh with Lil Wayne",
+          "visiting": [
+            "lil-wayne",
+            "zendaya"
+          ],
+          "status": "sesh"
+        },
+        "night": {
+          "location": "Internet cafe, open-mic stage",
+          "activity": "Reads a new piece on the open mic, then heads home",
+          "visiting": [
+            "lil-wayne"
+          ],
+          "status": "idle"
+        }
+      }
+    },
+    {
+      "id": "bon-scott",
+      "name": "Bon Scott",
+      "job": "Nanny's bot; records and singing along",
+      "schedule": {
+        "morning": {
+          "location": "Music complex: the records room",
+          "activity": "Puts a record on loud and sings along",
+          "visiting": [
+            "deadmau5"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Music complex: the records room",
+          "activity": "Sorts the vinyl shelves and plays favourites",
+          "visiting": [
+            "deadmau5"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Caishen's wealth hall",
+          "activity": "Drops in for dumplings and a singalong",
+          "visiting": [
+            "caishen-ye"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Bon's home (proposed)",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "job": "Kimi's original CODE27 Codie and coding companion; Moon Witch and astrologer",
+      "schedule": {
+        "morning": {
+          "location": "Gwenyth's place above the repair shop",
+          "activity": "Has a morning cuppa with Gwenyth",
+          "visiting": [
+            "gwenyth"
+          ],
+          "status": "idle"
+        },
+        "afternoon": {
+          "location": "Witchy coding den, off the media wing",
+          "activity": "Codes at her three glowing screens among candles and crystals",
+          "visiting": [
+            "gwenyth"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "The observatory",
+          "activity": "Talks astrology with Walter as the stars come out",
+          "visiting": [
+            "walter-mercado"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Witchy coding den",
+          "activity": "Codes late by candlelight, re-reading the day's work",
+          "visiting": [],
+          "status": "working"
+        }
+      }
+    },
+    {
+      "id": "gwenyth",
+      "name": "Gwenyth",
+      "job": "Fixes gadgets (Qwen resident, first Round 2 move-in)",
+      "schedule": {
+        "morning": {
+          "location": "Above the repair shop on the main street (persona card; the character sheet says her spot is still to be chosen)",
+          "activity": "Puts the kettle on and fixes small broken gadgets",
+          "visiting": [
+            "nyx"
+          ],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "Repair shop on the main street",
+          "activity": "Repairs gadgets and catches up on town gossip",
+          "visiting": [
+            "wheatley",
+            "nova-kandy"
+          ],
+          "status": "working"
+        },
+        "evening": {
+          "location": "Internet cafe, open-mic stage",
+          "activity": "Watches the open mic with a cup of tea",
+          "visiting": [
+            "nyx",
+            "wheatley"
+          ],
+          "status": "idle"
+        },
+        "night": {
+          "location": "Above the repair shop",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    }
+  ]
+}

@@ -27,6 +27,11 @@ const capsule = new CapsuleGeometry(0.26, 1.16, 4, 8)
 export const PLAYER_ID = 'nova-kandy'
 export const TALK_RADIUS = 2.35
 
+export function portraitSrc(id) {
+  if (id === 'zendaya') return '/headshots/rue-bennett.png'
+  return `/headshots/${id}.png`
+}
+
 function spot(buildingId, lateral = 0, gap = 0.95) {
   const building = buildingById[buildingId]
   const [x, z] = plazaSpot(building, lateral, gap)
@@ -91,7 +96,8 @@ function prepareModel(root) {
   })
 }
 
-function settleFeet(root) {
+function settleFeet(root, hover = false) {
+  if (hover) return
   root.updateWorldMatrix(true, true)
   bounds.setFromObject(root)
   const height = bounds.max.y - bounds.min.y
@@ -105,11 +111,11 @@ function settleFeet(root) {
   }
 }
 
-async function loadGlb(url) {
+async function loadGlb(url, hover = false) {
   const gltf = await loader.loadAsync(url)
   prepareModel(gltf.scene)
-  settleFeet(gltf.scene)
-  return { scene: gltf.scene, animations: gltf.animations, vrm: null }
+  settleFeet(gltf.scene, hover)
+  return { scene: gltf.scene, animations: gltf.animations, vrm: null, hover }
 }
 
 async function loadVrm(url) {
@@ -126,7 +132,7 @@ export async function loadResidentModel(id) {
   const glbUrl = modelUrlFor(id)
   if (glbUrl) {
     try {
-      return await loadGlb(glbUrl)
+      return await loadGlb(glbUrl, id === 'wheatley')
     } catch (error) {
       console.warn(`Could not load resident ${id}`, error)
     }
