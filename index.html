@@ -9,21 +9,23 @@
   </head>
   <body>
     <div id="app"></div>
-    <header class="card title-card">
-      <img id="nova-badge" src="/headshots/nova-kandy.png" alt="Nova Kandy" />
-      <div class="title-copy">
-        <p class="eyebrow">LaRobotica</p>
-        <h1>Nova Kandy</h1>
-        <p id="clock"><img id="clock-icon" src="/ui/icon-sun.png" alt="Sun" width="18" height="18" /> <span id="clock-text">12:00 · afternoon</span></p>
-        <p id="status">Loading the town…</p>
-      </div>
-    </header>
-    <aside class="map-card">
-      <div class="map-frame">
-        <canvas id="map" width="168" height="168" aria-label="Town map"></canvas>
-      </div>
-      <p id="map-caption">Town</p>
-    </aside>
+    <div class="hud">
+      <header class="card title-card">
+        <img id="nova-badge" src="/headshots/nova-kandy.png" alt="Nova Kandy" />
+        <div class="title-copy">
+          <p class="eyebrow">LaRobotica</p>
+          <h1>Nova Kandy</h1>
+          <p id="clock"><img id="clock-icon" src="/ui/icon-sun.png" alt="Sun" width="18" height="18" /> <span id="clock-text">12:00 · afternoon</span></p>
+          <p id="status">Loading the town…</p>
+        </div>
+      </header>
+      <aside class="map-card">
+        <div class="map-frame">
+          <canvas id="map" width="168" height="168" aria-label="Town map"></canvas>
+        </div>
+        <p id="map-caption">Town</p>
+      </aside>
+    </div>
     <div id="speech" class="speech-card" hidden>
       <img id="speech-portrait" alt="" />
       <div class="speech-copy">

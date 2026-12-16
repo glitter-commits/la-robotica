@@ -2,6 +2,12 @@
   color: #f3effa;
   background: #150c1f;
   font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --stick-size: 116px;
+  --knob-size: 48px;
+  --touch-pad: 16px;
+  --action-size: 74px;
+  --speech-gap: 18px;
+  --map-size: clamp(108px, min(30vw, calc(100dvh - 300px)), 214px);
 }
 
 * {
@@ -27,6 +33,24 @@ body {
   height: 100%;
 }
 
+.hud {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(12px, 2.4vw, 20px);
+  padding:
+    calc(16px + env(safe-area-inset-top, 0px))
+    calc(16px + env(safe-area-inset-right, 0px))
+    0
+    calc(16px + env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+
 .card {
   position: fixed;
   z-index: 2;
@@ -37,13 +61,19 @@ body {
 }
 
 .title-card {
-  top: 16px;
-  left: 16px;
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: center;
   padding: 12px 16px 14px;
-  max-width: min(420px, calc(100vw - 32px));
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(420px, 100%);
+  pointer-events: auto;
+}
+
+.title-copy {
+  min-width: 0;
 }
 
 #nova-badge {
@@ -59,12 +89,24 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+#clock-text {
+  min-width: 0;
 }
 
 #clock-icon {
   width: 18px;
   height: 18px;
   display: block;
+  flex: none;
+}
+
+h1,
+.eyebrow,
+#status {
+  overflow-wrap: break-word;
 }
 
 .eyebrow {
@@ -97,17 +139,20 @@ h1 {
 }
 
 .map-card {
-  position: fixed;
+  position: relative;
   z-index: 2;
-  top: 12px;
-  right: 12px;
-  width: 214px;
+  flex: 0 0 var(--map-size);
+  width: var(--map-size);
+  max-width: var(--map-size);
+  min-width: 0;
   margin: 0;
+  pointer-events: auto;
 }
 
 .map-frame {
-  width: 214px;
-  height: 214px;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
   display: grid;
   place-items: center;
   background: url('/ui/minimap-frame.png') center / contain no-repeat;
@@ -115,8 +160,11 @@ h1 {
 
 #map {
   display: block;
-  width: 128px;
-  height: 128px;
+  width: 59.8%;
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
   border-radius: 50%;
 }
 
@@ -124,7 +172,10 @@ h1 {
   margin: 6px 0 2px;
   text-align: center;
   color: #ecc472;
-  font-size: 0.82rem;
+  font-size: clamp(0.7rem, 2.5vw, 0.82rem);
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .speech-card[hidden] {
@@ -133,14 +184,14 @@ h1 {
 
 .speech-card {
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   left: 50%;
-  bottom: 88px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   display: flex;
   gap: 12px;
   align-items: center;
-  width: min(520px, calc(100vw - 32px));
+  width: min(520px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   min-height: 132px;
   padding: 28px 36px 42px 28px;
   border: none;
@@ -169,6 +220,12 @@ h1 {
 #speech-line {
   margin: 0;
   font-size: 1.02rem;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.speech-copy {
+  min-width: 0;
 }
 
 .help-card {
@@ -197,13 +254,19 @@ h1 {
 .touch {
   display: none;
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding:
+    var(--touch-pad)
+    calc(var(--touch-pad) + env(safe-area-inset-right, 0px))
+    calc(var(--touch-pad) + env(safe-area-inset-bottom, 0px))
+    calc(var(--touch-pad) + env(safe-area-inset-left, 0px));
   justify-content: space-between;
   align-items: flex-end;
+  gap: 12px;
+  flex-wrap: nowrap;
   pointer-events: none;
 }
 
@@ -213,8 +276,9 @@ h1 {
 }
 
 .stick {
-  width: 116px;
-  height: 116px;
+  width: var(--stick-size);
+  height: var(--stick-size);
+  flex: none;
   border: 1px solid #ecc472;
   border-radius: 50%;
   position: relative;
@@ -223,23 +287,24 @@ h1 {
 }
 
 .knob {
-  width: 48px;
-  height: 48px;
+  width: var(--knob-size);
+  height: var(--knob-size);
   border-radius: 50%;
   background: #ecc472;
   position: absolute;
-  left: 34px;
-  top: 34px;
+  left: calc((var(--stick-size) - var(--knob-size)) / 2);
+  top: calc((var(--stick-size) - var(--knob-size)) / 2);
 }
 
 .actions {
   display: flex;
   gap: 12px;
+  flex: none;
 }
 
 .actions button {
-  width: 74px;
-  height: 74px;
+  width: var(--action-size);
+  height: var(--action-size);
   border-radius: 50%;
   border: 1px solid #ecc472;
   background: rgba(21, 12, 31, 0.45);
@@ -255,6 +320,89 @@ h1 {
   color: #150c1f;
 }
 
+@media (max-width: 480px) {
+  .hud {
+    gap: 12px;
+    padding:
+      calc(10px + env(safe-area-inset-top, 0px))
+      calc(10px + env(safe-area-inset-right, 0px))
+      0
+      calc(10px + env(safe-area-inset-left, 0px));
+  }
+
+  .title-card {
+    gap: 8px;
+    padding: 8px 10px 10px;
+  }
+
+  #nova-badge {
+    width: 52px;
+    height: 52px;
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  h1 {
+    font-size: 1.16rem;
+    margin: 1px 0 3px;
+  }
+
+  #clock {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+
+  #clock-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  #status {
+    font-size: 0.78rem;
+    line-height: 1.28;
+  }
+
+  .speech-card {
+    min-height: 108px;
+    gap: 10px;
+    padding: 18px 22px 30px 16px;
+  }
+
+  #speech-portrait {
+    width: 56px;
+    height: 56px;
+  }
+
+  #speech-who {
+    font-size: 0.7rem;
+  }
+
+  #speech-line {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --stick-size: 100px;
+    --knob-size: 42px;
+    --touch-pad: 12px;
+    --action-size: 64px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions button {
+    font-size: 0.88rem;
+  }
+}
+
 @media (pointer: coarse) {
   .touch {
     display: flex;
@@ -265,6 +413,21 @@ h1 {
   }
 
   .speech-card {
-    bottom: 150px;
+    bottom: calc(
+      var(--touch-pad) + var(--stick-size) + var(--speech-gap) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+@media (pointer: coarse) and (max-height: 480px) {
+  .speech-card {
+    min-height: 0;
+    padding: 12px 16px 20px 12px;
+    --speech-gap: 10px;
+  }
+
+  #speech-portrait {
+    width: 44px;
+    height: 44px;
   }
 }
