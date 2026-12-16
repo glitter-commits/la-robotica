@@ -22,6 +22,7 @@ export function createInput() {
     run: false,
     wave: false,
   }
+  let waveEdge = false
 
   function onKeyDown(event) {
     const key = event.key.toLowerCase()
@@ -30,6 +31,7 @@ export function createInput() {
     }
     if (event.repeat) return
     pressed.add(key)
+    if (key === 'e') waveEdge = true
   }
 
   function onKeyUp(event) {
@@ -57,19 +59,14 @@ export function createInput() {
 
   function snapshot() {
     const keys = keyboard()
-    if (!touch.active) {
-      return {
-        x: keys.x,
-        z: keys.z,
-        run: keys.run || touch.run,
-        wave: keys.wave || touch.wave,
-      }
-    }
+    const wavePressed = waveEdge
+    waveEdge = false
     return {
-      x: touch.x,
-      z: touch.z,
+      x: touch.active ? touch.x : keys.x,
+      z: touch.active ? touch.z : keys.z,
       run: keys.run || touch.run,
       wave: keys.wave || touch.wave,
+      wavePressed,
     }
   }
 
@@ -122,8 +119,9 @@ export function createInput() {
     function hold(button, key) {
       const down = (event) => {
         event.preventDefault()
-        touch[key] = true
-        button.classList.add('held')
+      touch[key] = true
+      if (key === 'wave') waveEdge = true
+      button.classList.add('held')
       }
       const up = () => {
         touch[key] = false
