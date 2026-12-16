@@ -8,7 +8,7 @@ Plan Page: [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f11
 
 ## Town layout
 
-- **Dirk's workshop** has a **media wing** off it. Joe works in its library, Kojima edits in the editing room, and Rue Bennett is creative director in the creative office.
+- **Dirk's workshop** has a **media wing** off it. Joe works in its library, Kojima edits in the editing room, and Rue Bennett is creative director in the creative office (she took over from Tarantino and codes for Kimi too).
 - **Nyx's witchy coding den** branches off the media wing.
 - **Gwenyth** keeps a small language nook beside the library. She is a later neighbour, here for languages and riddles.
 - **The town hall** has Elle and GLaDOS, with Moira in the records room.

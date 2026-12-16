@@ -42,7 +42,7 @@ Status: plan only, nothing built.
 - Open questions removed: look, time speed choice, which other AI models. Added: is 2 real hours per town day right; should the town run while Kimi is away or pause when closed.
 
 ## Decisions and asks (16 December 2026, about 10:45 to 10:49 pm Perth)
-- **Face icons in the diary** (Kimi: "Definitely add face icons to the diary"). Every diary entry in the look B mockup now shows a round, gold-ringed illustrated face for the resident, with a small mood label. Faces are stylised SVG characters drawn in code (Dirk's cowboy hat, Wheatley's robot eye, Adore's big blonde hair, Tarantino's camera, Walter's cape and glasses, Moira's wig, GLaDOS's faceplate, Kojima's glasses); no photos or likenesses of real people. Planned: mood variants happy, tired, excited and grumpy, shown on Dirk and Wheatley.
+- **Face icons in the diary** (Kimi: "Definitely add face icons to the diary"). Every diary entry in the look B mockup now shows a round, gold-ringed illustrated face for the resident, with a small mood label. Faces are stylised SVG characters drawn in code (Dirk's cowboy hat, Wheatley's robot eye, Adore's big blonde hair, Tarantino's camera (that resident is now Rue Bennett), Walter's cape and glasses, Moira's wig, GLaDOS's faceplate, Kojima's glasses); no photos or likenesses of real people. Planned: mood variants happy, tired, excited and grumpy, shown on Dirk and Wheatley.
 - **Facebook-style town social network** (Kimi: "Also do a facebook-like social media"). Residents post statuses and drawn photos of their day, comment and react, and have friend lists and profiles; Kimi can browse and react. Name options: **Town Lantern** (used in the mockup), **The Noticeboard**, **Robotica Book**. Added to the day loop (posting, reacting, commenting, relationship changes), architecture (Post, Comment, Reaction, Friendship, Profile data model) and milestones (step 3).
 - **Guest residents on Ollama, free.** GPT: OpenAI's open-weight gpt-oss:20b (14 GB download on ollama.com, mostly fills the 16 GB RTX 5070 Ti). Gemini: Google's open gemma3:12b (8.2 GB), smaller option gemma3:4b (3.4 GB). Claude: no open weights, so a stand-in, qwen2.5:14b (9.0 GB) or llama3.1:8b (4.9 GB), with a Claude-inspired persona. Fitting 16 GB: swap models through one queue (OLLAMA_MAX_LOADED_MODELS=1, short keep_alive, calls batched by model), or run house residents on a small shared model, or use one shared model for everyone. Swapping adds reload time; batching keeps it workable at 1x. Paid APIs stay optional and off. No Ollama cloud models planned.
 - **The town keeps running while Kimi is away.** RUBYNOVA must stay on and awake. Added a "While you were away" catch-up card to the diary feed plan, and quiet overnight mode ideas (residents sleep, fewer calls, batched stories, template lines for routine moments, viewer stops rendering when unwatched, unload idle models, catch up with templates after a restart). The 24-hour token rows now apply.
@@ -74,7 +74,7 @@ Added to the Page (draft 6).
   - Muse = Meta's Muse. Meta's Muse family: hosted Muse Wonder, Spark and Ember on the paid Meta Model API (Ember 1.1 free only until 15 Dec 2026), plus open-weight Muse Spark Open (816B, hundreds of GB) and Muse Glimmer (30B, Apache 2.0). muse-glimmer on Ollama is about 17 to 18 GB, too big for the 16 GB RTX 5070 Ti. So Muse uses a free local stand-in; proposal gemma3:4b (3.4 GB), to decide with Kimi. Sources: ai.developer.meta.com/docs/models, dev.meta.ai/docs/muse-spark-open/get-the-model, honeyhive.ai/learn/meta-muse-models, ollama.com/library/muse-glimmer.
   - Devin = Cognition's Devin coding agent, paid-only, so a free stand-in on qwen2.5-coder:7b (4.7 GB). Persona proposal: busy builder, always fixing things round town.
 - Claudia's stand-in is no longer Qwen: now mistral:7b (4.4 GB).
-- House crew (Dirk, Kojima, Moira, Walter, Adore, Wheatley, Tarantino, GLaDOS and the rest) are labelled Kimi's Grok Bots, the xAI side of town. They share one small free local model and play themselves.
+- House crew (Dirk, Kojima, Moira, Walter, Adore, Wheatley, Rue Bennett (formerly Tarantino), GLaDOS and the rest) are labelled Kimi's Grok Bots, the xAI side of town. They share one small free local model and play themselves.
 - VRAM plan for 7 guests plus the house crew: one model loaded at a time, up to 8 model groups, calls grouped by model, one load per group per round. Ways to keep it quick: fewer, longer rounds, lighter models for Muse and Devin, quiet residents skip a round, quiet overnight mode.
 - Alannah, Gwenyth, Muse and Devin added to the friends sidebar; comments from Gwenyth, Devin, Muse and Alannah added to Town Lantern.
 - The "Who or what is Muse" question was removed; new question: which free stand-in Muse uses.
@@ -82,7 +82,7 @@ Added to the Page (draft 6).
 ## Decision from Kimi, 16 Dec 2026, 11:18 pm (Perth): the OGs move in first
 
 - Kimi: "Move xAI in first as they are the OGs". The xAI house crew (Kimi's Grok Bots) are the founding residents and move in first.
-- Founders (16): Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, Caishen Ye, deadmau5, Tarantino, Joe Goldberg, Ruby da Cherry, Bon Scott.
+- Founders (16): Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, Caishen Ye, deadmau5, Rue Bennett (formerly Tarantino), Joe Goldberg, Ruby da Cherry, Bon Scott.
 - MVP = house crew only, on one small shared free local model.
 - Later arrivals (milestone 4), as new neighbours with welcome posts on Town Lantern: Astrid, Gemma, Claudia, Alannah, Gwenyth, Muse, Devin, and Dot (Kimi's Codex buddy). Arrival order proposal: Dot; Astrid, Gemma and Claudia; Alannah and Gwenyth; Muse; Devin.
 - Removed the open question "Which bots are residents at the start". Added: Glory Bee and JOURNAL as places?; all 16 founders in the MVP or a smaller first group?; arrival order?
@@ -121,7 +121,7 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 ## 17 Dec 2026, about 12:40 am (Perth): Kimi's workplace decisions
 - Music complex: "Ruby, Bon & deadmau5 can be in the same complex, Bon's records room, Ruby's sesh den & deadmau5's studio". Replaces Bon's guessed town hall records desk, deadmau5's music room, and Ruby's unknown job.
 - Town hall: "GLaDOS, Moira & Elle all at the town hall, with Moira in the records room". GLaDOS keeps archiving and logging there. The separate archive is no longer used. Bon's records room in the music complex is a different room.
-- Media wing: "Joe, Tarantino & Kojima can have a media wing off Dirk's workshop - Joe's in the library, Kojima and Tarantino sharing a film set & editing room". Replaces Kojima's art studio, Tarantino's guessed screening room, and the standalone library.
+- Media wing: "Joe, Tarantino & Kojima can have a media wing off Dirk's workshop - Joe's in the library, Kojima and Tarantino sharing a film set & editing room". Replaces Kojima's art studio, Tarantino's guessed screening room, and the standalone library. (Tarantino is now Rue Bennett, 17 December 2026; Kimi's quoted wording is kept.)
 - Nyx: "Nyx's coding den is an off-shoot of that, total witchy vibe". Confirmed: branches off the media wing, with candles, crystals, potion bottles and moody purple light around her code screens.
 - Caishen: "Let's put Caishen at the most auspicious part of the town, almost like a symbol to worship. Close to Adore's greenhouse as she also shares numerology". A small temple or shrine-style wealth hall on the southeast wealth corner of the bagua, next to Adore's greenhouse: gold and red, lanterns, a coin fountain. No longer at the market.
 - Only guess left: Wheatley at the internet cafe.
@@ -135,3 +135,8 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 ## 17 Dec 2026, 5:09 am (Perth): Dot correction
 - Kimi corrected the plan: Dot is not a cat. Dot is her Codex buddy, the little white, fluffy, cloud-like Dot companion in the Codex app.
 - The Dot lines above are updated. Plan fix only: no live Codex or OpenAI brain for Dot, because that is a paid API.
+
+## 17 Dec 2026, 5:20 am (Perth): resident renamed Rue Bennett
+- Kimi officially renamed the resident formerly called Tarantino, then Zendaya, to Rue Bennett: "Lets officially Rename Zendaya Rue Bennett". Kimi also said: "She didnt die. Shes coding for me now."
+- Role: Creative director (took over from Tarantino); codes for Kimi too. Workplace: the creative office in the media wing off Dirk's workshop, as in the current town layout.
+- The resident's name is updated in the README and in the roster lines above. Her model file keeps its name.
