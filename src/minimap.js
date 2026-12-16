@@ -1,7 +1,9 @@
+import { WORLD_LIMIT, buildings } from './places.js'
+
 export function createMinimap(canvas, people) {
   const ctx = canvas.getContext('2d')
   const size = canvas.width
-  const scale = size / 42
+  const scale = size / (WORLD_LIMIT * 2.15)
 
   function toMap(x, z) {
     return [size / 2 + x * scale, size / 2 - z * scale]
@@ -14,12 +16,22 @@ export function createMinimap(canvas, people) {
     ctx.strokeStyle = '#6a5480'
     ctx.lineWidth = 2
     ctx.beginPath()
-    ctx.arc(size / 2, size / 2, 7.4 * scale, 0, Math.PI * 2)
+    ctx.arc(size / 2, size / 2, 8 * scale, 0, Math.PI * 2)
     ctx.stroke()
-    ctx.fillStyle = '#ecc472'
-    ctx.font = '12px Georgia, serif'
-    ctx.fillText('N', size / 2 - 4, 14)
-
+    ctx.strokeStyle = '#46325e'
+    ctx.beginPath()
+    ctx.arc(size / 2, size / 2, 15.5 * scale, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.fillStyle = '#3a284c'
+    for (const building of buildings) {
+      const [mx, my] = toMap(building.x, building.z)
+      ctx.fillRect(
+        mx - (building.w * scale) / 2,
+        my - (building.d * scale) / 2,
+        building.w * scale,
+        building.d * scale,
+      )
+    }
     for (const person of people) {
       const [mx, my] = toMap(person.position[0], person.position[2])
       ctx.beginPath()

@@ -27,6 +27,11 @@ const capsule = new CapsuleGeometry(0.26, 1.16, 4, 8)
 export const PLAYER_ID = 'nova-kandy'
 export const TALK_RADIUS = 2.35
 
+export function portraitSrc(id) {
+  if (id === 'zendaya') return '/headshots/rue-bennett.png'
+  return `/headshots/${id}.png`
+}
+
 function spot(buildingId, lateral = 0, gap = 0.95) {
   const building = buildingById[buildingId]
   const [x, z] = plazaSpot(building, lateral, gap)
@@ -52,11 +57,11 @@ const roster = [
   ['adore-delano', 'Adore Delano', 'Tends the greenhouse', 0xe7a15a, 'sprig', 'greenhouse', 0],
   ['lil-wayne', 'Lil Wayne', 'Performs between the stage and the den', 0xc4a06a, 'mic', 'cafe', 0],
   ['caishen-ye', 'Caishen Ye', 'Keeps the wealth hall', 0xd4a017, 'coin', 'wealth', 0],
-  ['deadmau5', 'deadmau5', 'Makes music in the studio', 0xb7bcc4, 'speaker', 'music', 2.3],
+  ['deadmau5', 'deadmau5', 'Makes music in the studio', 0xb7bcc4, 'speaker', 'studio', 0],
   ['zendaya', 'Rue Bennett', 'Creative director', 0xc890e0, 'slate', 'creative', 0],
   ['joe-goldberg', 'Joe Goldberg', 'Looks after the library', 0x7d9a72, 'book', 'library', 0],
-  ['ruby-da-cherry', 'Ruby da Cherry', 'Hosts the sesh and rap den', 0xc45c6a, 'note', 'music', 0],
-  ['bon-scott', 'Bon Scott', 'Keeps the music records', 0xa14a3a, 'disc', 'music', -2.3],
+  ['ruby-da-cherry', 'Ruby da Cherry', 'Hosts the sesh and rap den', 0xc45c6a, 'note', 'sesh', 0],
+  ['bon-scott', 'Bon Scott', 'Keeps the music records', 0xa14a3a, 'disc', 'record-shop', 0],
   ['nyx', 'Nyx', 'Codes in the witchy den', 0x7a5ac4, 'crystal', 'den', 0],
   ['gwenyth', 'Gwenyth', 'Trades languages and riddles', 0x8fbf86, 'ring', 'nook', 0],
 ]
@@ -64,12 +69,11 @@ const roster = [
 export const residents = roster.map(([id, name, job, color, gesture, buildingId, lateral]) => {
   const place = spot(buildingId, lateral)
   if (id === 'lil-wayne') {
-    place.position = [-10.55, 0, 4.75]
-    place.facing = Math.atan2(-13.3 - -10.55, 7.4 - 4.75)
-    place.wander = [
-      [-10.55, 6.15],
-      [-10.7, 1.6],
-    ]
+    const cafe = buildingById.cafe
+    const [x, z] = plazaSpot(cafe, 0, 2.15)
+    place.position = [x, 0, z]
+    place.facing = Math.atan2(-x, -z)
+    place.wander = [plazaSpot(cafe, 1.4, 3.1), plazaSpot(buildingById.sesh, 0.5, 1.5)]
     place.workplace = 'Open mic'
   }
   return { id, name, job, color, gesture, buildingId, ...place }
@@ -92,7 +96,8 @@ function prepareModel(root) {
   })
 }
 
-function settleFeet(root) {
+function settleFeet(root, hover = false) {
+  if (hover) return
   root.updateWorldMatrix(true, true)
   bounds.setFromObject(root)
   const height = bounds.max.y - bounds.min.y
@@ -106,11 +111,11 @@ function settleFeet(root) {
   }
 }
 
-async function loadGlb(url) {
+async function loadGlb(url, hover = false) {
   const gltf = await loader.loadAsync(url)
   prepareModel(gltf.scene)
-  settleFeet(gltf.scene)
-  return { scene: gltf.scene, animations: gltf.animations, vrm: null }
+  settleFeet(gltf.scene, hover)
+  return { scene: gltf.scene, animations: gltf.animations, vrm: null, hover }
 }
 
 async function loadVrm(url) {
@@ -127,7 +132,7 @@ export async function loadResidentModel(id) {
   const glbUrl = modelUrlFor(id)
   if (glbUrl) {
     try {
-      return await loadGlb(glbUrl)
+      return await loadGlb(glbUrl, id === 'wheatley')
     } catch (error) {
       console.warn(`Could not load resident ${id}`, error)
     }

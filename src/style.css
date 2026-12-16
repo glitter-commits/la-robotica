@@ -39,8 +39,32 @@ body {
 .title-card {
   top: 16px;
   left: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
   padding: 12px 16px 14px;
-  max-width: min(280px, calc(100vw - 32px));
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+#nova-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ecc472;
+  flex: none;
+}
+
+#clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#clock-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .eyebrow {
@@ -73,16 +97,27 @@ h1 {
 }
 
 .map-card {
-  top: 16px;
-  right: 16px;
-  padding: 8px 8px 6px;
-  width: 184px;
+  position: fixed;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  width: 214px;
+  margin: 0;
+}
+
+.map-frame {
+  width: 214px;
+  height: 214px;
+  display: grid;
+  place-items: center;
+  background: url('/ui/minimap-frame.png') center / contain no-repeat;
 }
 
 #map {
   display: block;
-  width: 168px;
-  height: 168px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
 }
 
 #map-caption {
@@ -92,12 +127,35 @@ h1 {
   font-size: 0.82rem;
 }
 
+.speech-card[hidden] {
+  display: none;
+}
+
 .speech-card {
+  position: fixed;
+  z-index: 2;
   left: 50%;
   bottom: 88px;
   transform: translateX(-50%);
-  width: min(420px, calc(100vw - 32px));
-  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: min(520px, calc(100vw - 32px));
+  min-height: 132px;
+  padding: 28px 36px 42px 28px;
+  border: none;
+  background: url('/ui/speech-bubble-A.png') center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+#speech-portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ecc472;
+  flex: none;
+  background: #241433;
 }
 
 #speech-who {

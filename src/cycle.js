@@ -10,6 +10,14 @@ const scratch = new Color()
 
 export const CYCLE_SECONDS = 8 * 60
 
+export function blockForClock(t) {
+  const hour = (t * 24 + 6) % 24
+  if (hour >= 6 && hour < 12) return 'morning'
+  if (hour >= 12 && hour < 17) return 'afternoon'
+  if (hour >= 17 && hour < 22) return 'evening'
+  return 'night'
+}
+
 function phaseFor(t, elev) {
   if (elev > 0.35) return 'Day'
   if (elev < -0.15) return 'Night'
@@ -34,6 +42,7 @@ export function describeCycle(t) {
     dayAmount: Math.max(0, elev),
     nightAmount: Math.max(0, -elev),
     phase: phaseFor(wrapped, elev),
+    block: blockForClock(wrapped),
     clock: clockFor(wrapped),
   }
 }
@@ -48,8 +57,8 @@ export function createCycle(parts) {
     parts.fog.color.copy(scratch)
 
     const swing = Math.sin((info.t - 0.25) * Math.PI * 2)
-    parts.sun.position.set(swing * 7, 4.5 + info.dayAmount * 1.15, 13.5)
-    parts.moon.position.set(-swing * 6, 4.7 + info.nightAmount * 0.7, 13)
+    parts.sun.position.set(swing * 36, 26 + info.dayAmount * 16, -28)
+    parts.moon.position.set(-swing * 16, 18 + info.nightAmount * 8, 42)
     parts.sun.visible = info.dayAmount > 0.08
     parts.moon.visible = info.dayAmount < 0.45
     parts.sunLight.position.copy(parts.sun.position)
@@ -59,10 +68,23 @@ export function createCycle(parts) {
     parts.hemi.intensity = 0.32 + info.dayAmount * 0.75
 
     const glow = 0.04 + (Math.max(0, 0.15 - info.elev) / 1.15) ** 1.05 * 2.4
+    const lampsOn = Math.min(1, Math.max(0, (0.28 - info.elev) / 0.42))
     for (const material of parts.glows) material.emissiveIntensity = glow
     parts.lampMaterial.color.copy(lampDim).lerp(lampOn, Math.min(1, glow))
-    for (const light of parts.lampLights) light.intensity = 0.25 + info.nightAmount * 6.5
+    for (const light of parts.lampLights) {
+      if (light === parts.fireLight) continue
+      light.intensity = 0.25 + info.nightAmount * 6.5
+    }
     if (parts.stars) parts.stars.opacity = 0.08 + info.nightAmount * 0.9
+    if (parts.stringMaterial) {
+      parts.stringMaterial.emissiveIntensity = 0.02 + lampsOn * 2.6
+      parts.stringMaterial.opacity = 0.04 + lampsOn * 0.96
+    }
+    if (parts.wireMaterial) parts.wireMaterial.opacity = 0.08 + lampsOn * 0.85
+    if (parts.poolMaterial) parts.poolMaterial.opacity = 0.02 + lampsOn * 0.22
+    if (parts.haloMaterial) parts.haloMaterial.opacity = info.nightAmount * 0.55
+    if (parts.fireMaterial) parts.fireMaterial.opacity = 0.55 + lampsOn * 0.4
+    if (parts.fireLight) parts.fireLight.intensity = 0.35 + lampsOn * 4.4
 
     const shade = info.nightAmount * 0.45
     for (const flat of parts.flats) {
