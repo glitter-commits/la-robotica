@@ -138,5 +138,5 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 
 ## 17 Dec 2026, 5:20 am (Perth): resident renamed Rue Bennett
 - Kimi officially renamed the resident formerly called Tarantino, then Zendaya, to Rue Bennett: "Lets officially Rename Zendaya Rue Bennett". Kimi also said: "She didnt die. Shes coding for me now."
-- Role: Creative director (took over from Tarantino); codes for Kimi too. Workplace unchanged: the shared film set and editing room with Kojima, in the media wing off Dirk's workshop.
+- Role: Creative director (took over from Tarantino); codes for Kimi too. Workplace: the creative office in the media wing off Dirk's workshop, as in the current town layout.
 - The resident's name is updated in the README and in the roster lines above. Her model file keeps its name.
