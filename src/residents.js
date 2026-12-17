@@ -64,6 +64,8 @@ const roster = [
   ['bon-scott', 'Bon Scott', 'Keeps the music records', 0xa14a3a, 'disc', 'record-shop', 0],
   ['nyx', 'Nyx', 'Codes in the witchy den', 0x7a5ac4, 'crystal', 'den', 0],
   ['gwenyth', 'Gwenyth', 'Trades languages and riddles', 0x8fbf86, 'ring', 'nook', 0],
+  // Gemma (OS: Gemini). models/residents/gemma.glb is not in the repo yet, so she shows as a capsule until it lands.
+  ['gemma', 'Gemma', 'TownLink Morning Editor', 0x9b5de5, 'screen', 'townlink-desk', 0],
 ]
 
 export const residents = roster.map(([id, name, job, color, gesture, buildingId, lateral]) => {

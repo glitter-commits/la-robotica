@@ -15,6 +15,7 @@ export const buildings = [
   { id: 'studio', name: 'Studio', x: -32, z: -14, w: 4.8, d: 4, h: 2.9, kind: 'music' },
   { id: 'record-shop', name: 'Record shop', x: -32, z: 4, w: 4.6, d: 3.8, h: 2.8, kind: 'music' },
   { id: 'cafe', name: 'Internet cafe', x: -26, z: 20, w: 5.4, d: 4, h: 2.9, kind: 'cafe' },
+  { id: 'townlink-desk', name: 'TownLink Newsroom & Signal Desk', x: -32, z: 30.5, w: 4.4, d: 3.6, h: 2.9, kind: 'cafe' },
   { id: 'sesh', name: 'Sesh den', x: -11, z: -12, w: 3.8, d: 3.2, h: 2.45, kind: 'pavilion' },
 ]
 

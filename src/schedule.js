@@ -21,6 +21,7 @@ const homeBuilding = {
   'bon-scott': 'record-shop',
   nyx: 'den',
   gwenyth: 'nook',
+  gemma: 'townlink-desk',
 }
 
 function residentId(id) {
@@ -37,6 +38,7 @@ function placeKey(location) {
   if (text.includes('records')) return 'records'
   if (text.includes('film') || text.includes('editing')) return 'editing'
   if (text.includes('library')) return 'library'
+  if (text.includes('townlink') || text.includes('newsroom')) return 'townlink-desk'
   if (text.includes('workshop')) return 'workshop'
   if (text.includes('town hall')) return 'town-hall'
   if (text.includes('cafe')) return 'cafe'

@@ -686,6 +686,7 @@ const PROP_KITS = {
   'town-hall': (ctx, spec) => addPortico(ctx, spec),
   records: (ctx, spec) => addPlaque(ctx, spec),
   cafe: (ctx, spec) => addTerminal(ctx, spec),
+  'townlink-desk': (ctx, spec) => addTerminal(ctx, spec),
   den: (ctx, spec) => addDenKit(ctx, spec),
   nook: (ctx, spec) => addNookKit(ctx, spec),
   sesh: (ctx, spec) => addSeshLanterns(ctx, spec),
