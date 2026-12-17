@@ -59,6 +59,7 @@ export function createPlayer(scene) {
 
   const actions = new Map()
   let mixer = null
+  let body = null
   let current = null
   let clipName = 'idle'
   let yaw = 0
@@ -76,7 +77,12 @@ export function createPlayer(scene) {
   }
 
   function setModel(root, animations = []) {
+    if (body) group.remove(body)
+    body = root
     group.add(root)
+    actions.clear()
+    current = null
+    if (mixer) mixer.stopAllAction()
     mixer = new AnimationMixer(root)
     for (const name of CLIP_ORDER) {
       const clip = findClip(animations, name)

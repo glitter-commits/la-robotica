@@ -45,16 +45,6 @@ export function createNpc(scene, resident, loaded) {
     vrm = loaded.vrm
     if (vrm) calmSkirtSprings(vrm)
     else if (!loaded.animations?.length) relaxHorizontalArms(loaded.scene)
-    if (loaded.animations?.length) {
-      mixer = new AnimationMixer(loaded.scene)
-      for (const clip of loaded.animations) {
-        const action = mixer.clipAction(clip)
-        action.setLoop(LoopRepeat, Infinity)
-        actions.set(clipKey(clip.name), action)
-      }
-      const idle = actions.get('idle')
-      if (idle) idle.play()
-    }
     const label = makeLabel(resident.name, 1.45)
     label.position.y = loaded.hover ? 1.9 : 2.2
     root.add(label)
@@ -94,13 +84,49 @@ export function createNpc(scene, resident, loaded) {
   const goal = new Vector3(resident.position[0], 0, resident.position[2])
   const circle = { x: root.position.x, z: root.position.z, radius: 0.42 }
 
-  if (mixer) {
+  let placeholder = !loaded
+
+  function bindMixer(model) {
+    actions.clear()
+    if (mixer) mixer.stopAllAction()
+    mixer = null
+    if (!model.animations?.length) return
+    mixer = new AnimationMixer(model.scene)
+    for (const clip of model.animations) {
+      const action = mixer.clipAction(clip)
+      action.setLoop(LoopRepeat, Infinity)
+      actions.set(clipKey(clip.name), action)
+    }
+    const idle = actions.get('idle')
+    if (idle) idle.play()
     mixer.addEventListener('finished', (event) => {
       if (event.action !== actions.get('wave')) return
       waving = false
       const nextName = mode === 'walk' && actions.has('walk') ? 'walk' : 'idle'
       play(nextName, true)
     })
+  }
+
+  if (loaded) bindMixer(loaded)
+
+  function adoptModel(model) {
+    if (!placeholder || !model?.scene) return false
+    placeholder = false
+    while (bob.children.length) bob.remove(bob.children[0])
+    bob.add(model.scene)
+    prop = null
+    vrm = model.vrm ?? null
+    if (vrm) calmSkirtSprings(vrm)
+    else if (!model.animations?.length) relaxHorizontalArms(model.scene)
+    bindMixer(model)
+    const label = makeLabel(resident.name, 1.45)
+    label.position.y = model.hover ? 1.9 : 2.2
+    root.add(label)
+    if (vrm) {
+      poseRelaxedArms(vrm, 0)
+      settleSprings(vrm)
+    }
+    return true
   }
 
   function play(name, force = false) {
@@ -200,6 +226,7 @@ export function createNpc(scene, resident, loaded) {
     resident,
     circle,
     wave,
+    adoptModel,
     update,
     get activity() {
       return activity

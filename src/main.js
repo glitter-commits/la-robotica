@@ -32,6 +32,24 @@ const speechLine = document.querySelector('#speech-line')
 const mapCaption = document.querySelector('#map-caption')
 const talkButton = document.querySelector('#btn-wave')
 
+function webglAvailable() {
+  try {
+    const canvas = document.createElement('canvas')
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return Boolean(gl)
+  } catch {
+    return false
+  }
+}
+
+if (!webglAvailable()) {
+  status.textContent = 'This browser cannot show the town. Turn WebGL on, or try Chrome, Firefox, or Safari.'
+} else {
+  mountTown()
+}
+
+function mountTown() {
 const renderer = new WebGLRenderer({ antialias: true })
 renderer.outputColorSpace = SRGBColorSpace
 renderer.toneMapping = ACESFilmicToneMapping
@@ -145,32 +163,61 @@ function showSpeech(npc) {
   npc.wave()
 }
 
-async function boot() {
-  const novaPromise = loadResidentModel(PLAYER_ID)
-  await Promise.all(
-    residents.map(async (resident) => {
-      const loaded = await loadResidentModel(resident.id)
-      if (!loaded) missing.push(resident.id)
-      const npc = createNpc(scene, resident, loaded)
-      npcs.push(npc)
-      if (resident.id === 'ruby-da-cherry') view.ruby = Boolean(loaded)
-      if (resident.id === 'nyx') view.nyx = Boolean(loaded)
-      view.count = npcs.length
-    }),
-  )
+function yieldFrame() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
+}
 
-  const nova = await novaPromise
-  view.clips = nova ? nova.animations.map((clip) => clip.name) : []
-  if (nova) player.setModel(nova.scene, nova.animations)
-  else {
-    const standIn = createPlaceholder({
-      name: 'Nova Kandy',
-      color: 0xc890e0,
-      gesture: 'note',
-    })
-    player.setModel(standIn.group, [])
+async function loadOne(id) {
+  try {
+    return await loadResidentModel(id)
+  } catch (error) {
+    console.warn(`Could not load resident ${id}`, error)
+    return null
   }
-  status.textContent = 'Walk up to someone.'
+}
+
+async function loadBodies() {
+  try {
+    const nova = await loadOne(PLAYER_ID)
+    view.clips = nova ? nova.animations.map((clip) => clip.name) : []
+    if (nova) player.setModel(nova.scene, nova.animations)
+  } catch (error) {
+    console.warn('Could not load Nova Kandy', error)
+  }
+
+  for (const npc of npcs) {
+    await yieldFrame()
+    const loaded = await loadOne(npc.resident.id)
+    if (!loaded) {
+      missing.push(npc.resident.id)
+      continue
+    }
+    try {
+      if (!npc.adoptModel(loaded)) missing.push(npc.resident.id)
+      else if (npc.resident.id === 'ruby-da-cherry') view.ruby = true
+      else if (npc.resident.id === 'nyx') view.nyx = true
+    } catch (error) {
+      console.warn(`Could not show resident ${npc.resident.id}`, error)
+      missing.push(npc.resident.id)
+    }
+  }
+}
+
+function boot() {
+  const standIn = createPlaceholder({
+    name: 'Nova Kandy',
+    color: 0xc890e0,
+    gesture: 'note',
+  })
+  player.setModel(standIn.group, [])
+  for (const resident of residents) {
+    npcs.push(createNpc(scene, resident, null))
+  }
+  view.count = npcs.length
+  status.textContent = 'The plaza is open.'
+  void loadBodies()
 }
 
 window.addEventListener('resize', () => {
@@ -242,3 +289,4 @@ function frame(now) {
 
 requestAnimationFrame(frame)
 boot()
+}
