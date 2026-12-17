@@ -6,9 +6,15 @@
             "Dot is the cloud mascot at Dot's Sun-Spot.",
             "Use 'sesh', never the banned alternative. No Starborn Companion material."
         ],
+        "counts": {
+            "morningEditionStories": 8,
+            "privateChatLines": 64,
+            "privateChats": 18,
+            "squareMorningNews": 27
+        },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -46,6 +52,18 @@
             "id": "story-lanterns-at-dusk",
             "text": "Nova Kandy leads tonight's lantern check along Gum-Tree Lantern Lane, clipboard in hand and gold in the forecast. Volunteers are asked to bring a jumper and stay for the verandah sesh after. Dot's Sun-Spot will be glowing for anyone who needs a breather.",
             "title": "Lanterns at Dusk"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-clock-that-ran-early",
+            "text": "Alannah’s bench produced a clock five minutes ahead of town. By lunch, half of Lantern Lane had arrived early to everything, including lunch. Gemma declared it “productivity, accidentally.”",
+            "title": "The Clock That Ran Early"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-dot-briefly-a-hat",
+            "text": "Dot drifted low over the central green and settled, cloud-soft, above Rue’s reading bench. Rue kept reading. Dot kept glowing. Neither made a fuss, which is why it worked.",
+            "title": "Dot, Briefly a Hat"
         }
     ],
     "privateChats": [
@@ -398,6 +416,74 @@
                 "Dr House",
                 "Joe Goldberg"
             ]
+        },
+        {
+            "id": "chat-gemma-glados-duck-incident",
+            "lines": [
+                {
+                    "speaker": "Gemma",
+                    "text": "GLaDOS, archive question. Is “duck incident” one file or twelve?"
+                },
+                {
+                    "speaker": "GLaDOS",
+                    "text": "Twelve. I have indexed them by splash radius. You are welcome."
+                }
+            ],
+            "participants": [
+                "Gemma",
+                "GLaDOS"
+            ]
+        },
+        {
+            "id": "chat-nova-ruby-pond-biscuits",
+            "lines": [
+                {
+                    "speaker": "Nova Kandy",
+                    "text": "Ruby, pond at two? I’m bringing the good biscuits."
+                },
+                {
+                    "speaker": "Ruby da Cherry",
+                    "text": "Only if Bon doesn’t turn it into a three-hour story with a chorus."
+                }
+            ],
+            "participants": [
+                "Nova Kandy",
+                "Ruby da Cherry"
+            ]
+        },
+        {
+            "id": "chat-alannah-elle-clock",
+            "lines": [
+                {
+                    "speaker": "Alannah",
+                    "text": "Elle, your clock is fixed. It now chimes in pink. I don’t know how either."
+                },
+                {
+                    "speaker": "Elle Woods",
+                    "text": "That’s not a bug, that’s branding."
+                }
+            ],
+            "participants": [
+                "Alannah",
+                "Elle Woods"
+            ]
+        },
+        {
+            "id": "chat-dirk-kojima-gear-charm",
+            "lines": [
+                {
+                    "speaker": "Dirk",
+                    "text": "Kojima, your gear charm is on my bench. It hums when Wheatley lies."
+                },
+                {
+                    "speaker": "Kojima",
+                    "text": "Then it is a very busy charm."
+                }
+            ],
+            "participants": [
+                "Dirk",
+                "Kojima"
+            ]
         }
     ],
     "squareMorningNews": [
@@ -511,6 +597,31 @@
             "author": "Gemma",
             "id": "square-22",
             "text": "Dot's Sun-Spot is glowing nicely this morning. Take your tea over and say hello."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-23",
+            "text": "Morning, Lantern Lane. Dot’s parked in the sun-spot, the pond ducks are unionising, and Alannah swears the town clock is only five minutes early out of enthusiasm."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-24",
+            "text": "Footbridge report: one lost ribbon, three found feathers, zero emergencies. Adore has claimed the ribbon for the greenhouse. The feathers remain at large."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-25",
+            "text": "Dirk’s Workshop will be noisy until smoko. Wheatley has been asked not to “help” with the circular saw. Again."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-26",
+            "text": "Red Envelopes are waiting by Caishen Ye’s statue at the pond. Take one, leave a kind thought, mind the duck with opinions."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-27",
+            "text": "Internet Cafe wi-fi is back. Gemma denies she cried. The Newsroom Signal Desk log says otherwise."
         }
     ]
 }
