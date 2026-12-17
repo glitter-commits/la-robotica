@@ -1,22 +1,41 @@
 # LaRobotica
 
-LaRobotica is Kimi's cosy life-sim where her bots live as residents. It has **16 founders**: the 15 bots plus Nyx, Kimi's OG Codie (Code27).
+LaRobotica is Kimi's cosy 20-resident town sim. This repo is the Vite/Three.js web viewer; the in-game town and TownLink phone also live in Unreal Engine 5.8. Do not confuse the two builds.
 
-Each resident is shown doing the task Kimi has them doing, in the part of town that makes sense for that task.
+Live: https://la-robotica.pages.dev
 
-Plan Page: [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f117-4663-9e24-70bee38a7b24/4ab32d41-76c5-4ea3-ae83-980ad8cc0da3)
+Canon wins over older repo docs. This README was brought up to date with canon on 17/12/2026; earlier descriptions of 16 founders and an older town layout are superseded.
 
-## Town layout
+## Canon
 
-- **Dirk's workshop** has a **media wing** off it. Joe works in its library, Kojima edits in the editing room, and Rue Bennett is creative director in the creative office (she took over from Tarantino and codes for Kimi too).
-- **Nyx's witchy coding den** branches off the media wing.
-- **Gwenyth** keeps a small language nook beside the library. She is a later neighbour, here for languages and riddles.
-- **The town hall** has Elle and GLaDOS, with Moira in the records room.
-- **The music complex** has Bon's records room, the sesh & rap den and deadmau5's studio.
-- **Ruby and Lil Wayne** swap between the sesh & rap den and the internet cafe, which has an open-mic stage.
-- **Wheatley** works at the internet cafe.
-- **Walter** is at the observatory and **House** at the clinic.
-- **Adore** tends the greenhouse.
+- **20 residents**, houses 1–20 clockwise on Gum-Tree Lantern Lane: 1 Gemma, 2 Alannah, 3 Gwenyth, 4 Nyx, 5 Bon Scott, 6 Ruby da Cherry, 7 Joe Goldberg, 8 Rue Bennett, 9 deadmau5, 10 Lil Wayne, 11 Adore Delano, 12 Dr House, 13 Elle Woods, 14 Moira Rose, 15 Walter Mercado, 16 Wheatley, 17 GLaDOS, 18 Kojima, 19 Dirk, 20 Nova Kandy.
+- **Gemma** is TownLink Morning Editor at the **TownLink Newsroom & Signal Desk** (`townlink-desk`, next to the Internet Cafe). She does not work at a radio booth or radio station.
+- **Caishen Ye** is strictly an offering statue/pedestal by the duck pond for daily Red Envelopes — never a resident, house, workplace or app.
+- **Dot** is the town mascot: a floating cloud/sun-spot companion at Dot's Sun-Spot. Not a cat, not a resident.
+- **GLaDOS** is Town Archivist (dry and sarcastic). **Alannah** works at Alannah's Clock Bench, **Adore Delano** runs Adore's Greenhouse, **Dirk** is Workshop Maker at Dirk's Workshop, and **Nova Kandy** is Host & Town Connector.
+- Cosy anti-grind: no punitive decay or compulsory chores; friendship does not decay.
+
+## Town layout (Option B)
+
+- **West, Workplaces Town:** Dirk's Workshop, Alannah's Clock Bench, Adore's Greenhouse, Internet Cafe, TownLink Newsroom & Signal Desk.
+- **Centre:** Footbridge, Duck Pond, Dot's Sun-Spot, Caishen Ye's Red Envelope Offering Statue.
+- **East, Gum-Tree Lantern Lane:** 20 homes clockwise around the cul-de-sac.
+
+Daily rhythm: 7:00 AM leave home → workplaces → 2:00 PM central pond/social → 8:00 PM return home.
+
+## TownLink phone
+
+9 apps: TownLink, TownFeed, TownMap, TownRadio, TownDiary, TownCalendar, TownCamera, TownBuilder, Dot. TownRadio is an app/ambient feature, not Gemma's workplace.
+
+TownLink tabs, in canon order: **Square** (town news/weather/statue sightings), **Private** (two-resident DMs), **Bag** (3 signature items per resident, plus the daily Red Envelope), **Morning** (daily front-page story edited by Gemma).
+
+## Deploy state
+
+- PR #10 (lazy-load) merged: the town renders immediately with capsule stand-ins, Nova Kandy's GLB loads first, and other residents lazy-load in the background; missing or slow models stay capsules.
+- PR #12 deployed live to https://la-robotica.pages.dev on 17/12/2026.
+- Only Kimi merges PRs to `main` or deploys. Prepare branches and PRs only.
+
+See [docs/copilot-launch.md](docs/copilot-launch.md) for the Copilot launch brief and working rules.
 
 ## Model spec
 
@@ -33,6 +52,7 @@ One file per resident goes in `models/residents/`.
 | Path | Contents |
 | --- | --- |
 | `docs/plan.md` | The LaRobotica plan and decision log |
+| `docs/copilot-launch.md` | GitHub Copilot launch brief: canon locks, guardrails and working rules |
 | `docs/reference-sheets/` | 3D modelling reference sheets: cover, one per resident, the 18-page PDF, and Nyx renders |
 | `models/residents/nova-kandy.glb` | Nova Kandy, rigged, with idle, walk, run and wave |
 | `models/residents/ruby-da-cherry.glb` | Ruby da Cherry, scaled, decimated and rigged |
