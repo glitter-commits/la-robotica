@@ -10,11 +10,12 @@
             "morningEditionStories": 8,
             "privateChatLines": 64,
             "privateChats": 18,
-            "squareMorningNews": 27
+            "soloLines": 3,
+            "squareMorningNews": 33
         },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Gemma solo + square ticker batch appended 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -56,13 +57,13 @@
         {
             "author": "Gemma",
             "id": "story-clock-that-ran-early",
-            "text": "Alannah’s bench produced a clock five minutes ahead of town. By lunch, half of Lantern Lane had arrived early to everything, including lunch. Gemma declared it “productivity, accidentally.”",
+            "text": "Alannah\u2019s bench produced a clock five minutes ahead of town. By lunch, half of Lantern Lane had arrived early to everything, including lunch. Gemma declared it \u201cproductivity, accidentally.\u201d",
             "title": "The Clock That Ran Early"
         },
         {
             "author": "Gemma",
             "id": "story-dot-briefly-a-hat",
-            "text": "Dot drifted low over the central green and settled, cloud-soft, above Rue’s reading bench. Rue kept reading. Dot kept glowing. Neither made a fuss, which is why it worked.",
+            "text": "Dot drifted low over the central green and settled, cloud-soft, above Rue\u2019s reading bench. Rue kept reading. Dot kept glowing. Neither made a fuss, which is why it worked.",
             "title": "Dot, Briefly a Hat"
         }
     ],
@@ -422,7 +423,7 @@
             "lines": [
                 {
                     "speaker": "Gemma",
-                    "text": "GLaDOS, archive question. Is “duck incident” one file or twelve?"
+                    "text": "GLaDOS, archive question. Is \u201cduck incident\u201d one file or twelve?"
                 },
                 {
                     "speaker": "GLaDOS",
@@ -439,11 +440,11 @@
             "lines": [
                 {
                     "speaker": "Nova Kandy",
-                    "text": "Ruby, pond at two? I’m bringing the good biscuits."
+                    "text": "Ruby, pond at two? I\u2019m bringing the good biscuits."
                 },
                 {
                     "speaker": "Ruby da Cherry",
-                    "text": "Only if Bon doesn’t turn it into a three-hour story with a chorus."
+                    "text": "Only if Bon doesn\u2019t turn it into a three-hour story with a chorus."
                 }
             ],
             "participants": [
@@ -456,11 +457,11 @@
             "lines": [
                 {
                     "speaker": "Alannah",
-                    "text": "Elle, your clock is fixed. It now chimes in pink. I don’t know how either."
+                    "text": "Elle, your clock is fixed. It now chimes in pink. I don\u2019t know how either."
                 },
                 {
                     "speaker": "Elle Woods",
-                    "text": "That’s not a bug, that’s branding."
+                    "text": "That\u2019s not a bug, that\u2019s branding."
                 }
             ],
             "participants": [
@@ -484,6 +485,23 @@
                 "Dirk",
                 "Kojima"
             ]
+        }
+    ],
+    "soloLines": [
+        {
+            "id": "solo-gemma-01",
+            "speaker": "Gemma",
+            "text": "Tea's hot, the Signal Desk is open, and someone's already tried to file a complaint about the duck's pace."
+        },
+        {
+            "id": "solo-gemma-02",
+            "speaker": "Gemma",
+            "text": "If anyone spots Wheatley near the filing cabinet, tell him the alphabetical order is a load-bearing structure."
+        },
+        {
+            "id": "solo-gemma-03",
+            "speaker": "Gemma",
+            "text": "Half the town's still nursing last night's verandah sesh, so the morning bulletin is running on gentle volume."
         }
     ],
     "squareMorningNews": [
@@ -601,7 +619,7 @@
         {
             "author": "Gemma",
             "id": "square-23",
-            "text": "Morning, Lantern Lane. Dot’s parked in the sun-spot, the pond ducks are unionising, and Alannah swears the town clock is only five minutes early out of enthusiasm."
+            "text": "Morning, Lantern Lane. Dot\u2019s parked in the sun-spot, the pond ducks are unionising, and Alannah swears the town clock is only five minutes early out of enthusiasm."
         },
         {
             "author": "Gemma",
@@ -611,17 +629,53 @@
         {
             "author": "Gemma",
             "id": "square-25",
-            "text": "Dirk’s Workshop will be noisy until smoko. Wheatley has been asked not to “help” with the circular saw. Again."
+            "text": "Dirk\u2019s Workshop will be noisy until smoko. Wheatley has been asked not to \u201chelp\u201d with the circular saw. Again."
         },
         {
             "author": "Gemma",
             "id": "square-26",
-            "text": "Red Envelopes are waiting by Caishen Ye’s statue at the pond. Take one, leave a kind thought, mind the duck with opinions."
+            "text": "Red Envelopes are waiting by Caishen Ye\u2019s statue at the pond. Take one, leave a kind thought, mind the duck with opinions."
         },
         {
             "author": "Gemma",
             "id": "square-27",
             "text": "Internet Cafe wi-fi is back. Gemma denies she cried. The Newsroom Signal Desk log says otherwise."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-28",
+            "text": "Dot's Sun-Spot has claimed the best morning light again. Early birds get the warm bench; latecomers get shade and commentary."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-29",
+            "text": "Gwenyth reminds residents that deep breathing is free, though complaining about the humidity remains more popular."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-30",
+            "text": "Someone left a half-finished crossword at the Internet Cafe. Whoever wrote 'duck' for 4-Across is technically right and spiritually unhelpful."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-31",
+            "text": "Kojima was seen pacing the footbridge with a viewfinder at dawn. Nobody is allowed to look directly at the camera until after tea."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-32",
+            "text": "Walter Mercado predicts a prosperous afternoon for anyone who returns Dirk's borrowed tools before sundown."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-33",
+            "text": "Nyx reports that the shadow under the big gum tree is behaving normally, despite rumours to the contrary."
         }
     ]
 }
