@@ -77,10 +77,16 @@ export function createInput() {
 
   function attachTouch(stick, knob, runButton, waveButton) {
     let pointerId = null
-    const maxRadius = 34
+
+    function travelRadius() {
+      const stickRect = stick.getBoundingClientRect()
+      const knobRect = knob.getBoundingClientRect()
+      return Math.max(12, (stickRect.width - knobRect.width) / 2)
+    }
 
     function place(event) {
       const rect = stick.getBoundingClientRect()
+      const maxRadius = travelRadius()
       const dx = event.clientX - (rect.left + rect.width / 2)
       const dy = event.clientY - (rect.top + rect.height / 2)
       const distance = Math.hypot(dx, dy) || 1
