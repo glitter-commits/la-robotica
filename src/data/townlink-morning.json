@@ -6,7 +6,6 @@
   "desk": "TownLink Newsroom & Signal Desk",
   "desk_id": "townlink-desk",
   "todo": {
-    "gemma_solo_lines": "TODO: Kimi's 3 Gemma solo lines go into src/lines.json under \"gemma\" once uploaded. Not written here on purpose.",
     "gemma_exchanges": "TODO: Kimi's 19 two-resident exchanges (Gemma + every active resident) go here once uploaded.",
     "alannah": "alannah is featured below but is not in src/residents.js yet."
   },
