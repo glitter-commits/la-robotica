@@ -21,6 +21,42 @@ const vrmUrls = import.meta.glob('../models/residents/*.vrm', {
 const loader = new GLTFLoader()
 loader.register((parser) => new VRMLoaderPlugin(parser))
 
+// Bodies live in models/residents/ and ship as Vite asset URLs beside the bundle.
+// public/models/residents/ is not served. A wrong path on Pages returns the HTML
+// shell with status 200, which must fail fast instead of stalling the town.
+const MODEL_TIMEOUT_MS = 12000
+
+function resolveAssetUrl(url) {
+  if (/^(https?:|\/|data:|blob:)/.test(url)) return url
+  return new URL(url, import.meta.url).href
+}
+
+async function readModelBuffer(url) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), MODEL_TIMEOUT_MS)
+  try {
+    const response = await fetch(resolveAssetUrl(url), { signal: controller.signal })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const type = (response.headers.get('content-type') || '').toLowerCase()
+    if (type.includes('text/html')) throw new Error('model URL returned a page, not a GLB')
+    const buffer = await response.arrayBuffer()
+    if (buffer.byteLength < 12) throw new Error('model file was empty')
+    const magic = String.fromCharCode(...new Uint8Array(buffer, 0, 4))
+    if (magic !== 'glTF') throw new Error('model file was not a GLB')
+    return buffer
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function parseModel(buffer, url) {
+  const base = resolveAssetUrl(url)
+  const resourcePath = base.slice(0, base.lastIndexOf('/') + 1)
+  return new Promise((resolve, reject) => {
+    loader.parse(buffer, resourcePath, resolve, reject)
+  })
+}
+
 const buildingById = Object.fromEntries(buildings.map((building) => [building.id, building]))
 const bounds = new Box3()
 const capsule = new CapsuleGeometry(0.26, 1.16, 4, 8)
@@ -114,14 +150,14 @@ function settleFeet(root, hover = false) {
 }
 
 async function loadGlb(url, hover = false) {
-  const gltf = await loader.loadAsync(url)
+  const gltf = await parseModel(await readModelBuffer(url), url)
   prepareModel(gltf.scene)
   settleFeet(gltf.scene, hover)
   return { scene: gltf.scene, animations: gltf.animations, vrm: null, hover }
 }
 
 async function loadVrm(url) {
-  const gltf = await loader.loadAsync(url)
+  const gltf = await parseModel(await readModelBuffer(url), url)
   const vrm = gltf.userData.vrm
   if (!vrm) return null
   VRMUtils.rotateVRM0(vrm)
