@@ -8,7 +8,6 @@ export const buildings = [
   { id: 'nook', name: 'Language nook', x: -12, z: 17, w: 3.6, d: 3.2, h: 2.35, kind: 'nook' },
   { id: 'den', name: 'Coding den', x: 33, z: 6, w: 4.2, d: 3.6, h: 2.7, kind: 'den' },
   { id: 'greenhouse', name: 'Greenhouse', x: 30, z: -8, w: 5.4, d: 4, h: 2.55, kind: 'glass' },
-  { id: 'wealth', name: 'Wealth hall', x: 24, z: -20, w: 4.8, d: 4.2, h: 3.35, kind: 'shrine' },
   { id: 'observatory', name: 'Observatory', x: 12, z: -23, w: 4.2, d: 4.2, h: 3.2, kind: 'tower' },
   { id: 'records', name: 'Records room', x: 15, z: -33, w: 4.4, d: 3.6, h: 2.95, kind: 'house' },
   { id: 'town-hall', name: 'Town hall', x: 0, z: -33, w: 8.8, d: 4.6, h: 3.7, kind: 'hall' },

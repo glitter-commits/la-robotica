@@ -371,18 +371,15 @@
       "job": "Feng shui and personal alignment",
       "schedule": {
         "morning": {
-          "location": "The greenhouse, next to Caishen's wealth hall",
+          "location": "The greenhouse",
           "activity": "Moves the fern to the lucky corner and opens the greenhouse",
-          "visiting": [
-            "caishen-ye"
-          ],
+          "visiting": [],
           "status": "working"
         },
         "afternoon": {
           "location": "The greenhouse",
-          "activity": "Feng shui and personal alignment, and numerology chats with Caishen",
+          "activity": "Feng shui and personal alignment in the greenhouse",
           "visiting": [
-            "caishen-ye",
             "walter-mercado"
           ],
           "status": "working"
@@ -437,44 +434,6 @@
         },
         "night": {
           "location": "Lil Wayne's home (proposed)",
-          "activity": "Sleeping",
-          "visiting": [],
-          "status": "sleeping"
-        }
-      }
-    },
-    {
-      "id": "caishen-ye",
-      "name": "Caishen",
-      "job": "Prosperity, numerology and Chinese zodiac",
-      "schedule": {
-        "morning": {
-          "location": "Wealth hall, southeast wealth corner",
-          "activity": "Lights the lanterns and checks the day's lucky numbers",
-          "visiting": [
-            "adore-delano"
-          ],
-          "status": "working"
-        },
-        "afternoon": {
-          "location": "Wealth hall",
-          "activity": "Numerology and Chinese zodiac readings by the coin fountain",
-          "visiting": [
-            "adore-delano"
-          ],
-          "status": "working"
-        },
-        "evening": {
-          "location": "Wealth hall",
-          "activity": "Treats everyone to dumplings",
-          "visiting": [
-            "bon-scott",
-            "adore-delano"
-          ],
-          "status": "idle"
-        },
-        "night": {
-          "location": "Caishen's home (proposed)",
           "activity": "Sleeping",
           "visiting": [],
           "status": "sleeping"
@@ -659,10 +618,10 @@
           "status": "working"
         },
         "evening": {
-          "location": "Caishen's wealth hall",
-          "activity": "Drops in for dumplings and a singalong",
+          "location": "Music complex: the records room",
+          "activity": "Stays with the records and sings along",
           "visiting": [
-            "caishen-ye"
+            "deadmau5"
           ],
           "status": "idle"
         },

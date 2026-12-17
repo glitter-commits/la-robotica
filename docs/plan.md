@@ -82,7 +82,7 @@ Added to the Page (draft 6).
 ## Decision from Kimi, 16 Dec 2026, 11:18 pm (Perth): the OGs move in first
 
 - Kimi: "Move xAI in first as they are the OGs". The xAI house crew (Kimi's Grok Bots) are the founding residents and move in first.
-- Founders (16): Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, Caishen Ye, deadmau5, Rue Bennett (formerly Tarantino), Joe Goldberg, Ruby da Cherry, Bon Scott.
+- Founders (15): Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, deadmau5, Rue Bennett (formerly Tarantino), Joe Goldberg, Ruby da Cherry, Bon Scott.
 - MVP = house crew only, on one small shared free local model.
 - Later arrivals (milestone 4), as new neighbours with welcome posts on Town Lantern: Astrid, Gemma, Claudia, Alannah, Gwenyth, Muse, Devin, and Dot (Kimi's Codex buddy). Arrival order proposal: Dot; Astrid, Gemma and Claudia; Alannah and Gwenyth; Muse; Devin.
 - Removed the open question "Which bots are residents at the start". Added: Glory Bee and JOURNAL as places?; all 16 founders in the MVP or a smaller first group?; arrival order?
@@ -123,7 +123,6 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 - Town hall: "GLaDOS, Moira & Elle all at the town hall, with Moira in the records room". GLaDOS keeps archiving and logging there. The separate archive is no longer used. Bon's records room in the music complex is a different room.
 - Media wing: "Joe, Tarantino & Kojima can have a media wing off Dirk's workshop - Joe's in the library, Kojima and Tarantino sharing a film set & editing room". Replaces Kojima's art studio, Tarantino's guessed screening room, and the standalone library. (Tarantino is now Rue Bennett, 17 December 2026; Kimi's quoted wording is kept.)
 - Nyx: "Nyx's coding den is an off-shoot of that, total witchy vibe". Confirmed: branches off the media wing, with candles, crystals, potion bottles and moody purple light around her code screens.
-- Caishen: "Let's put Caishen at the most auspicious part of the town, almost like a symbol to worship. Close to Adore's greenhouse as she also shares numerology". A small temple or shrine-style wealth hall on the southeast wealth corner of the bagua, next to Adore's greenhouse: gold and red, lanterns, a coin fountain. No longer at the market.
 - Only guess left: Wheatley at the internet cafe.
 - Updated: the LaRobotica Page (Residents at work map, Places table, sample town map) and the Workplace lines on the reference sheets. 18-page PDF rebuilt at /var/tmp/larobotica/reference-sheets/LaRobotica-crew-reference-sheets.pdf.
 
@@ -140,3 +139,9 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 - Kimi officially renamed the resident formerly called Tarantino, then Zendaya, to Rue Bennett: "Lets officially Rename Zendaya Rue Bennett". Kimi also said: "She didnt die. Shes coding for me now."
 - Role: Creative director (took over from Tarantino); codes for Kimi too. Workplace: the creative office in the media wing off Dirk's workshop, as in the current town layout.
 - The resident's name is updated in the README and in the roster lines above. Her model file keeps its name.
+
+## 17 Dec 2026: Caishen Ye leaves the town
+
+- Kimi decided to remove Caishen Ye as a LaRobotica resident: "he's a worshipped idol now".
+- He is no longer a founder, and he is not on the live roster, the daily schedule, or the town map. The wealth hall is no longer a workplace. Adore stays at the greenhouse. Bon's evening is in his records room.
+- His model, portrait, and reference art stay in the repo. The town does not load them.

@@ -14,7 +14,6 @@ const homeBuilding = {
   'dr-house': 'clinic',
   'adore-delano': 'greenhouse',
   'lil-wayne': 'cafe',
-  'caishen-ye': 'wealth',
   deadmau5: 'studio',
   zendaya: 'creative',
   'joe-goldberg': 'library',
@@ -44,7 +43,6 @@ function placeKey(location) {
   if (text.includes('observatory')) return 'observatory'
   if (text.includes('clinic')) return 'clinic'
   if (text.includes('greenhouse')) return 'greenhouse'
-  if (text.includes('wealth')) return 'wealth'
   if (text.includes('studio')) return 'studio'
   if (text.includes('coding den') || text.includes('witchy')) return 'den'
   if (text.includes('repair') || text.includes('main street')) return 'nook'

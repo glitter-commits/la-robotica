@@ -440,7 +440,9 @@ export function createTown(scene) {
   const picketMat = flat(0xe4d7c8, 0x6a6058)
   const pickets = new InstancedMesh(new BoxGeometry(0.08, 0.62, 0.08), picketMat, 70)
   let picketCount = 0
-  for (const spec of [buildings[1], buildings[6], buildings[11], buildings[13]]) {
+  const picketHomes = new Set(['library', 'greenhouse', 'clinic', 'record-shop'])
+  for (const spec of buildings) {
+    if (!picketHomes.has(spec.id)) continue
     const framePoint = facePoint(spec, -0.2, spec.w * 0.72)
     for (let i = 0; i < 8; i += 1) {
       const along = i * 0.32
