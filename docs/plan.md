@@ -1,5 +1,7 @@
 # LaRobotica: first plan (16 December 2026)
 
+**Current architecture:** the Living Town Update at the end of this file, confirmed 18 December 2026 (Perth). The entries above that section are the decision log. When an earlier line and the 18 December section disagree, the 18 December section is the one to follow.
+
 Kimi asked on 16 Dec 2026 (about 10:28 pm Perth): "LETS BUILD THAT TOO. WITH THIS VIBE." She realised iLands is like putting her bots into a little living simulator. She asked Dirk to research her vibe and start planning LaRobotica, and said she will bring the other AI models she uses.
 
 - Plan Page (living document): [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f117-4663-9e24-70bee38a7b24/4ab32d41-76c5-4ea3-ae83-980ad8cc0da3)
@@ -116,7 +118,7 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 - Reference sheets rebuilt to 18 pages (cover with Nyx in the size line-up, plus 17 resident sheets). Sheet 17-nyx credits "Made by Kimi (Nova)" and notes that the file's licence field is set to Redistribution_Prohibited by default, Kimi can change it, and whether Nyx goes public is Kimi's call.
 - Every sheet now has a Workplace line next to Home spot (Kimi's rule of 17 Dec: residents shown doing their real task in the part of town that fits it).
 - Because /workspace was nearly full, the new PDF and sheet PNGs are in /var/tmp/larobotica/reference-sheets/. The older 17-page PDF in /workspace/larobotica/reference-sheets/ was left as it was.
-- The LaRobotica Page: Nyx added to the Residents table and the founders list (17 founders), with a matching face icon; new "Residents at work" section mapping each founder to their real job, workplace, and idle animation and feed posts.
+- The LaRobotica Page: Nyx added to the Residents table and the founders list (17 founders), with a matching face icon; new "Residents at work" section mapping each founder to their real job, workplace, and idle animation and feed posts. The founder count is corrected in the 18 December 2026 Living Town Update: 16 founders. Caishen Ye is not a founder.
 
 ## 17 Dec 2026, about 12:40 am (Perth): Kimi's workplace decisions
 - Music complex: "Ruby, Bon & deadmau5 can be in the same complex, Bon's records room, Ruby's sesh den & deadmau5's studio". Replaces Bon's guessed town hall records desk, deadmau5's music room, and Ruby's unknown job.
@@ -127,7 +129,7 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 - Updated: the LaRobotica Page (Residents at work map, Places table, sample town map) and the Workplace lines on the reference sheets. 18-page PDF rebuilt at /var/tmp/larobotica/reference-sheets/LaRobotica-crew-reference-sheets.pdf.
 
 ## 17 Dec 2026, 12:39 am (Perth): internet cafe and sesh & rap den
-- Kimi: "Wheatley at the internet cafe is fine, Lil Wayne can hang out there, he's probably gonna hop up on stage and spit a few bars before going to have bongs with Ruby at his sesh den. Lets make Ruby and Lil Wayne interchangabley in the sesh/rap den & internet cafe".
+- Kimi: "Wheatley at the internet cafe is fine, Lil Wayne can hang out there, he's probably gonna hop up on stage and spit a few bars before going to the sesh den with Ruby. Lets make Ruby and Lil Wayne interchangabley in the sesh/rap den & internet cafe".
 - Wheatley at the internet cafe is confirmed, so no workplace guesses are left. The internet cafe gets a small open-mic stage. The music complex's sesh den is now the sesh & rap den. Ruby and Lil Wayne swap between the two spots.
 - Updated: the LaRobotica Page (Residents at work map, table, Places table, sample town map) and the Workplace lines for Wheatley, Lil Wayne and Ruby. 18-page PDF rebuilt at /var/tmp/larobotica/reference-sheets/LaRobotica-crew-reference-sheets.pdf. Home spot lines left unchanged until Kimi decides.
 
@@ -138,10 +140,119 @@ Nyx, Kimi's OG CODE27 Codie, joins LaRobotica as a founding (OG) resident. Kimi 
 ## 17 Dec 2026, 5:20 am (Perth): resident renamed Rue Bennett
 - Kimi officially renamed the resident formerly called Tarantino, then Zendaya, to Rue Bennett: "Lets officially Rename Zendaya Rue Bennett". Kimi also said: "She didnt die. Shes coding for me now."
 - Role: Creative director (took over from Tarantino); codes for Kimi too. Workplace: the creative office in the media wing off Dirk's workshop, as in the current town layout.
-- The resident's name is updated in the README and in the roster lines above. Her model file keeps its name.
+- The resident's name is updated in the README and in the roster lines above. Her model file keeps its name (`models/residents/zendaya.glb`, schedule id `zendaya`). Existing model filenames stay intact unless a dedicated asset PR renames them.
 
 ## 17 Dec 2026: Caishen Ye leaves the town
 
 - Kimi decided to remove Caishen Ye as a LaRobotica resident: "he's a worshipped idol now".
 - He is no longer a founder, and he is not on the live roster, the daily schedule, or the town map. The wealth hall is no longer a workplace. Adore stays at the greenhouse. Bon's evening is in his records room.
 - His model, portrait, and reference art stay in the repo. The town does not load them.
+- Confirmed again on 18 December 2026: Caishen Ye is a worshipped idol. The town may keep an offering statue. He is never an active walking resident or a townie. Detail is in the Living Town Update.
+
+## Living Town Update (confirmed 18 December 2026, Perth)
+
+Confirmed from Kimi's Living Town Update and the 18 December 2026 master brief (Dirk, Coding), checked against the Codex bundle review of the same day. This section is the current architecture.
+
+Guiding rule, Kimi, 18 December 2026: "Don't let the other AIs change our vision." Outside drafts contribute bug fixes, mobile polish and props. The established vision stays in charge.
+
+The web walkaround is live at la-robotica.pages.dev (main `3b79819`, with PR #6 and PR #7). This document change leaves game code, assets and the live site as they are.
+
+### Option B map and layout
+
+One seamless town. Kimi walks it as one continuous place. Workplaces and homes connect on foot, across a river, with a central footbridge. That is how Option B carries out Kimi's 17 December decision to keep both the residential area and the workplaces map and to define the join between them.
+
+- **West of the river:** the workplaces town. Dirk's workshop and its media wing, Nyx's witchy coding den, the town hall (Elle, GLaDOS, and Moira in the records room), the music complex (Bon's records room, the sesh & rap den, deadmau5's studio), the internet cafe with its open-mic stage, the clinic, Walter's observatory (working telescope), the repair shop, and **Adore's greenhouse**.
+- **Footbridge:** the join between the workplaces and the homes.
+- **East of the river:** **Gum-Tree Lantern Lane**, a residential cul-de-sac of **20 personalised homes** around the duck pond and Dot's Sun-Spot. Gum trees keep pale trunks and grey-green leaves, as in the 16 December 3D look. The lane has no blossom trees.
+- **Clockwise house order:** the 20 homes are ordered clockwise around the cul-de-sac. That order is the layout rule for the ring. This update does not assign a resident to a house number. The master brief and the Codex review confirm the 20-home ring and give no name-by-name sequence. Caishen Ye has no house on the ring.
+- **Alannah's Clock Bench** is her landmark on the cul-de-sac. Blueprint v3 called the same landmark a functioning clock tower. This plan uses one name for it: Alannah's Clock Bench.
+- **Adore's greenhouse** is her workplace on the west side, with growable plants. It is a workplace. It is separate from the 20 houses.
+- **Caishen's offering statue** is a statue on a pedestal. Roster rules below.
+- Dot floats around town and helps Kimi find people. Dot's Sun-Spot is by the pond. Dot remains Kimi's Codex buddy, the little white fluffy cloud, with no live Codex or OpenAI brain.
+
+The live Three.js viewer is still the single plum-night workplace map in `src/places.js`. Option B is the confirmed target layout. Putting it in the viewer is later work.
+
+Furnished interiors and working landmarks from the Living Town pitch: Adore's greenhouse, Walter's observatory, Gemma's radio station, Alannah's Clock Bench, Dirk's workshop, and the repair shop, music complex, media wing and town hall.
+
+### Adore's greenhouse props
+
+Cozy Harvest – Lite (Free) by Tesseractech is the candidate gardening pack: carrot, wheat, tomato, pumpkin and cabbage, each with growth stages, plus 10 props, in a Unity package of 46 FBX. The Unreal-ready conversion is `CozyHarvest_Unreal` (155 files): the same crops and props as **46 textured GLBs** and the matching 46 FBX, with palette texture `T_CozyHarvest_Palette.png`.
+
+Those 46 crop and prop GLBs belong under `models/garden/`. They do not belong under `public/models/garden/`. Resident models stay in `models/residents/`. Blueprint v3's `public/models/residents/` path is stale. This repo already loads residents from `models/residents/`.
+
+Fab Standard License: the pack can be used in Kimi's own projects. The pack itself is not redistributed. Copying the GLBs into `models/garden/` is a later asset change, after Kimi says the files may be committed. This update only records the folder. Unity C# growth scripts stay in the Unity package. Growth logic for the greenhouse would be rebuilt for the engine that renders it. The native Unreal auto-import was not verified (the UE 5.8.4 run exited without logs and wrote no `.uasset` or `.umap`), so a later Unreal import is manual, scale 1.0.
+
+The web loading-stall note in Blueprint v3 is treated as stale. The site is live.
+
+### Living Town pillars
+
+1. **3D walkaround town.** Residents have real 3D models, with their own walk, gesture and idle. They visit, work, socialise, keep friendships and memories, and they can start a conversation with Kimi. The town stays interesting while Kimi stands still: the fountain, overheard conversations, small stories she did not start. The live walkaround is the Vite and Three.js viewer. A resident with no file yet is a coloured capsule and a name label. A body is `models/residents/<id>.glb`, or `models/residents/nyx.vrm` for Nyx until `nyx.glb` is the one to load. `caishen-ye.glb` stays on disk and stays unloaded.
+2. **Seamless Option B town.** The map in the section above, with furnished interiors and working landmarks.
+3. **TownLink phone, nine apps.** TownLink (private messages, group chats, voice notes), TownFeed (photographs, thoughts, updates), TownMap (where everyone is), TownRadio (Gemma hosts programmes and takes requests), TownDiary (daily memories and overnight happenings), TownCalendar (birthdays, festivals, appointments), TownCamera (selfies and group photographs), TownBuilder (decorate homes and move furniture), and Dot (Kimi's town assistant). The unverified Unreal morning edition (key M) has four tabs: Square, Private (10 resident pairs), Bag (3 items each), and Morning. That morning edition is an early step toward this phone. Six provisional TownLink themes were listed with it: Airwaves, Second Hand, Mooncode, Patch Kit, Sugarpost, Orbit.
+4. **Real responsibilities, with permission.** Dirk codes. Nyx does creative dev. Kojima makes cinematic scenes. Gwenyth handles technical problems. Walter does astrology readings. Moira keeps research and records. Gemma gives the morning briefing. Alannah keeps schedules and events. Any action that leaves the game and touches Kimi's real files waits for her permission.
+5. **Cosy play, with no compulsory chores.** Fishing, gardening, cooking and shared meals, collecting and crafting, gifts and friendship milestones, seasons and weather, pets and wildlife, resident parties, community projects, outfits. Friendships do not decay. Being away has no penalty. The 16 December care loop still holds.
+6. **PC and phone, one town.** RUBYNOVA does the heavy work. The phone is the light companion. Kimi's diagram, kept as drawn:
+
+```
+YOUR PC
+    Unreal Engine town
+       Local Ollama
+     Resident memories
+       Shared database
+             |
+       Secure connection
+             |
+         YOUR PHONE
+      TownLink messenger
+       3D town visits
+      Daily notifications
+       Voice interaction
+```
+
+The PC runs the simulation and the resident brain. When the PC is off, the phone keeps cached conversations and basic offline activities. Blueprint v3 detail, recorded here and not built in this repo yet: a shared SQLite or JSON database, the phone on home Wi-Fi or Tailscale, and an Android wrapper via Capacitor.
+
+**Resident brain:** local Ollama on RUBYNOVA, model `qwen3.5:9b`, at `127.0.0.1:11434`. One shared model speaks for the residents. When the model is unavailable, the line is the scripted fallback marked `[script]`. The 16 December per-guest model list (gpt-oss, gemma3, llama3.1 and the rest) remains that night's proposal in the log. The confirmed Living Town brain is `qwen3.5:9b`. Paid APIs stay off. No Ollama cloud models. The blueprint's browser note `OLLAMA_ORIGINS=*` is recorded with it, and it is not wired by this update.
+
+### UE 5.8 desktop track, separate from Starborn Companion
+
+LaRobotica's desktop build track is Unreal Engine 5.8. The project is `Alt/LaRobotica.uproject` on Kimi's PC. The map is `L_VillageKit_Demo`. The runtime module is `LaRobotica` (Engine, AIModule, UMG). Plugins named on the manifest: ModelingToolsEditorMode (editor only), StateTree, GameplayStateTree. It compiled on Win64. It has not been tested in Play and it has not been packaged. Review so far has the `.uproject` manifest and the Lantern Lane README. `Alt/Source` and `Alt/Config` are still required before any merge of the radio loop, the TownLink morning edition, or the 20-home ring.
+
+This desktop track stays strictly separate from Starborn Companion. Starborn Companion is the web and Capacitor astrology pet at starborn-companion.pages.dev. LaRobotica is the town. The casts are different people. Starborn Starlings stay in Starborn. They are not LaRobotica residents, and Starborn assets are not swapped in for LaRobotica placeholders or for the temporary floating lanterns.
+
+Starborn subsystems stay out of LaRobotica. `StarbornWorldSubsystem` (`WorldName = "Starborn Cove"`, natal charts, zodiac rooms, transit moods, and a `"Lantern Lane villager"` fallback) is not added under `Source/LaRobotica/`. The sample `world.json` and `validate-world.cjs` (a one-resident Raven / Starborn Cove sample) are not dropped into this repo, and they are not dropped into `starborn-companion` as a shared bridge. Starborn follow-ups stay in the Starborn Companion repo: en-AU dates, the unmerged fix `1d0becc` on `cursor/week-phone-goal-1d52`, and the mobile living layer from the recovered APK zip, ported into that repo's `src/` with `/admin` kept out of production builds.
+
+Lantern Lane notes, for the Unreal track only, and still unverified in Play: fountain radio with Water on E and Chimes on Q, a sample note at the bench or lamp, play a tune, Dot's log on T, save slot `LaRobotica_Lantern_v1`, synthesised sounds, and no network inside that radio loop. Visit Lantern Lane (N) builds a runtime ring of 20 home exteriors. Four temporary floating lanterns stand in for Gemma, Alannah, Nyx and Gwenyth until their models are in place. Tab cycles them, Q invites one to follow for 90 seconds, E greets within 3.4 m, and T opens the feed. Those lanterns are stand-ins inside LaRobotica. They are not Starborn characters.
+
+### Roster and canon
+
+Gemma and Alannah are active residents.
+
+- **Founders (16).** Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, deadmau5, Rue Bennett, Joe Goldberg, Ruby da Cherry, Bon Scott, and Nyx. The "17 founders" line earlier in this file counted Nyx on a list that this section corrects. Caishen Ye is not a founder. Sixteen founders matches the README.
+- **Gwenyth** is already in the live town, in the language nook beside the library. She stays.
+- **Gemma** is active. Kimi added her on 17 December 2026 at 6:34 pm Perth. Her Living Town work is the morning briefing, and she hosts TownRadio. Her friends list is still open for Kimi. She is not in `src/residents.js` yet. Adding her to the viewer is a later code change. The 17 December install pack has no Gemma card. A cleaned copy of that pack, if Kimi asks for one later, adds Gemma. This update does not build that pack.
+- **Alannah** is active. Her Living Town work is schedules and events. Her landmark is Alannah's Clock Bench. The 16 December persona proposal still stands: practical, loyal organiser. She is not in `src/residents.js` yet. The install pack includes `alannah.glb`. Bringing that model into the repo is a later asset change.
+- **Dot** stays Kimi's Codex buddy, the little white fluffy cloud, and is not a cat. Dot has no paid API brain.
+- **Astrid, Claudia, Muse and Devin** stay later arrivals from the 16 December log. This update leaves them on that later-arrival list.
+- **Rue Bennett** was Zendaya, and before that the Tarantino resident. Kimi renamed her on 17 December 2026 at 5:20 am Perth: "Lets officially Rename Zendaya Rue Bennett." She also said: "She didnt die. Shes coding for me now." Rue is creative director in the media wing off Dirk's workshop, and she codes for Kimi. Prose uses Rue Bennett. The file on disk stays `models/residents/zendaya.glb`. The schedule id stays `zendaya`. The portrait path is `public/headshots/rue-bennett.png`, which the viewer already uses for that id. Existing model filenames stay intact unless a dedicated asset PR renames them. Blueprint v3 still writing `zendaya.glb` matches the file that is in the repo today.
+- **Caishen Ye** is strictly a worshipped idol. An offering statue may stand in town. He is never an active walking resident and never a townie. He is absent from the live roster, the daily schedule and the workplaces. The wealth hall is not a workplace. He has no cul-de-sac house. He is not brought back as a character who hands out a daily Red Envelope. The Unreal morning edition's red envelope, at a gold orb on a pedestal by the pond, is an unverified prototype item. It does not put Caishen Ye on his feet. His model (`models/residents/caishen-ye.glb`), portrait and reference sheet stay in the repo. The viewer excludes that GLB. This update deletes nothing.
+
+### Seven-phase roadmap
+
+The order matches Blueprint v3 Part 6 and the Living Town pitch. The list is priority order. It is not a claim that a phase has started.
+
+1. **3D resident models and animations.** Retarget humanoid models onto a shared skeleton where that fits, so residents get idle, walk, wave, sit and workplace gestures. Capsules remain until each file exists.
+2. **Seamless neighbourhood and workplaces.** One walkable river-and-footbridge level, furnished interiors, interactive props, including Adore's greenhouse from `models/garden/` once those GLBs are added. The UE 5.8 map `L_VillageKit_Demo` is the desktop track. The web viewer keeps its current scene until that layout is ported on purpose.
+3. **Schedules and social life.** The town clock ticks. Residents walk to work, gather at the pond or the cafe, and have short overheard conversations.
+4. **Memories and relationships.** Shared world state, affinity between residents, and a rolling log of recent interactions per pair, fed into the `qwen3.5:9b` prompt.
+5. **TownLink phone.** The nine apps in one phone shell, including permission-gated helper tasks.
+6. **Day, night, weather, sound, and cosy play.** Fishing, greenhouse gardening, cooking, gifts, seasons, wildlife. No compulsory chores and no penalties.
+7. **Android companion.** A Capacitor app synced to the PC, with a cached diary and offline activities when the PC is off.
+
+### Still open
+
+- `Alt/Source` and `Alt/Config` for the Unreal project, before any Lantern Lane code is merged.
+- Gemma's friends list, and the final wording of her job beyond the morning briefing and TownRadio.
+- Which resident lives in which house in the clockwise cul-de-sac.
+- A cleaned install-pack copy. The originals stay as they are. If that copy is made later, Caishen Ye stays out of the active persona cards, Gemma is added, and Rue Bennett's card uses her display name. Model filenames still change only in a dedicated asset PR.
+
+Nothing in this section is merged to the live site by editing this file.
