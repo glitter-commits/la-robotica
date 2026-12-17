@@ -554,33 +554,6 @@ function addVanity(ctx, spec) {
   ctx.root.add(group)
 }
 
-function addDumplingPatio(ctx, spec) {
-  const group = yard(spec, 3, 0)
-  const wood = ctx.flat(0x6b4030, 0x3a2418)
-  const red = ctx.flat(0x8a3038, 0x3a1418)
-  addBox(group, wood, 1.2, 0.08, 0.7, 0, 0.42, 0)
-  addBox(group, wood, 0.08, 0.4, 0.08, -0.5, 0.2, -0.28)
-  addBox(group, wood, 0.08, 0.4, 0.08, 0.5, 0.2, -0.28)
-  addBox(group, wood, 0.08, 0.4, 0.08, -0.5, 0.2, 0.28)
-  addBox(group, wood, 0.08, 0.4, 0.08, 0.5, 0.2, 0.28)
-  const steamer = new Mesh(new CylinderGeometry(0.16, 0.18, 0.22, 8), ctx.bright(0xf3effa))
-  steamer.position.set(-0.2, 0.58, 0)
-  const lid = new Mesh(new CylinderGeometry(0.17, 0.16, 0.05, 8), red)
-  lid.position.set(-0.2, 0.72, 0)
-  const steamerB = steamer.clone()
-  steamerB.position.x = 0.22
-  steamerB.scale.setScalar(0.8)
-  group.add(steamer, lid, steamerB)
-  for (const x of [-1.3, 0, 1.3]) {
-    const post = new Mesh(new CylinderGeometry(0.03, 0.04, 1.3, 5), red)
-    post.position.set(x, 0.65, -0.7)
-    const lamp = new Mesh(new SphereGeometry(0.12, 8, 6), ctx.glows.gold)
-    lamp.position.set(x, 1.35, -0.7)
-    group.add(post, lamp)
-  }
-  ctx.root.add(group)
-}
-
 function addClinicPorch(ctx, spec) {
   const group = yard(spec, 1.5, 0)
   const white = ctx.flat(0xe4e0ea, 0x6a6878)
@@ -709,7 +682,6 @@ const PROP_KITS = {
   studio: (ctx, spec) => addSpeakers(ctx, spec),
   'record-shop': (ctx, spec) => addCrates(ctx, spec),
   greenhouse: (ctx, spec) => addVanity(ctx, spec),
-  wealth: (ctx, spec) => addDumplingPatio(ctx, spec),
   clinic: (ctx, spec) => addClinicPorch(ctx, spec),
   'town-hall': (ctx, spec) => addPortico(ctx, spec),
   records: (ctx, spec) => addPlaque(ctx, spec),

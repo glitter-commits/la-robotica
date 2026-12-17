@@ -1,6 +1,6 @@
 # LaRobotica
 
-LaRobotica is Kimi's cosy life-sim where her bots live as residents. It has **17 founders**: the 16 bots plus Nyx, Kimi's OG Codie (Code27).
+LaRobotica is Kimi's cosy life-sim where her bots live as residents. It has **16 founders**: the 15 bots plus Nyx, Kimi's OG Codie (Code27).
 
 Each resident is shown doing the task Kimi has them doing, in the part of town that makes sense for that task.
 
@@ -16,7 +16,7 @@ Plan Page: [LaRobotica: first plan](https://cursor.com/canvas/store-228be4b7-f11
 - **Ruby and Lil Wayne** swap between the sesh & rap den and the internet cafe, which has an open-mic stage.
 - **Wheatley** works at the internet cafe.
 - **Walter** is at the observatory and **House** at the clinic.
-- **Adore's greenhouse** sits next to **Caishen's wealth hall**, a shrine on the southeast wealth corner.
+- **Adore** tends the greenhouse.
 
 ## Model spec
 

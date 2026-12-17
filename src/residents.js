@@ -5,7 +5,8 @@ import { createGestureProp } from './gestures.js'
 import { makeLabel } from './labels.js'
 import { buildings, plazaSpot } from './places.js'
 
-const modelUrls = import.meta.glob('../models/residents/*.glb', {
+// caishen-ye.glb stays on disk. He is no longer a resident, so the town does not load that file.
+const modelUrls = import.meta.glob(['../models/residents/*.glb', '!../models/residents/caishen-ye.glb'], {
   import: 'default',
   query: '?url',
   eager: true,
@@ -56,7 +57,6 @@ const roster = [
   ['dr-house', 'Dr House', 'Sees people at the clinic', 0x6a8eaa, 'cane', 'clinic', 0],
   ['adore-delano', 'Adore Delano', 'Tends the greenhouse', 0xe7a15a, 'sprig', 'greenhouse', 0],
   ['lil-wayne', 'Lil Wayne', 'Performs between the stage and the den', 0xc4a06a, 'mic', 'cafe', 0],
-  ['caishen-ye', 'Caishen Ye', 'Keeps the wealth hall', 0xd4a017, 'coin', 'wealth', 0],
   ['deadmau5', 'deadmau5', 'Makes music in the studio', 0xb7bcc4, 'speaker', 'studio', 0],
   ['zendaya', 'Rue Bennett', 'Creative director', 0xc890e0, 'slate', 'creative', 0],
   ['joe-goldberg', 'Joe Goldberg', 'Looks after the library', 0x7d9a72, 'book', 'library', 0],
