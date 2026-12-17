@@ -1,0 +1,516 @@
+{
+    "meta": {
+        "canonNotes": [
+            "Gemma is TownLink Morning Editor at the TownLink Newsroom & Signal Desk.",
+            "Caishen Ye is an offering statue by the duck pond, never a resident.",
+            "Dot is the cloud mascot at Dot's Sun-Spot.",
+            "Use 'sesh', never the banned alternative. No Starborn Companion material."
+        ],
+        "locale": "en-AU",
+        "project": "LaRobotica",
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated"
+    },
+    "morningEditionStories": [
+        {
+            "author": "Gemma",
+            "id": "story-duck-of-way",
+            "text": "Footbridge traffic paused for one very determined duck this morning. Witnesses describe the crossing as slow, stately and completely unnegotiable. The lane has agreed the duck had right of way.",
+            "title": "The Duck of Way"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-chimes-restored",
+            "text": "Alannah's Clock Bench finished tuning the lane chimes before breakfast. Residents report the morning now sounds, in Gwenyth's words, \"looked after\". Gemma has filed the hour as officially agreed upon.",
+            "title": "Chimes Restored"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-luck-early",
+            "text": "A fresh Red Envelope appeared at Caishen Ye's statue before the mist lifted off the duck pond. Nobody saw who left it, which the lane agrees is exactly how it should work. Good luck is expected to circulate by lunch.",
+            "title": "Luck, Early"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-harvest-day",
+            "text": "Adore's Greenhouse brought in a strong harvest, with luck ribbons tied to every second punnet. Adore reminds visitors that ribbons assist luck but do not replace watering. The tomatoes, reportedly, are thriving on attention.",
+            "title": "Harvest Day at Adore's"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-hinge-found",
+            "text": "Dirk's Workshop has closed the case of the missing brass hinge. It was, sources confirm, in a safer place. Wheatley has declined to elaborate, and the labelled hinge tray has been restored to honour.",
+            "title": "The Hinge, Found"
+        },
+        {
+            "author": "Gemma",
+            "id": "story-lanterns-at-dusk",
+            "text": "Nova Kandy leads tonight's lantern check along Gum-Tree Lantern Lane, clipboard in hand and gold in the forecast. Volunteers are asked to bring a jumper and stay for the verandah sesh after. Dot's Sun-Spot will be glowing for anyone who needs a breather.",
+            "title": "Lanterns at Dusk"
+        }
+    ],
+    "privateChats": [
+        {
+            "id": "chat-gemma-glados",
+            "lines": [
+                {
+                    "speaker": "Gemma",
+                    "text": "Morning. Anything for the archive before I publish?"
+                },
+                {
+                    "speaker": "GLaDOS",
+                    "text": "Yes. Yesterday's footbridge incident has been filed under \"predictable\"."
+                },
+                {
+                    "speaker": "Gemma",
+                    "text": "It was one duck."
+                },
+                {
+                    "speaker": "GLaDOS",
+                    "text": "One duck, twelve witnesses, zero forward planning. A landmark event."
+                }
+            ],
+            "participants": [
+                "Gemma",
+                "GLaDOS"
+            ]
+        },
+        {
+            "id": "chat-adore-moira",
+            "lines": [
+                {
+                    "speaker": "Adore Delano",
+                    "text": "The greenhouse orchids finally opened."
+                },
+                {
+                    "speaker": "Moira Rose",
+                    "text": "Darling, nature has staged a reveal and, mercifully, dressed appropriately."
+                },
+                {
+                    "speaker": "Adore Delano",
+                    "text": "Should I put them near the entrance?"
+                },
+                {
+                    "speaker": "Moira Rose",
+                    "text": "Absolutely. Let the town be greeted by beauty before it encounters anyone's opinions."
+                }
+            ],
+            "participants": [
+                "Adore Delano",
+                "Moira Rose"
+            ]
+        },
+        {
+            "id": "chat-dirk-wheatley",
+            "lines": [
+                {
+                    "speaker": "Dirk",
+                    "text": "Have you seen the small brass hinge?"
+                },
+                {
+                    "speaker": "Wheatley",
+                    "text": "Small, brass, hinge-shaped? Possibly. I may have moved it somewhere safer."
+                },
+                {
+                    "speaker": "Dirk",
+                    "text": "Safer than the labelled hinge tray?"
+                },
+                {
+                    "speaker": "Wheatley",
+                    "text": "Ah. When you phrase it like that, my system sounds less advanced."
+                }
+            ],
+            "participants": [
+                "Dirk",
+                "Wheatley"
+            ]
+        },
+        {
+            "id": "chat-nova-ruby",
+            "lines": [
+                {
+                    "speaker": "Nova Kandy",
+                    "text": "Lanterns at dusk, then a sesh on the verandah?"
+                },
+                {
+                    "speaker": "Ruby da Cherry",
+                    "text": "Only if Chaos brings the good snacks this time."
+                },
+                {
+                    "speaker": "Nova Kandy",
+                    "text": "I'll put it in the group chat with three exclamation marks."
+                },
+                {
+                    "speaker": "Ruby da Cherry",
+                    "text": "Make it four. This is a standards issue."
+                }
+            ],
+            "participants": [
+                "Nova Kandy",
+                "Ruby da Cherry"
+            ]
+        },
+        {
+            "id": "chat-alannah-elle",
+            "lines": [
+                {
+                    "speaker": "Alannah",
+                    "text": "The clock bench is running four minutes fast."
+                },
+                {
+                    "speaker": "Elle Woods",
+                    "text": "So technically, everyone who arrives on time is early. That's just good branding."
+                },
+                {
+                    "speaker": "Alannah",
+                    "text": "I could adjust it."
+                },
+                {
+                    "speaker": "Elle Woods",
+                    "text": "Or we could call it \"lane time\" and commit with confidence."
+                }
+            ],
+            "participants": [
+                "Alannah",
+                "Elle Woods"
+            ]
+        },
+        {
+            "id": "chat-house-rue",
+            "lines": [
+                {
+                    "speaker": "Rue Bennett",
+                    "text": "You're limping more than usual."
+                },
+                {
+                    "speaker": "Dr House",
+                    "text": "Observant. Have you considered a career stating the obvious?"
+                },
+                {
+                    "speaker": "Rue Bennett",
+                    "text": "Have you considered sitting down?"
+                },
+                {
+                    "speaker": "Dr House",
+                    "text": "Briefly. Then I remembered chairs encourage conversation."
+                }
+            ],
+            "participants": [
+                "Dr House",
+                "Rue Bennett"
+            ]
+        },
+        {
+            "id": "chat-gwenyth-nyx",
+            "lines": [
+                {
+                    "speaker": "Gwenyth",
+                    "text": "The lane feels quiet tonight."
+                },
+                {
+                    "speaker": "Nyx",
+                    "text": "Quiet is just the town thinking with the volume down."
+                },
+                {
+                    "speaker": "Gwenyth",
+                    "text": "That's either comforting or ominous."
+                },
+                {
+                    "speaker": "Nyx",
+                    "text": "Around here, it can be both before tea."
+                }
+            ],
+            "participants": [
+                "Gwenyth",
+                "Nyx"
+            ]
+        },
+        {
+            "id": "chat-bon-wayne",
+            "lines": [
+                {
+                    "speaker": "Bon Scott",
+                    "text": "Workshop radio's stuck on the weather again."
+                },
+                {
+                    "speaker": "Lil Wayne",
+                    "text": "Then we make the forecast sound better than the forecast."
+                },
+                {
+                    "speaker": "Bon Scott",
+                    "text": "Dirk says no drumming on the toolbox."
+                },
+                {
+                    "speaker": "Lil Wayne",
+                    "text": "Dirk needs a bigger toolbox."
+                }
+            ],
+            "participants": [
+                "Bon Scott",
+                "Lil Wayne"
+            ]
+        },
+        {
+            "id": "chat-gemma-ruby",
+            "lines": [
+                {
+                    "speaker": "Gemma",
+                    "text": "Bulletin's live. Tell me it sings."
+                },
+                {
+                    "speaker": "Ruby da Cherry",
+                    "text": "It sings. The duck update is my favourite track."
+                },
+                {
+                    "speaker": "Gemma",
+                    "text": "You're biased."
+                },
+                {
+                    "speaker": "Ruby da Cherry",
+                    "text": "I'm a producer. Bias is taste."
+                }
+            ],
+            "participants": [
+                "Gemma",
+                "Ruby da Cherry"
+            ]
+        },
+        {
+            "id": "chat-kojima-deadmau5",
+            "lines": [
+                {
+                    "speaker": "Kojima",
+                    "text": "The footbridge at dusk. One long shot. No cuts."
+                },
+                {
+                    "speaker": "deadmau5",
+                    "text": "I'll score it. Low synth, lantern hum."
+                },
+                {
+                    "speaker": "Kojima",
+                    "text": "Then the town crosses in silence."
+                },
+                {
+                    "speaker": "deadmau5",
+                    "text": "Perfect. I'll make the silence loud."
+                }
+            ],
+            "participants": [
+                "Kojima",
+                "deadmau5"
+            ]
+        },
+        {
+            "id": "chat-nova-walter",
+            "lines": [
+                {
+                    "speaker": "Nova Kandy",
+                    "text": "Lantern check at dusk, sesh after. You in?"
+                },
+                {
+                    "speaker": "Walter Mercado",
+                    "text": "Wear something golden. The evening favours hosts."
+                },
+                {
+                    "speaker": "Nova Kandy",
+                    "text": "I always host in gold."
+                },
+                {
+                    "speaker": "Walter Mercado",
+                    "text": "Then the stars are simply agreeing with you."
+                }
+            ],
+            "participants": [
+                "Nova Kandy",
+                "Walter Mercado"
+            ]
+        },
+        {
+            "id": "chat-alannah-gwenyth",
+            "lines": [
+                {
+                    "speaker": "Alannah",
+                    "text": "Clock Bench chimes are tuned."
+                },
+                {
+                    "speaker": "Gwenyth",
+                    "text": "The lane sounded peaceful this morning."
+                },
+                {
+                    "speaker": "Alannah",
+                    "text": "That was the point."
+                },
+                {
+                    "speaker": "Gwenyth",
+                    "text": "You make time feel looked after."
+                }
+            ],
+            "participants": [
+                "Alannah",
+                "Gwenyth"
+            ]
+        },
+        {
+            "id": "chat-elle-rue",
+            "lines": [
+                {
+                    "speaker": "Elle Woods",
+                    "text": "That jacket with those boots? Iconic."
+                },
+                {
+                    "speaker": "Rue Bennett",
+                    "text": "It's just what I grabbed."
+                },
+                {
+                    "speaker": "Elle Woods",
+                    "text": "Effortless is a skill, Rue. Own it."
+                },
+                {
+                    "speaker": "Rue Bennett",
+                    "text": "Fine. Owning it quietly."
+                }
+            ],
+            "participants": [
+                "Elle Woods",
+                "Rue Bennett"
+            ]
+        },
+        {
+            "id": "chat-house-joe",
+            "lines": [
+                {
+                    "speaker": "Dr House",
+                    "text": "You notice everything. It's unsettling."
+                },
+                {
+                    "speaker": "Joe Goldberg",
+                    "text": "I notice hats and casseroles, mostly."
+                },
+                {
+                    "speaker": "Dr House",
+                    "text": "And yet you knew about the limp."
+                },
+                {
+                    "speaker": "Joe Goldberg",
+                    "text": "Everyone knows about the limp."
+                }
+            ],
+            "participants": [
+                "Dr House",
+                "Joe Goldberg"
+            ]
+        }
+    ],
+    "squareMorningNews": [
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-01",
+            "text": "Morning, Gum-Tree Lantern Lane. Light cloud, a gentle breeze and excellent conditions for pretending you meant to be up this early."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-02",
+            "text": "Footbridge traffic is moving smoothly, apart from one duck conducting what appears to be a very slow inspection."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-03",
+            "text": "Adore Delano reports the greenhouse tomatoes have entered their confident era. Visitors are welcome; unsolicited pruning advice is not."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-04",
+            "text": "Dirk's workshop will open after he locates the good screwdriver. He assures us this is a system, not a delay."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-05",
+            "text": "A fresh red envelope has been placed at Caishen Ye's offering statue by the duck pond. Please leave offerings tidy and ducks unbothered."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-06",
+            "text": "Expect a warm afternoon with a late change. Secure loose hats, market signs and any paperwork Wheatley has been \"just holding for a second\"."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-07",
+            "text": "The footbridge handrail has been repaired. Dirk would like it noted that it was already mostly repaired before anyone mentioned it."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-08",
+            "text": "Adore's greenhouse misters are running on schedule today, creating what she calls \"tropical ambience\" and what visitors should call \"mind the puddle\"."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-09",
+            "text": "Someone left a perfectly good umbrella at the Internet Cafe. Claim it at the Newsroom & Signal Desk before it becomes part of the furniture."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-10",
+            "text": "Tonight's lantern check begins at dusk. If your section of the lane looks unusually dramatic, Nova Kandy has probably been helping."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-11",
+            "text": "Morning, lane. Clear over Workplaces Town, light breeze, excellent lantern weather by dusk."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-12",
+            "text": "Footbridge foot-traffic is steady. Ducks retain right of way and full confidence."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-13",
+            "text": "Adore's Greenhouse reports a strong harvest and luck ribbons for anyone who asks nicely."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-14",
+            "text": "Dirk's Workshop has finished the bench repairs. Dirk would like the word \"finally\" retired."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-15",
+            "text": "Alannah's Clock Bench chimes are back in tune. The lane now agrees on what o'clock it is."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-16",
+            "text": "A fresh Red Envelope has been left at Caishen Ye's statue by the duck pond. Good luck's moving early."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-17",
+            "text": "Warm afternoon ahead, cool change by evening. Layers advised, coat reveals optional."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-18",
+            "text": "The Internet Cafe corner table is free. This is not a drill."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-19",
+            "text": "Someone left a labelled toolbox by the footbridge. Dirk, we can see your name from here."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-20",
+            "text": "Greenhouse misters are running at Adore's. Mind the puddle, enjoy the ambience."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-21",
+            "text": "Town Square group chat is open for lantern-check volunteers. Nova Kandy has a clipboard."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-22",
+            "text": "Dot's Sun-Spot is glowing nicely this morning. Take your tea over and say hello."
+        }
+    ]
+}
