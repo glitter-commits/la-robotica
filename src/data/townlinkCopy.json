@@ -7,14 +7,14 @@
             "Use 'sesh', never the banned alternative. No Starborn Companion material."
         ],
         "counts": {
-            "morningEditionStories": 8,
+            "morningEditionStories": 10,
             "privateChatLines": 64,
             "privateChats": 18,
             "squareMorningNews": 27
         },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied Morning Edition stories appended 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -64,6 +64,18 @@
             "id": "story-dot-briefly-a-hat",
             "text": "Dot drifted low over the central green and settled, cloud-soft, above Rue’s reading bench. Rue kept reading. Dot kept glowing. Neither made a fuss, which is why it worked.",
             "title": "Dot, Briefly a Hat"
+        },
+        {
+            "author": "Gemma",
+            "id": "sun-spot-queue",
+            "text": "Dot's Sun-Spot hit full capacity by eight-thirty this morning as residents chased the first clear patch of warmth. Tea rations held steady, though biscuit negotiations grew tense near the bench. Dot has declared the morning a civil success.",
+            "title": "Queue at the Sun-Spot"
+        },
+        {
+            "author": "Gemma",
+            "id": "cinema-on-the-bridge",
+            "text": "Residents crossing the footbridge at dusk were asked to walk 'with quiet purpose' while Kojima framed a continuous shot and deadmau5 tested low-frequency hums from the bank. The local duck declined to hit its mark, delaying wrap by ten minutes.",
+            "title": "Cinema on the Bridge"
         }
     ],
     "privateChats": [
