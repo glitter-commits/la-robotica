@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "updated_at": "18/12/2026",
+  "timezone": "Australia/Perth",
+  "editor": "gemma",
+  "desk": "TownLink Newsroom & Signal Desk",
+  "desk_id": "townlink-desk",
+  "todo": {
+    "gemma_solo_lines": "TODO: Kimi's 3 Gemma solo lines go into src/lines.json under \"gemma\" once uploaded. Not written here on purpose.",
+    "gemma_exchanges": "TODO: Kimi's 19 two-resident exchanges (Gemma + every active resident) go here once uploaded.",
+    "alannah": "alannah is featured below but is not in src/residents.js yet."
+  },
+  "exchanges": [],
+  "morning_stories": [
+    {
+      "id": "morning_20261218_01",
+      "date": "18/12/2026",
+      "time": "07:00",
+      "headline": "Lantern Lane Signal Spike",
+      "body": "Morning, LaRobotica. If your phone buzzed at 03:14, that wasn't a glitch—Alannah was calibrating the gears on her Clock Bench and accidentally bounced a signal straight off the Lantern Lane relay. No damage done, though Dr House has already filed a formal noise complaint. Drop by the Newsroom if your TownLink feed is still lagging.",
+      "location_tag": "Lantern Lane",
+      "featured_residents": ["gemma", "alannah", "dr-house"]
+    },
+    {
+      "id": "morning_20261219_01",
+      "date": "19/12/2026",
+      "time": "07:00",
+      "headline": "Fresh Harvest & Shrine Offerings",
+      "body": "Adore's Greenhouse is officially overflowing. Stop by before noon if you want fresh crops before Moira Rose claims the entire batch for wardrobe inspiration. Also, someone left a fresh bowl of mandarins and incense at the Caishen Ye offering statue last night—good luck to whoever needs it today.",
+      "location_tag": "Adore's Greenhouse",
+      "featured_residents": ["gemma", "adore-delano", "moira-rose"]
+    },
+    {
+      "id": "morning_20261220_01",
+      "date": "20/12/2026",
+      "time": "07:00",
+      "headline": "Late-Night Cul-de-Sac Static",
+      "body": "Rumour Desk check-in: Multiple residents reported bass rattling the windows near the residential cul-de-sac past midnight. Ruby da Cherry and deadmau5 claim they were testing acoustics, while Wheatley insists it was a structural earthquake. Verdict: it was just a heavy beat and a late sesh. Carry on.",
+      "location_tag": "Lantern Lane",
+      "featured_residents": ["gemma", "ruby-da-cherry", "deadmau5", "wheatley"]
+    },
+    {
+      "id": "morning_20261221_01",
+      "date": "21/12/2026",
+      "time": "07:00",
+      "headline": "Open-Mic Chaos at the Internet Cafe",
+      "body": "Last night's open-mic stage went overtime after Lil Wayne dropped an unannounced freestyle and Bon Scott plugged in a vintage amp. Wheatley tried to moderate the queue and lost track of the sign-up sheet within three minutes. Tonight's mic opens at 19:00—get your name down early.",
+      "location_tag": "Internet Cafe",
+      "featured_residents": ["gemma", "lil-wayne", "bon-scott", "wheatley"]
+    },
+    {
+      "id": "morning_20261222_01",
+      "date": "22/12/2026",
+      "time": "07:00",
+      "headline": "Archive vs. Newsroom Fact-Check",
+      "body": "GLaDOS would like everyone to know that Town Hall's historical ledger is 99.98% accurate, and that any discrepancies are entirely the fault of live Newsroom reporting. Meanwhile, Elle Woods has organised today's Town Hall study session and Walter Mercado predicts smooth transit for everyone crossing the footbridge.",
+      "location_tag": "Town Hall",
+      "featured_residents": ["gemma", "glados", "elle-woods", "walter-mercado"]
+    },
+    {
+      "id": "morning_20261223_01",
+      "date": "23/12/2026",
+      "time": "07:00",
+      "headline": "Late-Night Lights in the Media Wing",
+      "body": "Shout-out to the night owls in the Media Wing: Nyx's coding den had purple candle glow running past 01:00, Rue Bennett was reviewing creative layouts, and Gwenyth left a fresh riddle pinned to the library door. First person to solve it gets free coffee at the Internet Cafe.",
+      "location_tag": "Media Wing",
+      "featured_residents": ["gemma", "nyx", "zendaya", "gwenyth"]
+    }
+  ]
+}

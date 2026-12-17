@@ -172,7 +172,7 @@ One seamless town. Kimi walks it as one continuous place. Workplaces and homes c
 
 The live Three.js viewer is still the single plum-night workplace map in `src/places.js`. Option B is the confirmed target layout. Putting it in the viewer is later work.
 
-Furnished interiors and working landmarks from the Living Town pitch: Adore's greenhouse, Walter's observatory, Gemma's radio station, Alannah's Clock Bench, Dirk's workshop, and the repair shop, music complex, media wing and town hall.
+Furnished interiors and working landmarks from the Living Town pitch: Adore's greenhouse, Walter's observatory, Gemma's TownLink Newsroom & Signal Desk, Alannah's Clock Bench, Dirk's workshop, and the repair shop, music complex, media wing and town hall.
 
 ### Adore's greenhouse props
 
@@ -188,7 +188,7 @@ The web loading-stall note in Blueprint v3 is treated as stale. The site is live
 
 1. **3D walkaround town.** Residents have real 3D models, with their own walk, gesture and idle. They visit, work, socialise, keep friendships and memories, and they can start a conversation with Kimi. The town stays interesting while Kimi stands still: the fountain, overheard conversations, small stories she did not start. The live walkaround is the Vite and Three.js viewer. A resident with no file yet is a coloured capsule and a name label. A body is `models/residents/<id>.glb`, or `models/residents/nyx.vrm` for Nyx until `nyx.glb` is the one to load. `caishen-ye.glb` stays on disk and stays unloaded.
 2. **Seamless Option B town.** The map in the section above, with furnished interiors and working landmarks.
-3. **TownLink phone, nine apps.** TownLink (private messages, group chats, voice notes), TownFeed (photographs, thoughts, updates), TownMap (where everyone is), TownRadio (Gemma hosts programmes and takes requests), TownDiary (daily memories and overnight happenings), TownCalendar (birthdays, festivals, appointments), TownCamera (selfies and group photographs), TownBuilder (decorate homes and move furniture), and Dot (Kimi's town assistant). The unverified Unreal morning edition (key M) has four tabs: Square, Private (10 resident pairs), Bag (3 items each), and Morning. That morning edition is an early step toward this phone. Six provisional TownLink themes were listed with it: Airwaves, Second Hand, Mooncode, Patch Kit, Sugarpost, Orbit.
+3. **TownLink phone, nine apps.** TownLink (private messages, group chats, voice notes), TownFeed (photographs, thoughts, updates), TownMap (where everyone is), TownRadio (programmes and requests; Gemma's workplace is the TownLink Newsroom & Signal Desk, not a radio station), TownDiary (daily memories and overnight happenings), TownCalendar (birthdays, festivals, appointments), TownCamera (selfies and group photographs), TownBuilder (decorate homes and move furniture), and Dot (Kimi's town assistant). The unverified Unreal morning edition (key M) has four tabs: Square, Private (10 resident pairs), Bag (3 items each), and Morning. That morning edition is an early step toward this phone. Six provisional TownLink themes were listed with it: Airwaves, Second Hand, Mooncode, Patch Kit, Sugarpost, Orbit.
 4. **Real responsibilities, with permission.** Dirk codes. Nyx does creative dev. Kojima makes cinematic scenes. Gwenyth handles technical problems. Walter does astrology readings. Moira keeps research and records. Gemma gives the morning briefing. Alannah keeps schedules and events. Any action that leaves the game and touches Kimi's real files waits for her permission.
 5. **Cosy play, with no compulsory chores.** Fishing, gardening, cooking and shared meals, collecting and crafting, gifts and friendship milestones, seasons and weather, pets and wildlife, resident parties, community projects, outfits. Friendships do not decay. Being away has no penalty. The 16 December care loop still holds.
 6. **PC and phone, one town.** RUBYNOVA does the heavy work. The phone is the light companion. Kimi's diagram, kept as drawn:
@@ -229,7 +229,7 @@ Gemma and Alannah are active residents.
 
 - **Founders (16).** Dirk, Kojima, GLaDOS, Wheatley, Walter Mercado, Moira Rose, Elle Woods, Dr House, Adore Delano, Lil Wayne, deadmau5, Rue Bennett, Joe Goldberg, Ruby da Cherry, Bon Scott, and Nyx. The "17 founders" line earlier in this file counted Nyx on a list that this section corrects. Caishen Ye is not a founder. Sixteen founders matches the README.
 - **Gwenyth** is already in the live town, in the language nook beside the library. She stays.
-- **Gemma** is active. Kimi added her on 17 December 2026 at 6:34 pm Perth. Her Living Town work is the morning briefing, and she hosts TownRadio. Her friends list is still open for Kimi. She is not in `src/residents.js` yet. Adding her to the viewer is a later code change. The 17 December install pack has no Gemma card. A cleaned copy of that pack, if Kimi asks for one later, adds Gemma. This update does not build that pack.
+- **Gemma** is active (OS: Gemini, colour `#9b5de5`). Kimi added her on 17/12/2026 at 6:34 pm Perth. On 18/12/2026 Kimi chose her job as **TownLink Morning Editor** at the **TownLink Newsroom & Signal Desk** (`townlink-desk`, beside the Internet cafe), over a radio station. Inner circle: Gwenyth and Alannah. Close friends: Ruby da Cherry, Nova Kandy, Nyx. Work ally: Joe Goldberg. Friction: GLaDOS and Wheatley. She is in `src/residents.js` and shows as a capsule until `models/residents/gemma.glb` lands. Her 6 morning stories are in `src/data/townlink-morning.json`; her 3 solo lines and 19 exchanges are TODO until Kimi uploads them.
 - **Alannah** is active. Her Living Town work is schedules and events. Her landmark is Alannah's Clock Bench. The 16 December persona proposal still stands: practical, loyal organiser. She is not in `src/residents.js` yet. The install pack includes `alannah.glb`. Bringing that model into the repo is a later asset change.
 - **Dot** stays Kimi's Codex buddy, the little white fluffy cloud, and is not a cat. Dot has no paid API brain.
 - **Astrid, Claudia, Muse and Devin** stay later arrivals from the 16 December log. This update leaves them on that later-arrival list.
@@ -251,7 +251,6 @@ The order matches Blueprint v3 Part 6 and the Living Town pitch. The list is pri
 ### Still open
 
 - `Alt/Source` and `Alt/Config` for the Unreal project, before any Lantern Lane code is merged.
-- Gemma's friends list, and the final wording of her job beyond the morning briefing and TownRadio.
 - Which resident lives in which house in the clockwise cul-de-sac.
 - A cleaned install-pack copy. The originals stay as they are. If that copy is made later, Caishen Ye stays out of the active persona cards, Gemma is added, and Rue Bennett's card uses her display name. Model filenames still change only in a dedicated asset PR.
 
