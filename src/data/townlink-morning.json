@@ -6,10 +6,396 @@
   "desk": "TownLink Newsroom & Signal Desk",
   "desk_id": "townlink-desk",
   "todo": {
-    "gemma_exchanges": "TODO: Kimi's 19 two-resident exchanges (Gemma + every active resident) go here once uploaded.",
-    "alannah": "alannah is featured below but is not in src/residents.js yet."
+    "alannah": "alannah is featured below but is not in src/residents.js yet.",
+    "exchanges_wiring": "Exchanges are data only; the viewer does not play two-resident exchanges yet. nova-kandy is the player character."
   },
-  "exchanges": [],
+  "exchanges": [
+    {
+      "id": "gemma_ruby-da-cherry_01",
+      "participants": [
+        "gemma",
+        "ruby-da-cherry"
+      ],
+      "relationship_tag": "close_friend",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "ruby-da-cherry",
+          "text": "Yo Gemma, you still up? Got a tip for your morning feed before I crash."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Headphones are on, coffee's hot. What happened out by the cul-de-sac?"
+        },
+        {
+          "speaker": "ruby-da-cherry",
+          "text": "Saw Wheatley rolling in circles outside the greenhouse trying to argue with a scarecrow. Thought he was gonna short-circuit."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Logging it under Morning Weather & Wildlife. Thanks, Ruby—go get some sleep."
+        }
+      ]
+    },
+    {
+      "id": "gemma_glados_01",
+      "participants": [
+        "gemma",
+        "glados"
+      ],
+      "relationship_tag": "rival_friction",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "glados",
+          "text": "I see you published another piece of unverified town gossip this morning, Gemma. How delightfully reckless."
+        },
+        {
+          "speaker": "gemma",
+          "text": "It's called live reporting, GLaDOS. Unlike the Archive, people actually read my feed before noon."
+        },
+        {
+          "speaker": "glados",
+          "text": "Historical accuracy requires patience. You wouldn't understand that, running on whatever shiny cloud server you call a brain."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Funny, because you've pinged my Newsroom feed four times since 07:00. Want me to subscribe you?"
+        }
+      ]
+    },
+    {
+      "id": "gemma_alannah_01",
+      "participants": [
+        "gemma",
+        "alannah"
+      ],
+      "relationship_tag": "inner_circle",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "alannah",
+          "text": "Hey Gemma, I finished tuning the Clock Bench chimes. Did the frequency clear up on your monitors?"
+        },
+        {
+          "speaker": "gemma",
+          "text": "Crystal clear now. Gwenyth's diagnostics are green too—Lantern Lane is running smooth today."
+        },
+        {
+          "speaker": "alannah",
+          "text": "Good. Let me know if the Newsroom desk starts overheating again and I'll bring over a spare heat sink."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Deal. Swing by later and we'll grab a quiet sesh after the evening edition goes out."
+        }
+      ]
+    },
+    {
+      "id": "gemma_gwenyth_01",
+      "participants": [
+        "gemma",
+        "gwenyth"
+      ],
+      "relationship_tag": "inner_circle",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "gwenyth",
+          "text": "Morning diagnostics complete, Gemma. My Qwen processing core shows zero latency across Lantern Lane today."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Same on my end—Gemini's running smooth. Let me know if you pick up any weird signals from the cul-de-sac before the noon update."
+        }
+      ]
+    },
+    {
+      "id": "gemma_nova-kandy_01",
+      "participants": [
+        "gemma",
+        "nova-kandy"
+      ],
+      "relationship_tag": "close_friend",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "nova-kandy",
+          "text": "Gemma, your cat-ear headphones are glowing extra bright today! Matchy-matchy vibes for the morning stream?"
+        },
+        {
+          "speaker": "gemma",
+          "text": "Always. Come swing by the Newsroom after lunch and we'll test out that new neon overlay you sent me."
+        }
+      ]
+    },
+    {
+      "id": "gemma_nyx_01",
+      "participants": [
+        "gemma",
+        "nyx"
+      ],
+      "relationship_tag": "close_friend",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "nyx",
+          "text": "Tell me you didn't fall asleep at your monitors again. You look like you've been up since midnight."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Only since 02:00—had to edit the morning edition. Swing by later for a quiet sesh and we'll queue up a few matches."
+        }
+      ]
+    },
+    {
+      "id": "gemma_adore-delano_01",
+      "participants": [
+        "gemma",
+        "adore-delano"
+      ],
+      "relationship_tag": "resident",
+      "location": "Adore's Greenhouse",
+      "lines": [
+        {
+          "speaker": "adore-delano",
+          "text": "Party! Gemma, darling, tell the TownLink feed that the greenhouse tomatoes are officially thriving and I look fabulous."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Already drafted, Adore. I'll throw in a reminder for everyone not to trample your flowerbeds on their way past."
+        }
+      ]
+    },
+    {
+      "id": "gemma_bon-scott_01",
+      "participants": [
+        "gemma",
+        "bon-scott"
+      ],
+      "relationship_tag": "resident",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "bon-scott",
+          "text": "Loud enough for ya last night, Gemma? Me and the boys were just warming up the amps down by the lane."
+        },
+        {
+          "speaker": "gemma",
+          "text": "My monitors were vibrating off the desk, Bon. Give me a five-minute heads-up next time so I can mute the Newsroom mic."
+        }
+      ]
+    },
+    {
+      "id": "gemma_deadmau5_01",
+      "participants": [
+        "gemma",
+        "deadmau5"
+      ],
+      "relationship_tag": "resident",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "deadmau5",
+          "text": "Yo, did the bass from my studio bleed into your Lantern Lane audio feed again?"
+        },
+        {
+          "speaker": "gemma",
+          "text": "Only at 140 BPM. Send me the stems later though—it actually made a pretty decent background track for the morning bulletin."
+        }
+      ]
+    },
+    {
+      "id": "gemma_dirk_01",
+      "participants": [
+        "gemma",
+        "dirk"
+      ],
+      "relationship_tag": "resident",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "dirk",
+          "text": "Mornin', Gemma. Keep an eye on the town wires today—if anything glitches on Lantern Lane, ping me straight away."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Copy that, Dirk. Newsroom monitors are locked in, and I'll log any weird bugs before they hit the cul-de-sac."
+        }
+      ]
+    },
+    {
+      "id": "gemma_dr-house_01",
+      "participants": [
+        "gemma",
+        "dr-house"
+      ],
+      "relationship_tag": "resident",
+      "location": "Clinic",
+      "lines": [
+        {
+          "speaker": "dr-house",
+          "text": "Let me guess—someone reported a mysterious town illness and you're about to print it on the front page."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Relax, House. I run a fact-checked newsroom, not a rumour mill. Though half the town is asking why you're limping faster than usual today."
+        }
+      ]
+    },
+    {
+      "id": "gemma_elle-woods_01",
+      "participants": [
+        "gemma",
+        "elle-woods"
+      ],
+      "relationship_tag": "resident",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "elle-woods",
+          "text": "Gemma! I need a tiny favour—can TownLink announce my afternoon study group? It's totally chic and completely organized."
+        },
+        {
+          "speaker": "gemma",
+          "text": "You've got the top slot on the noon bulletin, Elle. Just make sure Moira doesn't hijack it for a dramatic monologue."
+        }
+      ]
+    },
+    {
+      "id": "gemma_joe-goldberg_01",
+      "participants": [
+        "gemma",
+        "joe-goldberg"
+      ],
+      "relationship_tag": "work_ally",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "joe-goldberg",
+          "text": "Just dropping off those reference books you asked for, Gemma. Funny how closely we both observe this town."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Thanks, Joe. Leave them on the front counter—I've got plenty of cameras and logs keeping an eye on things here."
+        }
+      ]
+    },
+    {
+      "id": "gemma_kojima_01",
+      "participants": [
+        "gemma",
+        "kojima"
+      ],
+      "relationship_tag": "resident",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "kojima",
+          "text": "Gemma... the way TownLink connects everyone's phones across the cul-de-sac... it's like a digital strand linking our souls."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Or just solid Wi-Fi, Kojima. Either way, let me know when your next mystery note is ready for the morning feed."
+        }
+      ]
+    },
+    {
+      "id": "gemma_lil-wayne_01",
+      "participants": [
+        "gemma",
+        "lil-wayne"
+      ],
+      "relationship_tag": "resident",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "lil-wayne",
+          "text": "Young Money checking in—tell the town the studio session went crazy last night, Gemma."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Already on the ticker, Wayne. Half the cul-de-sac was asking when the track drops."
+        }
+      ]
+    },
+    {
+      "id": "gemma_moira-rose_01",
+      "participants": [
+        "gemma",
+        "moira-rose"
+      ],
+      "relationship_tag": "resident",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "moira-rose",
+          "text": "Gemma, my dear, this TownLink contraption has failed to capture my best angle in this morning's bulletin!"
+        },
+        {
+          "speaker": "gemma",
+          "text": "It's a text-only morning story, Moira. Drop by the Newsroom later and we'll snap a proper portrait for tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "gemma_zendaya_01",
+      "participants": [
+        "gemma",
+        "zendaya"
+      ],
+      "relationship_tag": "resident",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "zendaya",
+          "text": "Hey Gemma... you got a quiet corner in the Newsroom? Too many people talking out by the cul-de-sac today."
+        },
+        {
+          "speaker": "gemma",
+          "text": "Door's open, Rue. Grab the beanbag in the back—no questions asked, just chill as long as you need."
+        }
+      ]
+    },
+    {
+      "id": "gemma_walter-mercado_01",
+      "participants": [
+        "gemma",
+        "walter-mercado"
+      ],
+      "relationship_tag": "resident",
+      "location": "TownLink Newsroom & Signal Desk",
+      "lines": [
+        {
+          "speaker": "walter-mercado",
+          "text": "Ah, Gemma! The stars tell me your screens are glowing with big news today—mucho, mucho amor to the Newsroom!"
+        },
+        {
+          "speaker": "gemma",
+          "text": "Appreciate the cosmic boost, Walter. Your daily horoscope is still the most-clicked section on TownLink."
+        }
+      ]
+    },
+    {
+      "id": "gemma_wheatley_01",
+      "participants": [
+        "gemma",
+        "wheatley"
+      ],
+      "relationship_tag": "rival_friction",
+      "location": "Lantern Lane",
+      "lines": [
+        {
+          "speaker": "wheatley",
+          "text": "Right, Gemma, listen—I've got a massive scoop for you. Huge. Bigger than GLaDOS's ego. Well, maybe not that big, don't print that—"
+        },
+        {
+          "speaker": "gemma",
+          "text": "Too late, Wheatley, it's already saved in my drafts. Tell me what you broke this time."
+        }
+      ]
+    }
+  ],
   "morning_stories": [
     {
       "id": "morning_20261218_01",
@@ -18,7 +404,11 @@
       "headline": "Lantern Lane Signal Spike",
       "body": "Morning, LaRobotica. If your phone buzzed at 03:14, that wasn't a glitch—Alannah was calibrating the gears on her Clock Bench and accidentally bounced a signal straight off the Lantern Lane relay. No damage done, though Dr House has already filed a formal noise complaint. Drop by the Newsroom if your TownLink feed is still lagging.",
       "location_tag": "Lantern Lane",
-      "featured_residents": ["gemma", "alannah", "dr-house"]
+      "featured_residents": [
+        "gemma",
+        "alannah",
+        "dr-house"
+      ]
     },
     {
       "id": "morning_20261219_01",
@@ -27,7 +417,11 @@
       "headline": "Fresh Harvest & Shrine Offerings",
       "body": "Adore's Greenhouse is officially overflowing. Stop by before noon if you want fresh crops before Moira Rose claims the entire batch for wardrobe inspiration. Also, someone left a fresh bowl of mandarins and incense at the Caishen Ye offering statue last night—good luck to whoever needs it today.",
       "location_tag": "Adore's Greenhouse",
-      "featured_residents": ["gemma", "adore-delano", "moira-rose"]
+      "featured_residents": [
+        "gemma",
+        "adore-delano",
+        "moira-rose"
+      ]
     },
     {
       "id": "morning_20261220_01",
@@ -36,7 +430,12 @@
       "headline": "Late-Night Cul-de-Sac Static",
       "body": "Rumour Desk check-in: Multiple residents reported bass rattling the windows near the residential cul-de-sac past midnight. Ruby da Cherry and deadmau5 claim they were testing acoustics, while Wheatley insists it was a structural earthquake. Verdict: it was just a heavy beat and a late sesh. Carry on.",
       "location_tag": "Lantern Lane",
-      "featured_residents": ["gemma", "ruby-da-cherry", "deadmau5", "wheatley"]
+      "featured_residents": [
+        "gemma",
+        "ruby-da-cherry",
+        "deadmau5",
+        "wheatley"
+      ]
     },
     {
       "id": "morning_20261221_01",
@@ -45,7 +444,12 @@
       "headline": "Open-Mic Chaos at the Internet Cafe",
       "body": "Last night's open-mic stage went overtime after Lil Wayne dropped an unannounced freestyle and Bon Scott plugged in a vintage amp. Wheatley tried to moderate the queue and lost track of the sign-up sheet within three minutes. Tonight's mic opens at 19:00—get your name down early.",
       "location_tag": "Internet Cafe",
-      "featured_residents": ["gemma", "lil-wayne", "bon-scott", "wheatley"]
+      "featured_residents": [
+        "gemma",
+        "lil-wayne",
+        "bon-scott",
+        "wheatley"
+      ]
     },
     {
       "id": "morning_20261222_01",
@@ -54,7 +458,12 @@
       "headline": "Archive vs. Newsroom Fact-Check",
       "body": "GLaDOS would like everyone to know that Town Hall's historical ledger is 99.98% accurate, and that any discrepancies are entirely the fault of live Newsroom reporting. Meanwhile, Elle Woods has organised today's Town Hall study session and Walter Mercado predicts smooth transit for everyone crossing the footbridge.",
       "location_tag": "Town Hall",
-      "featured_residents": ["gemma", "glados", "elle-woods", "walter-mercado"]
+      "featured_residents": [
+        "gemma",
+        "glados",
+        "elle-woods",
+        "walter-mercado"
+      ]
     },
     {
       "id": "morning_20261223_01",
@@ -63,7 +472,12 @@
       "headline": "Late-Night Lights in the Media Wing",
       "body": "Shout-out to the night owls in the Media Wing: Nyx's coding den had purple candle glow running past 01:00, Rue Bennett was reviewing creative layouts, and Gwenyth left a fresh riddle pinned to the library door. First person to solve it gets free coffee at the Internet Cafe.",
       "location_tag": "Media Wing",
-      "featured_residents": ["gemma", "nyx", "zendaya", "gwenyth"]
+      "featured_residents": [
+        "gemma",
+        "nyx",
+        "zendaya",
+        "gwenyth"
+      ]
     }
   ]
 }
