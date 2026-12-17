@@ -8,13 +8,13 @@
         ],
         "counts": {
             "morningEditionStories": 8,
-            "privateChatLines": 64,
-            "privateChats": 18,
+            "privateChatLines": 80,
+            "privateChats": 22,
             "squareMorningNews": 27
         },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied private chats appended 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -483,6 +483,106 @@
             "participants": [
                 "Dirk",
                 "Kojima"
+            ]
+        },
+        {
+            "id": "dot-gemma-01",
+            "lines": [
+                {
+                    "speaker": "Dot",
+                    "text": "You've been at that desk since sun-up, love."
+                },
+                {
+                    "speaker": "Gemma",
+                    "text": "News doesn't file itself, Dot."
+                },
+                {
+                    "speaker": "Dot",
+                    "text": "Neither does a cuppa. Sit for five before I put you in the bulletin."
+                },
+                {
+                    "speaker": "Gemma",
+                    "text": "Threatening the editor? Bold move."
+                }
+            ],
+            "participants": [
+                "Dot",
+                "Gemma"
+            ]
+        },
+        {
+            "id": "nyx-walter-01",
+            "lines": [
+                {
+                    "speaker": "Nyx",
+                    "text": "The moon's looking sharp tonight."
+                },
+                {
+                    "speaker": "Walter",
+                    "text": "A dramatic sky for dramatic souls, my friend."
+                },
+                {
+                    "speaker": "Nyx",
+                    "text": "I prefer 'strategically mysterious'."
+                },
+                {
+                    "speaker": "Walter",
+                    "text": "Then wear velvet and let the lane wonder."
+                }
+            ],
+            "participants": [
+                "Nyx",
+                "Walter"
+            ]
+        },
+        {
+            "id": "moira-nova-01",
+            "lines": [
+                {
+                    "speaker": "Moira",
+                    "text": "These lanterns require a certain theatricality, Nova."
+                },
+                {
+                    "speaker": "Nova",
+                    "text": "Way ahead of you—I brought gold tassels and a dimmer switch."
+                },
+                {
+                    "speaker": "Moira",
+                    "text": "A visionary amongst mortals."
+                },
+                {
+                    "speaker": "Nova",
+                    "text": "Wait till you see the lighting cue for dusk."
+                }
+            ],
+            "participants": [
+                "Moira",
+                "Nova"
+            ]
+        },
+        {
+            "id": "adore-dirk-01",
+            "lines": [
+                {
+                    "speaker": "Adore",
+                    "text": "The greenhouse latch is doing that dramatic squeak again."
+                },
+                {
+                    "speaker": "Dirk",
+                    "text": "Oil can's on the bench. Five-minute job."
+                },
+                {
+                    "speaker": "Adore",
+                    "text": "Five Dirk minutes or five real minutes?"
+                },
+                {
+                    "speaker": "Dirk",
+                    "text": "Bring a tomato and it's three."
+                }
+            ],
+            "participants": [
+                "Adore",
+                "Dirk"
             ]
         }
     ],
