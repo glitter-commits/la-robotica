@@ -10,6 +10,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { createCycle } from './cycle.js'
+import { dressTown } from './decor.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
@@ -77,6 +78,7 @@ const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight,
 const scene = new Scene()
 const town = createTown(scene)
 const cycle = createCycle({ ...town, renderer })
+let decor = null
 const player = createPlayer(scene)
 const follow = createFollowCamera(camera)
 const input = createInput()
@@ -204,6 +206,12 @@ async function loadBodies() {
 
   // Adore's CozyHarvest garden loads after Nova and alongside the residents.
   void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
+  // Ruby's Sketchfab set pieces (star dome, crystals, well, cottage and more) load the same way.
+  void dressTown(scene, town.obstacles)
+    .then((dressed) => {
+      decor = dressed
+    })
+    .catch((error) => console.warn('Could not dress the town', error))
 
   for (const npc of npcs) {
     await yieldFrame()
@@ -260,7 +268,7 @@ function frame(now) {
     town.obstacles,
     npcs.map((npc) => npc.circle),
   )
-  const routines = routinesFor(cycleInfo.block)
+  const routines = routinesFor(cycleInfo.block, cycleInfo.hour)
   for (const npc of npcs) {
     npc.update(dt, town.obstacles, {
       x: player.group.position.x,
@@ -269,6 +277,7 @@ function frame(now) {
     }, routines[npc.resident.id])
   }
   if (town.animate) town.animate(dt)
+  decor?.update(dt, cycleInfo)
   if (cameraHold) {
     camera.position.set(cameraHold.px, cameraHold.py, cameraHold.pz)
     camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)

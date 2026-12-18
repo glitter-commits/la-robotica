@@ -1,0 +1,348 @@
+{
+  "town": "LaRobotica",
+  "source": "Ruby's map LaRobotica-Map-18-12-2026.pdf, 18/12/2026",
+  "units": "metres; +x east, +z north, fountain plaza at 0,0. Unreal (cm): X = z*100 north, Y = x*100 east",
+  "chillSpot": {
+    "building": "sesh",
+    "from": "15:00",
+    "to": "22:00",
+    "residents": [
+      "zendaya",
+      "ruby-da-cherry",
+      "lil-wayne",
+      "nova-kandy"
+    ]
+  },
+  "buildings": [
+    {
+      "id": "records",
+      "name": "Moira's records",
+      "x": -31,
+      "z": 31,
+      "w": 4.4,
+      "d": 3.6,
+      "h": 2.95,
+      "kind": "house"
+    },
+    {
+      "id": "town-hall",
+      "name": "Town hall",
+      "x": -16,
+      "z": 30,
+      "w": 8.8,
+      "d": 4.6,
+      "h": 3.7,
+      "kind": "hall"
+    },
+    {
+      "id": "townlink-desk",
+      "name": "TownLink Newsroom & Signal Desk",
+      "x": 0,
+      "z": 32,
+      "w": 4.4,
+      "d": 3.6,
+      "h": 2.9,
+      "kind": "cafe"
+    },
+    {
+      "id": "workshop",
+      "name": "Dirk's workshop",
+      "x": 15,
+      "z": 30,
+      "w": 6.6,
+      "d": 4.8,
+      "h": 3.15,
+      "kind": "garage"
+    },
+    {
+      "id": "clock-bench",
+      "name": "Clock bench",
+      "x": 30,
+      "z": 22,
+      "w": 3.6,
+      "d": 3.2,
+      "h": 2.35,
+      "kind": "nook"
+    },
+    {
+      "id": "observatory",
+      "name": "Observatory",
+      "x": -31,
+      "z": 18,
+      "w": 4.2,
+      "d": 4.2,
+      "h": 3.2,
+      "kind": "tower"
+    },
+    {
+      "id": "library",
+      "name": "Joe's library",
+      "x": 19,
+      "z": 14,
+      "w": 5,
+      "d": 4,
+      "h": 3.05,
+      "kind": "house"
+    },
+    {
+      "id": "editing",
+      "name": "Media wing",
+      "x": 19,
+      "z": 2,
+      "w": 5.6,
+      "d": 4.2,
+      "h": 3,
+      "kind": "house"
+    },
+    {
+      "id": "den",
+      "name": "Coding den",
+      "x": 33,
+      "z": 6,
+      "w": 4.2,
+      "d": 3.6,
+      "h": 2.7,
+      "kind": "den"
+    },
+    {
+      "id": "creative",
+      "name": "Creative office",
+      "x": 33,
+      "z": -8,
+      "w": 4.4,
+      "d": 3.6,
+      "h": 2.85,
+      "kind": "house"
+    },
+    {
+      "id": "record-shop",
+      "name": "Bon's records",
+      "x": -12,
+      "z": -18,
+      "w": 4.6,
+      "d": 3.8,
+      "h": 2.8,
+      "kind": "music"
+    },
+    {
+      "id": "sesh",
+      "name": "Sesh & rap den",
+      "x": 0,
+      "z": -18,
+      "w": 3.8,
+      "d": 3.2,
+      "h": 2.45,
+      "kind": "pavilion"
+    },
+    {
+      "id": "studio",
+      "name": "deadmau5's studio",
+      "x": 12,
+      "z": -18,
+      "w": 4.8,
+      "d": 4,
+      "h": 2.9,
+      "kind": "music"
+    },
+    {
+      "id": "clinic",
+      "name": "Dr House's clinic",
+      "x": -31,
+      "z": -16,
+      "w": 4.8,
+      "d": 3.8,
+      "h": 2.95,
+      "kind": "clinic"
+    },
+    {
+      "id": "nook",
+      "name": "Repair shop",
+      "x": -31,
+      "z": -31,
+      "w": 3.6,
+      "d": 3.2,
+      "h": 2.35,
+      "kind": "nook"
+    },
+    {
+      "id": "cafe",
+      "name": "Internet cafe",
+      "x": -14,
+      "z": -30,
+      "w": 5.4,
+      "d": 4,
+      "h": 2.9,
+      "kind": "cafe"
+    },
+    {
+      "id": "greenhouse",
+      "name": "Adore's greenhouse",
+      "x": 14,
+      "z": -31,
+      "w": 5.4,
+      "d": 4,
+      "h": 2.55,
+      "kind": "glass"
+    }
+  ],
+  "unrealSitesNote": "Unreal village (Alt LanternLane.cpp) reads unrealSites: cm from the lane origin, X north, Y east; kind is a village-kit house style (Home, Store, Smith, Vault); size is the footprint in cm. Edit here to move Unreal buildings.",
+  "unrealSites": [
+    {
+      "x": 3000,
+      "y": -3700,
+      "name": "Walter's Observatory",
+      "kind": "Vault",
+      "size": 1150,
+      "members": [
+        "observatory"
+      ],
+      "northOffsetCm": 1200,
+      "eastOffsetCm": -600
+    },
+    {
+      "x": 3000,
+      "y": 0,
+      "name": "Town Hall  /  Records Room",
+      "kind": "Vault",
+      "size": 1490,
+      "members": [
+        "town-hall",
+        "records"
+      ],
+      "northOffsetCm": 0,
+      "eastOffsetCm": 1600
+    },
+    {
+      "x": 4250,
+      "y": 1800,
+      "name": "TownLink Newsroom  /  Signal Desk",
+      "kind": "Store",
+      "size": 1150,
+      "members": [
+        "townlink-desk"
+      ],
+      "northOffsetCm": 1050,
+      "eastOffsetCm": 1800
+    },
+    {
+      "x": 3100,
+      "y": 3600,
+      "name": "Dirk's Workshop",
+      "kind": "Smith",
+      "size": 1150,
+      "members": [
+        "workshop"
+      ],
+      "northOffsetCm": 100,
+      "eastOffsetCm": 2100
+    },
+    {
+      "x": 3000,
+      "y": 5600,
+      "name": "Alannah's Clock Bench",
+      "kind": "Home",
+      "size": 800,
+      "members": [
+        "clock-bench"
+      ],
+      "northOffsetCm": 800,
+      "eastOffsetCm": 2600
+    },
+    {
+      "x": 1000,
+      "y": 3500,
+      "name": "Media Wing  /  Library + Film Set",
+      "kind": "Store",
+      "size": 1490,
+      "members": [
+        "editing",
+        "library",
+        "creative"
+      ],
+      "northOffsetCm": 800,
+      "eastOffsetCm": 1600
+    },
+    {
+      "x": 1000,
+      "y": 5600,
+      "name": "Nyx's Coding Den",
+      "kind": "Home",
+      "size": 1150,
+      "members": [
+        "den"
+      ],
+      "northOffsetCm": 400,
+      "eastOffsetCm": 2300
+    },
+    {
+      "x": -650,
+      "y": -3800,
+      "name": "Dr House's Clinic",
+      "kind": "Home",
+      "size": 1150,
+      "members": [
+        "clinic"
+      ],
+      "northOffsetCm": 950,
+      "eastOffsetCm": -700
+    },
+    {
+      "x": -1100,
+      "y": 3900,
+      "name": "Music Complex  /  Records + Studio",
+      "kind": "Store",
+      "size": 1490,
+      "members": [
+        "sesh",
+        "record-shop",
+        "studio"
+      ],
+      "northOffsetCm": 700,
+      "eastOffsetCm": 3900
+    },
+    {
+      "x": -3750,
+      "y": -3600,
+      "name": "Gwenyth's Repair Shop",
+      "kind": "Smith",
+      "size": 1150,
+      "members": [
+        "nook"
+      ],
+      "northOffsetCm": -650,
+      "eastOffsetCm": -500
+    },
+    {
+      "x": -3750,
+      "y": 0,
+      "name": "Internet Cafe  /  Open Mic",
+      "kind": "Store",
+      "size": 1150,
+      "members": [
+        "cafe"
+      ],
+      "northOffsetCm": -750,
+      "eastOffsetCm": 1400
+    },
+    {
+      "x": -3750,
+      "y": 4400,
+      "name": "Adore's Greenhouse",
+      "kind": "Home",
+      "size": 1150,
+      "members": [
+        "greenhouse"
+      ],
+      "northOffsetCm": -650,
+      "eastOffsetCm": 3000
+    }
+  ],
+  "gardenCrops": [
+    "Tomato",
+    "Cabbage",
+    "Carrot",
+    "Pumpkin",
+    "Wheat",
+    "Tomato"
+  ]
+}

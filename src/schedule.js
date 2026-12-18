@@ -22,6 +22,7 @@ const homeBuilding = {
   nyx: 'den',
   gwenyth: 'nook',
   gemma: 'townlink-desk',
+  alannah: 'clock-bench',
 }
 
 function residentId(id) {
@@ -39,6 +40,7 @@ function placeKey(location) {
   if (text.includes('film') || text.includes('editing')) return 'editing'
   if (text.includes('library')) return 'library'
   if (text.includes('townlink') || text.includes('newsroom')) return 'townlink-desk'
+  if (text.includes('clock')) return 'clock-bench'
   if (text.includes('workshop')) return 'workshop'
   if (text.includes('town hall')) return 'town-hall'
   if (text.includes('cafe')) return 'cafe'
@@ -82,7 +84,13 @@ function spotFor(key, id, lateral) {
   }
 }
 
-export function routinesFor(block) {
+// Ruby's map: the Music Complex chill spot runs 3 to 10 PM with Rue, Ruby da Cherry, Lil Wayne and Nova.
+// Nova is the player, so the other three gather at the sesh & rap den in those hours.
+import townLayout from './data/town-layout.json' with { type: 'json' }
+const { from, to, residents } = townLayout.chillSpot
+const CHILL_SPOT = { start: Number(from.split(':')[0]), end: Number(to.split(':')[0]), ids: new Set(residents) }
+
+export function routinesFor(block, hour) {
   const name = block === 'morning' || block === 'afternoon' || block === 'evening' || block === 'night'
     ? block
     : 'afternoon'
@@ -91,8 +99,11 @@ export function routinesFor(block) {
   for (const resident of scheduleData.residents) {
     const id = residentId(resident.id)
     if (id === 'nova-kandy') continue
-    const entry = resident.schedule[name]
-    const key = placeKey(entry.location)
+    const chilling = typeof hour === 'number' && hour >= CHILL_SPOT.start && hour < CHILL_SPOT.end && CHILL_SPOT.ids.has(id)
+    const entry = chilling
+      ? { location: 'Music complex: sesh & rap den', activity: 'Hangs out at the chill spot', status: 'sesh' }
+      : resident.schedule[name]
+    const key = chilling ? townLayout.chillSpot.building : placeKey(entry.location)
     const slotKey = key === 'home' ? `home:${id}` : key
     const slot = counts[slotKey] ?? 0
     counts[slotKey] = slot + 1
