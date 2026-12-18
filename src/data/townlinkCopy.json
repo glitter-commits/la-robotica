@@ -7,14 +7,14 @@
             "Use 'sesh', never the banned alternative. No Starborn Companion material."
         ],
         "counts": {
-            "morningEditionStories": 8,
-            "privateChatLines": 84,
-            "privateChats": 23,
-            "squareMorningNews": 28
+            "morningEditionStories": 10,
+            "privateChatLines": 80,
+            "privateChats": 22,
+            "squareMorningNews": 34
         },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied private chats appended 18/12/2026; larobotica-lines-update additions appended 18/12/2026"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied private chats appended 18/12/2026; Gemma solo lines, square ticker and Kimi stories from PRs #16/#18 plus larobotica-lines-update additions consolidated 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -64,6 +64,18 @@
             "id": "story-dot-briefly-a-hat",
             "text": "Dot drifted low over the central green and settled, cloud-soft, above Rue’s reading bench. Rue kept reading. Dot kept glowing. Neither made a fuss, which is why it worked.",
             "title": "Dot, Briefly a Hat"
+        },
+        {
+            "author": "Gemma",
+            "id": "sun-spot-queue",
+            "text": "Dot's Sun-Spot hit full capacity by eight-thirty this morning as residents chased the first clear patch of warmth. Tea rations held steady, though biscuit negotiations grew tense near the bench. Dot has declared the morning a civil success.",
+            "title": "Queue at the Sun-Spot"
+        },
+        {
+            "author": "Gemma",
+            "id": "cinema-on-the-bridge",
+            "text": "Residents crossing the footbridge at dusk were asked to walk 'with quiet purpose' while Kojima framed a continuous shot and deadmau5 tested low-frequency hums from the bank. The local duck declined to hit its mark, delaying wrap by ten minutes.",
+            "title": "Cinema on the Bridge"
         }
     ],
     "privateChats": [
@@ -584,31 +596,6 @@
                 "Adore",
                 "Dirk"
             ]
-        },
-        {
-            "id": "adore-moira-orchids-01",
-            "lines": [
-                {
-                    "speaker": "Adore",
-                    "text": "Orchids opened at the greenhouse."
-                },
-                {
-                    "speaker": "Moira",
-                    "text": "Nature has staged a reveal, darling, and dressed appropriately."
-                },
-                {
-                    "speaker": "Adore",
-                    "text": "Entrance display?"
-                },
-                {
-                    "speaker": "Moira",
-                    "text": "Absolutely. Let beauty greet the town before opinions do."
-                }
-            ],
-            "participants": [
-                "Adore",
-                "Moira"
-            ]
         }
     ],
     "squareMorningNews": [
@@ -750,8 +737,45 @@
         },
         {
             "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
             "id": "square-28",
-            "text": "Greenhouse misters are running on schedule today. Mind the puddle, enjoy the ambience."
+            "text": "Dot's Sun-Spot has claimed the best morning light again. Early birds get the warm bench; latecomers get shade and commentary."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-29",
+            "text": "Gwenyth reminds residents that deep breathing is free, though complaining about the humidity remains more popular."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-30",
+            "text": "Someone left a half-finished crossword at the Internet Cafe. Whoever wrote 'duck' for 4-Across is technically right and spiritually unhelpful."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-31",
+            "text": "Kojima was seen pacing the footbridge with a viewfinder at dawn. Nobody is allowed to look directly at the camera until after tea."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-32",
+            "text": "Walter Mercado predicts a prosperous afternoon for anyone who returns Dirk's borrowed tools before sundown."
+        },
+        {
+            "author": "Gemma",
+            "desk": "TownLink Newsroom & Signal Desk",
+            "id": "square-33",
+            "text": "Nyx reports that the shadow under the big gum tree is behaving normally, despite rumours to the contrary."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-34",
+            "text": "Greenhouse misters are running on schedule today. Mind the puddle, enjoy the ambience.",
+            "desk": "TownLink Newsroom & Signal Desk"
         }
     ]
 }
