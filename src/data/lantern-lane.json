@@ -1,7 +1,7 @@
 {
   "street": "Gum-Tree Lantern Lane",
   "order": "clockwise",
-  "source": "world-state.json, 18/12/2026",
+  "source": "Ruby's map LaRobotica-Map-18-12-2026.pdf, 18/12/2026",
   "homes": [
     {
       "house": 1,
@@ -60,8 +60,8 @@
     },
     {
       "house": 12,
-      "id": "dr-house",
-      "name": "Dr House"
+      "id": "deadmau5",
+      "name": "deadmau5"
     },
     {
       "house": 13,
@@ -100,8 +100,8 @@
     },
     {
       "house": 20,
-      "id": "deadmau5",
-      "name": "deadmau5"
+      "id": "dr-house",
+      "name": "Dr House"
     }
   ]
 }

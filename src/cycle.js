@@ -44,6 +44,7 @@ export function describeCycle(t) {
     phase: phaseFor(wrapped, elev),
     block: blockForClock(wrapped),
     clock: clockFor(wrapped),
+    hour: (wrapped * 24 + 6) % 24,
   }
 }
 

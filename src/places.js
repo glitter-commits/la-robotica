@@ -1,23 +1,10 @@
+import townLayout from './data/town-layout.json' with { type: 'json' }
+
 export const WORLD_LIMIT = 40
 
-export const buildings = [
-  { id: 'workshop', name: 'Workshop', x: 0, z: 32, w: 6.6, d: 4.8, h: 3.15, kind: 'garage' },
-  { id: 'library', name: 'Bookshop', x: -20, z: 31, w: 5, d: 4, h: 3.05, kind: 'house' },
-  { id: 'editing', name: 'Film set', x: 18, z: 31, w: 5.6, d: 4.2, h: 3, kind: 'house' },
-  { id: 'creative', name: 'Creative office', x: 28, z: 19, w: 4.4, d: 3.6, h: 2.85, kind: 'house' },
-  { id: 'nook', name: 'Language nook', x: -12, z: 17, w: 3.6, d: 3.2, h: 2.35, kind: 'nook' },
-  { id: 'den', name: 'Coding den', x: 33, z: 6, w: 4.2, d: 3.6, h: 2.7, kind: 'den' },
-  { id: 'greenhouse', name: 'Greenhouse', x: 30, z: -8, w: 5.4, d: 4, h: 2.55, kind: 'glass' },
-  { id: 'observatory', name: 'Observatory', x: 12, z: -23, w: 4.2, d: 4.2, h: 3.2, kind: 'tower' },
-  { id: 'records', name: 'Records room', x: 15, z: -33, w: 4.4, d: 3.6, h: 2.95, kind: 'house' },
-  { id: 'town-hall', name: 'Town hall', x: 0, z: -33, w: 8.8, d: 4.6, h: 3.7, kind: 'hall' },
-  { id: 'clinic', name: 'Clinic', x: -18, z: -31, w: 4.8, d: 3.8, h: 2.95, kind: 'clinic' },
-  { id: 'studio', name: 'Studio', x: -32, z: -14, w: 4.8, d: 4, h: 2.9, kind: 'music' },
-  { id: 'record-shop', name: 'Record shop', x: -32, z: 4, w: 4.6, d: 3.8, h: 2.8, kind: 'music' },
-  { id: 'cafe', name: 'Internet cafe', x: -26, z: 20, w: 5.4, d: 4, h: 2.9, kind: 'cafe' },
-  { id: 'townlink-desk', name: 'TownLink Newsroom & Signal Desk', x: -32, z: 30.5, w: 4.4, d: 3.6, h: 2.9, kind: 'cafe' },
-  { id: 'sesh', name: 'Sesh den', x: -11, z: -12, w: 3.8, d: 3.2, h: 2.45, kind: 'pavilion' },
-]
+// Building spots follow Ruby's map (LaRobotica-Map-18-12-2026.pdf), north up, fountain plaza at the centre.
+// They live in src/data/town-layout.json so the Unreal town can load the same layout.
+export const buildings = townLayout.buildings
 
 export function faceFrame(building) {
   const len = Math.hypot(building.x, building.z) || 1

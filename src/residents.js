@@ -103,9 +103,9 @@ const roster = [
   ['gwenyth', 'Gwenyth', 'Trades languages and riddles', 0x8fbf86, 'ring', 'nook', 0],
   // Gemma (OS: Gemini). models/residents/gemma.glb is not in the repo yet, so she shows as a capsule until it lands.
   ['gemma', 'Gemma', 'TownLink Morning Editor', 0x9b5de5, 'screen', 'townlink-desk', 0],
-  // Alannah keeps the clock bench and tower. There is no clock tower building yet, so she stands at the town hall,
-  // and models/residents/alannah.glb is not in the repo yet, so she shows as a capsule until it lands.
-  ['alannah', 'Alannah', 'Keeps the clock bench and tower', 0xd4a373, 'file', 'town-hall', 0],
+  // Alannah keeps the clock bench and tower (clock bench building per Ruby's map).
+  // models/residents/alannah.glb is not in the repo yet, so she shows as a capsule until it lands.
+  ['alannah', 'Alannah', 'Keeps the clock bench and tower', 0xd4a373, 'file', 'clock-bench', 0],
 ]
 
 // Home number on Gum-Tree Lantern Lane (1 to 20, clockwise), from src/data/lantern-lane.json.
