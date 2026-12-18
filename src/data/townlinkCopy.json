@@ -8,13 +8,13 @@
         ],
         "counts": {
             "morningEditionStories": 8,
-            "privateChatLines": 80,
-            "privateChats": 22,
-            "squareMorningNews": 27
+            "privateChatLines": 84,
+            "privateChats": 23,
+            "squareMorningNews": 28
         },
         "locale": "en-AU",
         "project": "LaRobotica",
-        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied private chats appended 18/12/2026"
+        "source": "Muse copy packs delivered 17/12/2026 (LaRobotica Copy Pack + Expanded Copy Pack), deduplicated; fresh lines appended 18/12/2026; Kimi-supplied private chats appended 18/12/2026; larobotica-lines-update additions appended 18/12/2026"
     },
     "morningEditionStories": [
         {
@@ -584,6 +584,31 @@
                 "Adore",
                 "Dirk"
             ]
+        },
+        {
+            "id": "adore-moira-orchids-01",
+            "lines": [
+                {
+                    "speaker": "Adore",
+                    "text": "Orchids opened at the greenhouse."
+                },
+                {
+                    "speaker": "Moira",
+                    "text": "Nature has staged a reveal, darling, and dressed appropriately."
+                },
+                {
+                    "speaker": "Adore",
+                    "text": "Entrance display?"
+                },
+                {
+                    "speaker": "Moira",
+                    "text": "Absolutely. Let beauty greet the town before opinions do."
+                }
+            ],
+            "participants": [
+                "Adore",
+                "Moira"
+            ]
         }
     ],
     "squareMorningNews": [
@@ -722,6 +747,11 @@
             "author": "Gemma",
             "id": "square-27",
             "text": "Internet Cafe wi-fi is back. Gemma denies she cried. The Newsroom Signal Desk log says otherwise."
+        },
+        {
+            "author": "Gemma",
+            "id": "square-28",
+            "text": "Greenhouse misters are running on schedule today. Mind the puddle, enjoy the ambience."
         }
     ]
 }
