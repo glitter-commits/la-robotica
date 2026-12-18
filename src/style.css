@@ -431,3 +431,132 @@ h1 {
     height: 44px;
   }
 }
+
+/* Homes card: residents can swap houses on Gum-Tree Lantern Lane. */
+.homes-toggle {
+  position: fixed;
+  z-index: 3;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 14px;
+  border: 1px solid #ecc472;
+  background: rgba(21, 12, 31, 0.78);
+  color: #ecc472;
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.homes-panel[hidden] {
+  display: none;
+}
+
+.homes-panel {
+  z-index: 4;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  color: #f5ead6;
+}
+
+.homes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.homes-close {
+  border: 0;
+  background: none;
+  color: #ecc472;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.homes-hint {
+  margin: 6px 0 10px;
+  font-size: 0.9rem;
+}
+
+.homes-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.homes-list button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid rgba(236, 196, 114, 0.45);
+  background: rgba(21, 12, 31, 0.5);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.homes-list button.picked {
+  background: #ecc472;
+  color: #150c1f;
+}
+
+.homes-list .num {
+  min-width: 1.4em;
+  color: #ecc472;
+  font-weight: 600;
+}
+
+.homes-list button.picked .num {
+  color: inherit;
+}
+
+.homes-wander {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 8px;
+  font-size: 0.85rem;
+}
+
+.homes-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.homes-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ecc472;
+  background: none;
+  color: #ecc472;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.homes-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .homes-toggle {
+    bottom: calc(var(--touch-pad) + var(--stick-size) + var(--speech-gap) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .homes-panel {
+    bottom: calc(var(--touch-pad) + var(--stick-size) + var(--speech-gap) + 44px + env(safe-area-inset-bottom, 0px));
+    max-height: 55vh;
+  }
+}
