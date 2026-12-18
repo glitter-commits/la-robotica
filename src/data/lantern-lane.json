@@ -45,8 +45,8 @@
     },
     {
       "house": 9,
-      "id": "deadmau5",
-      "name": "deadmau5"
+      "id": "nova-kandy",
+      "name": "Nova Kandy"
     },
     {
       "house": 10,
@@ -100,8 +100,8 @@
     },
     {
       "house": 20,
-      "id": "nova-kandy",
-      "name": "Nova Kandy"
+      "id": "deadmau5",
+      "name": "deadmau5"
     }
   ]
 }
