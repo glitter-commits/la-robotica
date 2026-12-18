@@ -12,6 +12,8 @@ import {
 import { createCycle } from './cycle.js'
 import { dressTown } from './decor.js'
 import { createFollowCamera } from './follow-camera.js'
+import { houseOf, maybeNeighbourMove } from './homes.js'
+import { createHomesPanel } from './homes-panel.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createMinimap } from './minimap.js'
@@ -33,6 +35,18 @@ const speechWho = document.querySelector('#speech-who')
 const speechLine = document.querySelector('#speech-line')
 const mapCaption = document.querySelector('#map-caption')
 const talkButton = document.querySelector('#btn-wave')
+
+// Moving house is cosy and local: a short note in the status line, nothing else changes.
+let noteTimer = 0
+function showNote(text) {
+  status.textContent = text
+  noteTimer = 5
+}
+createHomesPanel({
+  toggle: document.querySelector('#homes-toggle'),
+  panel: document.querySelector('#homes-panel'),
+  onNote: showNote,
+})
 
 function webglAvailable() {
   try {
@@ -271,15 +285,21 @@ function frame(now) {
     follow.update(dt, player.group.position, player.yaw, town.obstacles)
   }
 
+  if (noteTimer > 0) noteTimer -= dt
+  if (near && noteTimer <= 0) {
+    const house = houseOf(near.resident.id)
+    status.textContent = [near.resident.name, house && `House ${house}`, near.activity || near.resident.job]
+      .filter(Boolean)
+      .join(' · ')
+  }
   if (near) {
-    status.textContent = `${near.resident.name} · ${near.activity || near.resident.job}`
     focusRing.visible = true
     focusRing.position.x = near.x
     focusRing.position.z = near.z
     talkButton.textContent = 'Talk'
     mapCaption.textContent = near.resident.workplace
   } else {
-    if (speechTimer <= 0) status.textContent = 'The plaza is open.'
+    if (speechTimer <= 0 && noteTimer <= 0) status.textContent = 'The plaza is open.'
     focusRing.visible = false
     talkButton.textContent = 'Wave'
     mapCaption.textContent = 'Town'
@@ -302,4 +322,6 @@ function frame(now) {
 
 requestAnimationFrame(frame)
 boot()
+const neighbourNews = maybeNeighbourMove()
+if (neighbourNews) setTimeout(() => showNote(neighbourNews), 4000)
 }

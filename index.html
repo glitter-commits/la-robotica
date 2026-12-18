@@ -33,9 +33,23 @@
         <p id="speech-line"></p>
       </div>
     </div>
+    <button type="button" id="homes-toggle" class="homes-toggle" aria-controls="homes-panel" aria-expanded="false">Homes</button>
+    <section id="homes-panel" class="card homes-panel" hidden aria-label="Lantern Lane homes">
+      <header class="homes-head">
+        <p class="eyebrow">Gum-Tree Lantern Lane</p>
+        <button type="button" id="homes-close" class="homes-close" aria-label="Close">×</button>
+      </header>
+      <p id="homes-hint" class="homes-hint"></p>
+      <ol id="homes-list" class="homes-list"></ol>
+      <label class="homes-wander"><input type="checkbox" id="homes-wander" /> Let neighbours move on their own now and then</label>
+      <div class="homes-actions">
+        <button type="button" id="homes-reset">Back to usual homes</button>
+        <button type="button" id="homes-copy">Copy for Unreal</button>
+      </div>
+    </section>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close · H for homes · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
     </footer>
     <div class="touch" id="touch">
       <div class="stick" id="stick" role="application" aria-label="Move Nova Kandy">
