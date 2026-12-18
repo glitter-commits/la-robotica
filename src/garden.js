@@ -11,7 +11,8 @@ const urls = import.meta.glob('../models/garden/**/*.glb', {
   eager: true,
 })
 
-const CROPS = ['Tomato', 'Cabbage', 'Carrot', 'Pumpkin', 'Wheat', 'Tomato']
+import townLayout from './data/town-layout.json' with { type: 'json' }
+const CROPS = townLayout.gardenCrops
 const loader = new GLTFLoader()
 const cache = new Map()
 

@@ -86,7 +86,9 @@ function spotFor(key, id, lateral) {
 
 // Ruby's map: the Music Complex chill spot runs 3 to 10 PM with Rue, Ruby da Cherry, Lil Wayne and Nova.
 // Nova is the player, so the other three gather at the sesh & rap den in those hours.
-const CHILL_SPOT = { start: 15, end: 22, ids: new Set(['zendaya', 'ruby-da-cherry', 'lil-wayne']) }
+import townLayout from './data/town-layout.json' with { type: 'json' }
+const { from, to, residents } = townLayout.chillSpot
+const CHILL_SPOT = { start: Number(from.split(':')[0]), end: Number(to.split(':')[0]), ids: new Set(residents) }
 
 export function routinesFor(block, hour) {
   const name = block === 'morning' || block === 'afternoon' || block === 'evening' || block === 'night'
@@ -101,7 +103,7 @@ export function routinesFor(block, hour) {
     const entry = chilling
       ? { location: 'Music complex: sesh & rap den', activity: 'Hangs out at the chill spot', status: 'sesh' }
       : resident.schedule[name]
-    const key = placeKey(entry.location)
+    const key = chilling ? townLayout.chillSpot.building : placeKey(entry.location)
     const slotKey = key === 'home' ? `home:${id}` : key
     const slot = counts[slotKey] ?? 0
     counts[slotKey] = slot + 1

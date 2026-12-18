@@ -108,7 +108,7 @@ const roster = [
   ['alannah', 'Alannah', 'Keeps the clock bench and tower', 0xd4a373, 'file', 'clock-bench', 0],
 ]
 
-// Home number on Gum-Tree Lantern Lane (1 to 20, clockwise), from src/data/lantern-lane.json.
+// Home number on Lantern Loop (1 to 20, clockwise), from src/data/lantern-lane.json.
 const houseById = Object.fromEntries(lanternLane.homes.map((home) => [home.id, home.house]))
 export const PLAYER_HOUSE = houseById[PLAYER_ID]
 
