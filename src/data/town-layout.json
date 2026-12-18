@@ -184,5 +184,92 @@
       "h": 2.55,
       "kind": "glass"
     }
+  ],
+  "unrealSitesNote": "Unreal village (Alt LanternLane.cpp) reads unrealSites: cm from the lane origin, X north, Y east; kind is a village-kit house style (Home, Store, Smith, Vault); size is the footprint in cm. Edit here to move Unreal buildings.",
+  "unrealSites": [
+    {
+      "x": 3000,
+      "y": -3700,
+      "name": "Walter's Observatory",
+      "kind": "Vault",
+      "size": 1150
+    },
+    {
+      "x": 3000,
+      "y": 0,
+      "name": "Town Hall  /  Records Room",
+      "kind": "Vault",
+      "size": 1490
+    },
+    {
+      "x": 4250,
+      "y": 1800,
+      "name": "TownLink Newsroom  /  Signal Desk",
+      "kind": "Store",
+      "size": 1150
+    },
+    {
+      "x": 3100,
+      "y": 3600,
+      "name": "Dirk's Workshop",
+      "kind": "Smith",
+      "size": 1150
+    },
+    {
+      "x": 3000,
+      "y": 5600,
+      "name": "Alannah's Clock Bench",
+      "kind": "Home",
+      "size": 800
+    },
+    {
+      "x": 1000,
+      "y": 3500,
+      "name": "Media Wing  /  Library + Film Set",
+      "kind": "Store",
+      "size": 1490
+    },
+    {
+      "x": 1000,
+      "y": 5600,
+      "name": "Nyx's Coding Den",
+      "kind": "Home",
+      "size": 1150
+    },
+    {
+      "x": -650,
+      "y": -3800,
+      "name": "Dr House's Clinic",
+      "kind": "Home",
+      "size": 1150
+    },
+    {
+      "x": -1100,
+      "y": 3900,
+      "name": "Music Complex  /  Records + Studio",
+      "kind": "Store",
+      "size": 1490
+    },
+    {
+      "x": -3750,
+      "y": -3600,
+      "name": "Gwenyth's Repair Shop",
+      "kind": "Smith",
+      "size": 1150
+    },
+    {
+      "x": -3750,
+      "y": 0,
+      "name": "Internet Cafe  /  Open Mic",
+      "kind": "Store",
+      "size": 1150
+    },
+    {
+      "x": -3750,
+      "y": 4400,
+      "name": "Adore's Greenhouse",
+      "kind": "Home",
+      "size": 1150
+    }
   ]
 }
