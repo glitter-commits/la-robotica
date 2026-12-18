@@ -246,7 +246,7 @@ function frame(now) {
     town.obstacles,
     npcs.map((npc) => npc.circle),
   )
-  const routines = routinesFor(cycleInfo.block)
+  const routines = routinesFor(cycleInfo.block, cycleInfo.hour)
   for (const npc of npcs) {
     npc.update(dt, town.obstacles, {
       x: player.group.position.x,
