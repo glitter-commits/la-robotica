@@ -4,6 +4,7 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
 import { createGestureProp } from './gestures.js'
 import { makeLabel } from './labels.js'
 import { buildings, plazaSpot } from './places.js'
+import lanternLane from './data/lantern-lane.json'
 
 // caishen-ye.glb stays on disk. He is no longer a resident, so the town does not load that file.
 const modelUrls = import.meta.glob(['../models/residents/*.glb', '!../models/residents/caishen-ye.glb'], {
@@ -102,7 +103,14 @@ const roster = [
   ['gwenyth', 'Gwenyth', 'Trades languages and riddles', 0x8fbf86, 'ring', 'nook', 0],
   // Gemma (OS: Gemini). models/residents/gemma.glb is not in the repo yet, so she shows as a capsule until it lands.
   ['gemma', 'Gemma', 'TownLink Morning Editor', 0x9b5de5, 'screen', 'townlink-desk', 0],
+  // Alannah keeps the clock bench and tower. There is no clock tower building yet, so she stands at the town hall,
+  // and models/residents/alannah.glb is not in the repo yet, so she shows as a capsule until it lands.
+  ['alannah', 'Alannah', 'Keeps the clock bench and tower', 0xd4a373, 'file', 'town-hall', 0],
 ]
+
+// Home number on Gum-Tree Lantern Lane (1 to 20, clockwise), from src/data/lantern-lane.json.
+const houseById = Object.fromEntries(lanternLane.homes.map((home) => [home.id, home.house]))
+export const PLAYER_HOUSE = houseById[PLAYER_ID]
 
 export const residents = roster.map(([id, name, job, color, gesture, buildingId, lateral]) => {
   const place = spot(buildingId, lateral)
@@ -114,7 +122,7 @@ export const residents = roster.map(([id, name, job, color, gesture, buildingId,
     place.wander = [plazaSpot(cafe, 1.4, 3.1), plazaSpot(buildingById.sesh, 0.5, 1.5)]
     place.workplace = 'Open mic'
   }
-  return { id, name, job, color, gesture, buildingId, ...place }
+  return { id, name, job, color, gesture, buildingId, house: houseById[id] ?? null, ...place }
 })
 
 export function modelUrlFor(id) {

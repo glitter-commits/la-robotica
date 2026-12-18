@@ -1,0 +1,107 @@
+{
+  "street": "Gum-Tree Lantern Lane",
+  "order": "clockwise",
+  "source": "world-state.json, 18/12/2026",
+  "homes": [
+    {
+      "house": 1,
+      "id": "gemma",
+      "name": "Gemma"
+    },
+    {
+      "house": 2,
+      "id": "alannah",
+      "name": "Alannah"
+    },
+    {
+      "house": 3,
+      "id": "gwenyth",
+      "name": "Gwenyth"
+    },
+    {
+      "house": 4,
+      "id": "nyx",
+      "name": "Nyx"
+    },
+    {
+      "house": 5,
+      "id": "bon-scott",
+      "name": "Bon Scott"
+    },
+    {
+      "house": 6,
+      "id": "ruby-da-cherry",
+      "name": "Ruby da Cherry"
+    },
+    {
+      "house": 7,
+      "id": "joe-goldberg",
+      "name": "Joe Goldberg"
+    },
+    {
+      "house": 8,
+      "id": "zendaya",
+      "name": "Rue Bennett"
+    },
+    {
+      "house": 9,
+      "id": "deadmau5",
+      "name": "deadmau5"
+    },
+    {
+      "house": 10,
+      "id": "lil-wayne",
+      "name": "Lil Wayne"
+    },
+    {
+      "house": 11,
+      "id": "adore-delano",
+      "name": "Adore Delano"
+    },
+    {
+      "house": 12,
+      "id": "dr-house",
+      "name": "Dr House"
+    },
+    {
+      "house": 13,
+      "id": "elle-woods",
+      "name": "Elle Woods"
+    },
+    {
+      "house": 14,
+      "id": "moira-rose",
+      "name": "Moira Rose"
+    },
+    {
+      "house": 15,
+      "id": "walter-mercado",
+      "name": "Walter Mercado"
+    },
+    {
+      "house": 16,
+      "id": "wheatley",
+      "name": "Wheatley"
+    },
+    {
+      "house": 17,
+      "id": "glados",
+      "name": "GLaDOS"
+    },
+    {
+      "house": 18,
+      "id": "kojima",
+      "name": "Kojima"
+    },
+    {
+      "house": 19,
+      "id": "dirk",
+      "name": "Dirk"
+    },
+    {
+      "house": 20,
+      "id": "nova-kandy",
+      "name": "Nova Kandy"
+    }
+  ]
+}
