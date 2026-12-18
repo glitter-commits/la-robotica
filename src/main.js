@@ -11,6 +11,7 @@ import {
 } from 'three'
 import { createCycle } from './cycle.js'
 import { createFollowCamera } from './follow-camera.js'
+import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createMinimap } from './minimap.js'
 import { createNpc } from './npc.js'
@@ -186,6 +187,9 @@ async function loadBodies() {
   } catch (error) {
     console.warn('Could not load Nova Kandy', error)
   }
+
+  // Adore's CozyHarvest garden loads after Nova and alongside the residents.
+  void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
 
   for (const npc of npcs) {
     await yieldFrame()

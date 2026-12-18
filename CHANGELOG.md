@@ -8,6 +8,7 @@ What has landed in LaRobotica, newest first. Dates are Australia/Perth (AWST), t
 
 - Pull request #10 shows the plaza straight away with stand-in capsules, loads Nova Kandy's model first and then the other residents one at a time, and shows a short message in browsers without WebGL. It is open and waiting for review.
 - Gemma shows as a capsule in the live town until `gemma.glb` is added to the repository.
+- Adore's Greenhouse gets a CozyHarvest garden: six soil beds of tomato, cabbage, carrot, pumpkin and wheat, with a scarecrow, crate, barrel, bucket, watering can and sign. Crops move forward one growth stage a day and never wither. The models load after Nova Kandy. It is on its own branch and waiting for review.
 
 ## 17 December 2026
 
