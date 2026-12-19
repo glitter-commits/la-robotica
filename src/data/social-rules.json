@@ -1,0 +1,123 @@
+{
+ "note": "Step 7a/7b, 20/12/2026. Factions seed friendship only. Nova Kandy is Ruby (the player): never a card, never a speaking bot. Caishen Ye is a statue and silent.",
+ "postsPerDay": {
+  "min": 3,
+  "max": 5
+ },
+ "repliesPerPost": {
+  "min": 1,
+  "max": 2
+ },
+ "dmThreadsPerDay": {
+  "min": 1,
+  "max": 3
+ },
+ "noRepeatDays": 7,
+ "storyCycle": [
+  "spare-chair",
+  "last-light",
+  "rain-tin-roof"
+ ],
+ "quietDaysAfterStory": 1,
+ "factions": {
+  "sesh": {
+   "label": "Sesh group",
+   "color": "#9b5de5",
+   "members": [
+    "ruby-da-cherry",
+    "joe-goldberg",
+    "zendaya",
+    "lil-wayne",
+    "adore-delano"
+   ]
+  },
+  "bridge": {
+   "label": "Bridges",
+   "color": "#2ec4b6",
+   "members": [
+    "bon-scott",
+    "deadmau5",
+    "elle-woods"
+   ]
+  },
+  "yellow": {
+   "label": "Other AI",
+   "color": "#f4c430",
+   "members": [
+    "gemma",
+    "alannah",
+    "gwenyth",
+    "nyx"
+   ]
+  },
+  "blue": {
+   "label": "Sensible",
+   "color": "#3a86ff",
+   "members": [
+    "moira-rose",
+    "walter-mercado",
+    "wheatley",
+    "glados",
+    "kojima",
+    "dirk",
+    "dr-house"
+   ]
+  }
+ },
+ "tags": {
+  "og-grok": {
+   "label": "OG Grok history",
+   "color": "#ff8c42",
+   "members": [
+    "bon-scott",
+    "ruby-da-cherry",
+    "joe-goldberg",
+    "zendaya",
+    "lil-wayne",
+    "adore-delano",
+    "deadmau5",
+    "elle-woods",
+    "moira-rose",
+    "walter-mercado",
+    "wheatley",
+    "glados",
+    "kojima",
+    "dirk",
+    "dr-house"
+   ],
+   "note": "History tag only, no score. Still to confirm with Ruby."
+  }
+ },
+ "accents": {
+  "gemma": "#9b5de5"
+ },
+ "moods": [
+  "bright",
+  "easy",
+  "busy",
+  "thoughtful",
+  "cosy",
+  "giddy",
+  "quiet"
+ ],
+ "landmarks": [
+  {
+   "id": "sun-spot",
+   "name": "The sun-spot"
+  },
+  {
+   "id": "duck-pond",
+   "name": "Duck pond and the statue of Caishen Ye"
+  }
+ ],
+ "houseRules": [
+  "No places outside Lantern Lane except memories (Fremantle is fine).",
+  "Never mention children.",
+  "Joe Goldberg reads at the sesh and never joins in.",
+  "Bon Scott is Nanny’s bot.",
+  "Caishen Ye is a statue and never speaks.",
+  "Nova Kandy is the player and never speaks as a bot.",
+  "Story friendship changes stay pending until Ruby approves.",
+  "Locked pairs may shift by 1 but never flip."
+ ]
+}
