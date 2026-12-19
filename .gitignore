@@ -15,3 +15,5 @@ Alt/
 *.bak
 *.bak-*
 *.zip
+Alt-backup-*/
+install-pack-backups/

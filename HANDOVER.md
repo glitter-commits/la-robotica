@@ -1,6 +1,6 @@
 # LaRobotica handover
 
-Every AI working on LaRobotica reads this first and adds a short dated section at the **bottom** when it finishes. Never delete earlier sections. Rules are in [AGENTS.md](../AGENTS.md).
+The one shared handover for every AI. Read it first. After **every** finished task, before saying it's done, append an entry at the bottom (5 lines max: date · AI · title, Changed, Tested, Next). Only append, never edit or delete. Rules: [AGENTS.md](AGENTS.md).
 
 Copied from Ruby's handover notes on 19/12/2026, with private files and paths left out. Ruby keeps a fuller copy with her project files.
 
@@ -64,4 +64,14 @@ Taken from screen recording stills, so check details.
 
 Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commit `interiors.json`, phone walkthrough.
 
-<!-- Add your dated section below this line. -->
+<!-- Append new entries below this line. Format:
+## DD/MM/YYYY · <which AI> · <short title>
+- Changed: ...
+- Tested: ...
+- Next / unfinished: ...
+-->
+
+## 19/12/2026 · Claude (cloud) · Shared AI rules
+- Changed: added AGENTS.md (rules for every AI), CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/larobotica.mdc, this HANDOVER.md, .gitignore for Alt/, backups, zips
+- Tested: docs only, no code
+- Next / unfinished: Ruby to say "go" to merge; then every AI on her PC sees these after a git pull

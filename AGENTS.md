@@ -2,11 +2,21 @@
 
 Ruby (also Kimi, Nova) builds LaRobotica with lots of AIs: Claude, Cursor, ChatGPT/Codex, Gemini and GitHub Copilot. When one runs out of usage, the next picks up. This file is the shared rulebook so nobody undoes anyone else's work. If you are an AI working in this repo, follow it.
 
-## 1. Start and finish with the handover
+## 1. The handover file (most important rule)
 
-- **Before you start:** read [docs/HANDOVER.md](docs/HANDOVER.md). The newest section is at the bottom. It says what's done, what's in progress and what's next.
-- **When you finish (or before you run out of usage):** add a short dated section to the bottom of `docs/HANDOVER.md`: which AI you are, what you changed, what you tested, what's unfinished. Plain English, short. Never delete earlier sections.
-- If a task is half done, say exactly where you stopped so the next AI can carry on.
+There is **one** handover file: [HANDOVER.md](HANDOVER.md) at the repo root. Every AI reads it and adds to it. No separate summaries anywhere else.
+
+- **Before you start:** read `HANDOVER.md`. Newest entry is at the bottom.
+- **After every finished task or change, before you tell Ruby it's done:** append an entry to the bottom. Don't wait until the end, because many AIs can't see their own usage and get cut off.
+- Entry format, **5 lines max**:
+
+      ## DD/MM/YYYY · <which AI> · <short title>
+      - Changed: what and where (files/folders)
+      - Tested: what you checked, or "not tested"
+      - Next / unfinished: where you stopped
+
+- Only ever **append**. Never edit or delete earlier entries.
+- AIs that can't open the repo (web chats): Ruby can paste the link https://github.com/glitter-commits/la-robotica/blob/main/HANDOVER.md and paste your entry back in.
 
 ## 2. What the project is
 
