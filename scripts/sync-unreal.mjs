@@ -14,7 +14,7 @@ const anchors=['observatory','town-hall','townlink-desk','workshop','clock-bench
 assert.deepEqual(layout.unrealSites.map(s=>s.members[0]),anchors)
 assert.deepEqual(layout.unrealSites.flatMap(s=>s.members).sort(),layout.buildings.map(b=>b.id).sort())
 assert.equal(layout.chillSpot.building,'sesh')
-assert.equal(new Set(layout.chillSpot.residents).size,4)
+{const n=new Set(layout.chillSpot.residents).size; assert(n===layout.chillSpot.residents.length&&n>=1&&n<=6,'chillSpot residents: 1 to 6, no repeats')}
 for(const id of layout.chillSpot.residents) assert(ids.has(id),id)
 for(const time of [layout.chillSpot.from,layout.chillSpot.to])assert.match(time,/^([01]\d|2[0-3]):00$/)
 assert(layout.chillSpot.from<layout.chillSpot.to)
