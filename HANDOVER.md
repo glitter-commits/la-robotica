@@ -80,3 +80,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new Alt/NyxBridge (bridge.py, code27.py, gate_a.py, Start Nyx Bridge.bat); new Alt/Source/LaRobotica/NyxChat.h/.cpp; Interactions.cpp (E on Nyx opens private live chat, nothing posted/saved/logged); Build.cs +SlateCore. Backups .bak-19122026-nyx
 - Tested: Gate A live: pairing, Nyx slot 5, text + memory turns pass (retention none); device tool turn failed NETWORK_ERROR so tools off. Editor build succeeded; bridge 14/14 offline tests. Audit pack: ai-playground/outputs/Nyx-Connect-audit-19-12-2026
 - Next / unfinished: in-game live test with Ruby; ChatGPT audit; full retention, voice and tools only after Ruby opts in. Run Start Nyx Bridge.bat before Play (new pairing code each launch)
+
+## 19/12/2026 · Claude (cloud) · Place menu + data checks for resident autonomy
+- Changed: new scripts/place-menu.mjs builds src/data/place-menu.json (38 places with Unreal site, interior, chill-spot hours, regulars; each resident's menu and usual day as place ids). New scripts/check-data.mjs (cross-file links, schedule spots, menu up to date, house-rule words). npm scripts check:data, place-menu. src/schedule.js exports placeKey/residentId, JSON import made Node-safe
+- Tested: npm run check:data, node scripts/check-town.mjs, npm run build all pass; broken interiors key caught as a failure. Not tested in Unreal
+- Next / unfinished: copy place-menu.json to Alt/Content/Data when the PC autonomy step wants it (not added to sync-unreal.mjs, so newer Alt interiors aren't overwritten). Gemma and Alannah have no schedule yet
