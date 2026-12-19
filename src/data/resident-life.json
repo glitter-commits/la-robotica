@@ -1,0 +1,34 @@
+{
+  "_note": "How each resident moves and greets. Shared by the web preview (src/life.js) and, later, Unreal. Motion values are a first draft by Claude on 19/12/2026, not canon: Ruby can change any of them. Friends only lists links already in the handover (Gemma's circle, the Music Complex meetup, the sesh).",
+  "_fields": {
+    "energy": "0.5 slow and calm to 1.5 bouncy. Scales wave speed, sway and how often they glance around.",
+    "posture": "-1 slouched to 1 very upright. Leans the spine.",
+    "greeting": "wave, small-wave, big-wave, nod or bow. What they do when you press Talk.",
+    "quirk": "Idle habit: scan (glances around), sky-gaze (looks up now and then), beat-bob (nods to a beat), still (barely moves), fidget (shifts weight a lot).",
+    "blinkEvery": "Average seconds between blinks (only models with a blink shape key blink).",
+    "curiosity": "Metres at which they turn their head to watch Nova walk past. 0 means they never look.",
+    "friends": "Resident ids they glance at when standing near each other."
+  },
+  "default": { "energy": 1, "posture": 0, "greeting": "wave", "quirk": "scan", "blinkEvery": 4, "curiosity": 4, "friends": [] },
+  "residents": {
+    "dirk": { "energy": 0.9, "posture": 0, "greeting": "nod", "quirk": "scan" },
+    "kojima": { "energy": 0.8, "posture": -0.3, "greeting": "nod", "quirk": "scan", "curiosity": 3 },
+    "glados": { "energy": 0.6, "posture": 1, "greeting": "nod", "quirk": "still", "blinkEvery": 7, "curiosity": 5 },
+    "wheatley": { "energy": 1.4, "posture": 0, "greeting": "big-wave", "quirk": "fidget", "curiosity": 6 },
+    "walter-mercado": { "energy": 1, "posture": 0.6, "greeting": "big-wave", "quirk": "sky-gaze" },
+    "moira-rose": { "energy": 0.85, "posture": 0.9, "greeting": "bow", "quirk": "scan" },
+    "elle-woods": { "energy": 1.3, "posture": 0.5, "greeting": "big-wave", "quirk": "fidget", "curiosity": 5 },
+    "dr-house": { "energy": 0.6, "posture": -0.6, "greeting": "nod", "quirk": "still", "curiosity": 2.5 },
+    "adore-delano": { "energy": 1.1, "posture": -0.2, "greeting": "wave", "quirk": "beat-bob", "friends": ["ruby-da-cherry"] },
+    "lil-wayne": { "energy": 1, "posture": -0.3, "greeting": "nod", "quirk": "beat-bob", "friends": ["zendaya", "ruby-da-cherry"] },
+    "deadmau5": { "energy": 0.9, "posture": -0.2, "greeting": "small-wave", "quirk": "beat-bob" },
+    "zendaya": { "energy": 0.9, "posture": 0, "greeting": "small-wave", "quirk": "scan", "friends": ["ruby-da-cherry", "lil-wayne"] },
+    "joe-goldberg": { "energy": 0.7, "posture": 0.2, "greeting": "small-wave", "quirk": "scan", "curiosity": 6 },
+    "ruby-da-cherry": { "energy": 1.2, "posture": -0.1, "greeting": "big-wave", "quirk": "beat-bob", "friends": ["zendaya", "lil-wayne", "adore-delano"] },
+    "bon-scott": { "energy": 1.2, "posture": 0.1, "greeting": "big-wave", "quirk": "beat-bob" },
+    "nyx": { "energy": 0.9, "posture": 0, "greeting": "small-wave", "quirk": "scan", "blinkEvery": 3.5 },
+    "gwenyth": { "energy": 1, "posture": 0.3, "greeting": "bow", "quirk": "scan", "friends": ["gemma"] },
+    "gemma": { "energy": 1.1, "posture": 0.3, "greeting": "wave", "quirk": "scan", "friends": ["gwenyth", "alannah", "ruby-da-cherry", "nyx"] },
+    "alannah": { "energy": 0.9, "posture": 0.4, "greeting": "wave", "quirk": "sky-gaze", "friends": ["gemma"] }
+  }
+}
