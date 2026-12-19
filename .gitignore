@@ -9,3 +9,9 @@ Thumbs.db
 .env.*
 node_modules/
 dist/
+
+# Keep private and heavy things out (see AGENTS.md)
+Alt/
+*.bak
+*.bak-*
+*.zip
