@@ -149,6 +149,15 @@ for (const joint of vrm.springBoneManager.joints) {
 }
 expect(hemY < -0.2, `skirt hem should hang below the hips (relative y ${hemY.toFixed(3)})`)
 
+// Optional house looks in lantern-lane.json (villa pack): known style, light hex tint, boolean mirror.
+const lane = JSON.parse(fs.readFileSync(import.meta.dirname + '/../src/data/lantern-lane.json', 'utf8'))
+for (const home of lane.homes) {
+  if (home.style === undefined) continue
+  expect(lane.styles.choices.includes(home.style), `${home.id}: unknown house style ${home.style}`)
+  expect(home.tint === undefined || /^#[0-9a-f]{6}$/i.test(home.tint), `${home.id}: tint should be #rrggbb`)
+  expect(home.mirror === undefined || typeof home.mirror === 'boolean', `${home.id}: mirror should be true or false`)
+}
+
 if (failures.length) {
   console.error(failures.join('\n'))
   console.error(`narrowest gap: ${narrowPair} ${narrowest.toFixed(2)}m, width x${(span / oldSpan).toFixed(2)}`)

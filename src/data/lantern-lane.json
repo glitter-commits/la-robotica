@@ -7,7 +7,9 @@
     {
       "house": 1,
       "id": "gemma",
-      "name": "Gemma"
+      "name": "Gemma",
+      "style": "gable",
+      "tint": "#f3e9ff"
     },
     {
       "house": 2,
@@ -52,7 +54,10 @@
     {
       "house": 10,
       "id": "lil-wayne",
-      "name": "Lil Wayne"
+      "name": "Lil Wayne",
+      "style": "cottage",
+      "tint": "#ece2ff",
+      "mirror": true
     },
     {
       "house": 11,
@@ -72,7 +77,9 @@
     {
       "house": 14,
       "id": "moira-rose",
-      "name": "Moira Rose"
+      "name": "Moira Rose",
+      "style": "villa",
+      "tint": "#fff3dc"
     },
     {
       "house": 15,
@@ -104,5 +111,13 @@
       "id": "dr-house",
       "name": "Dr House"
     }
-  ]
+  ],
+  "styles": {
+    "note": "Optional per-home look, keyed by resident so it moves house with them. style: villa, cottage or gable (CC-BY villa pack, see credits). tint: light hex multiplied over the house colours. mirror: flip left-right. Leave style out for the standard house.",
+    "choices": [
+      "villa",
+      "cottage",
+      "gable"
+    ]
+  }
 }
