@@ -1,5 +1,5 @@
 {
-  "about": "Walk-in interiors for the Unreal build. Keys are town-layout.json building ids, or home:<resident id> from lantern-lane.json. Room coordinates are cm in the room's own frame: x runs from the entry wall (x = -length/2) into the room, y to the right, z up from the floor. 'mesh' names a RDS_VillageKit mesh (SM_RDSV_<name>) or a full /Game path, placed by its feet with 'w' = largest size in cm. 'shape' is Cube or Cylinder with 'size' in cm, placed by its centre. 'finish' is a RDS_VillageKit material (MI_RDSV_<name>). Whole imported rooms are one 'mesh' item under /Game/LoopInteriors (local Unreal only; see credits). Several rooms in one building get a door each, side by side.",
+  "about": "Walk-in interiors for the Unreal build. Keys are town-layout.json building ids, or home:<resident id> from lantern-lane.json. Room coordinates are cm in the room's own frame: x runs from the entry wall (x = -length/2) into the room, y to the right, z up from the floor. 'mesh' names a RDS_VillageKit mesh (SM_RDSV_<name>) or a full /Game path, placed by its feet with 'w' = largest size in cm. 'shape' is Cube or Cylinder with 'size' in cm, placed by its centre. 'finish' is a RDS_VillageKit material (MI_RDSV_<name>). Whole imported rooms are one 'mesh' item under /Game/LoopInteriors (local Unreal only; see credits). Several rooms in one building get a door each, side by side. A template may set its own depthCm (big rooms sit deeper so they never overlap a neighbour). Optional room keys: spawnX/spawnY/spawnYaw pick where you land inside, lampPower/lampZ set the two ceiling lamps.",
   "depthCm": 2600,
   "interiors": {
     "sesh": {
@@ -2945,7 +2945,12 @@
           "y": 228,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_rainbow_obsidian/crystal_rainbow_obsidian/StaticMeshes/crystal_rainbow_obsidian",
@@ -2953,7 +2958,12 @@
           "y": 264,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_turquoise/crystal_turquoise/StaticMeshes/crystal_turquoise",
@@ -2961,7 +2971,12 @@
           "y": 300,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_amethyst/crystal_amethyst/StaticMeshes/crystal_amethyst",
@@ -2969,7 +2984,12 @@
           "y": 336,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_malachite/crystal_malachite/StaticMeshes/crystal_malachite",
@@ -2977,7 +2997,12 @@
           "y": 372,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "Table",
@@ -2991,7 +3016,12 @@
           "y": 228,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_labradorite/crystal_labradorite/StaticMeshes/crystal_labradorite",
@@ -2999,7 +3029,12 @@
           "y": 264,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_banded_agate/crystal_banded_agate/StaticMeshes/crystal_banded_agate",
@@ -3007,7 +3042,12 @@
           "y": 300,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_rhodochrosite/crystal_rhodochrosite/StaticMeshes/crystal_rhodochrosite",
@@ -3015,7 +3055,12 @@
           "y": 336,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_black_obsidian/crystal_black_obsidian/StaticMeshes/crystal_black_obsidian",
@@ -3023,7 +3068,12 @@
           "y": 372,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "shape": "Cylinder",
@@ -3223,7 +3273,7 @@
           "x": 150,
           "y": 0,
           "z": 105,
-          "w": 220,
+          "w": 240,
           "solid": 0
         },
         {
@@ -3304,7 +3354,12 @@
           "y": 186,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_rainbow_obsidian/crystal_rainbow_obsidian/StaticMeshes/crystal_rainbow_obsidian",
@@ -3312,7 +3367,12 @@
           "y": 222,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_turquoise/crystal_turquoise/StaticMeshes/crystal_turquoise",
@@ -3320,7 +3380,12 @@
           "y": 258,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_amethyst/crystal_amethyst/StaticMeshes/crystal_amethyst",
@@ -3328,7 +3393,12 @@
           "y": 294,
           "w": 28,
           "onDesk": 1,
-          "solid": 0
+          "solid": 0,
+          "size": [
+            1,
+            1,
+            1
+          ]
         },
         {
           "mesh": "Pedestal",
@@ -3645,9 +3715,12 @@
           "x": 0,
           "y": 0,
           "w": 1415,
-          "solid": 0
+          "solid": 0,
+          "yaw": 180
         }
-      ]
+      ],
+      "depthCm": 3800,
+      "spawnX": 0
     },
     "loft16": {
       "size": [
@@ -3670,7 +3743,12 @@
           "w": 1620,
           "solid": 0
         }
-      ]
+      ],
+      "depthCm": 3800,
+      "spawnX": 300,
+      "lampPower": 120000,
+      "lampZ": 400,
+      "spawnYaw": 180
     },
     "loft6": {
       "size": [
@@ -3697,9 +3775,9 @@
     },
     "loft2": {
       "size": [
-        1200,
-        1650,
-        760
+        1080,
+        640,
+        440
       ],
       "walls": "PlasterCream",
       "floor": "Wood",
@@ -3713,10 +3791,15 @@
           "mesh": "/Game/LoopInteriors/loft2/loft2/StaticMeshes/loft2",
           "x": 0,
           "y": 0,
-          "w": 1585,
-          "solid": 0
+          "w": 1013,
+          "solid": 0,
+          "yaw": 180
         }
-      ]
+      ],
+      "depthCm": 3800,
+      "lampPower": 15000,
+      "lampZ": 380,
+      "spawnX": -50
     },
     "glados": {
       "size": [
