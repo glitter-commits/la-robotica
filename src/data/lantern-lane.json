@@ -39,7 +39,8 @@
     {
       "house": 7,
       "id": "joe-goldberg",
-      "name": "Joe Goldberg"
+      "name": "Joe Goldberg",
+      "style": "medieval"
     },
     {
       "house": 8,
@@ -113,11 +114,12 @@
     }
   ],
   "styles": {
-    "note": "Optional per-home look, keyed by resident so it moves house with them. style: villa, cottage or gable (CC-BY villa pack, see credits). tint: light hex multiplied over the house colours. mirror: flip left-right. Leave style out for the standard house.",
+    "note": "Optional per-home look, keyed by resident so it moves house with them. style: villa, cottage, gable (CC-BY villa pack) or medieval (CC-BY, see credits). tint: light hex multiplied over the house colours. mirror: flip left-right. Leave style out for the standard house.",
     "choices": [
       "villa",
       "cottage",
-      "gable"
+      "gable",
+      "medieval"
     ]
   }
 }
