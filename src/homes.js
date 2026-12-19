@@ -40,7 +40,7 @@ export function getHomes() {
   const byId = Object.fromEntries(defaults.map((home) => [home.id, home]))
   cache = defaults.map((home) => {
     const who = byId[state.moves[home.house]] ?? home
-    return { house: home.house, id: who.id, name: who.name }
+    return { ...who, house: home.house } // keeps optional style/tint/mirror with the resident when they move
   })
   return cache
 }
