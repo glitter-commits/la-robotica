@@ -1,4 +1,4 @@
-import scheduleData from './data/town-schedule.json'
+import scheduleData from './data/town-schedule.json' with { type: 'json' }
 import { buildings, faceFrame, facePoint } from './places.js'
 
 const byId = Object.fromEntries(buildings.map((building) => [building.id, building]))
@@ -25,12 +25,12 @@ const homeBuilding = {
   alannah: 'clock-bench',
 }
 
-function residentId(id) {
+export function residentId(id) {
   if (id === 'elle-woods-v2') return 'elle-woods'
   return id
 }
 
-function placeKey(location) {
+export function placeKey(location) {
   const text = location.toLowerCase()
   if (text.includes('home')) return 'home'
   if (text.includes('open-mic') || text.includes('open mic')) return 'stage'
