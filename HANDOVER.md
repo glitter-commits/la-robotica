@@ -85,3 +85,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: review only, no code. Doc in project files LaRobotica-outputs/families-of-fun-review-19-12-2026.md (lean into social & relational; loop notice → help → bond → town changes)
 - Tested: web preview built from main on phone size; Unreal not opened (another AI in Alt)
 - Next / unfinished: Ruby picks which to-do items to start; first is showing friendship hearts in Unreal
+
+## 19/12/2026 · Claude (cloud) · Residents feel alive (web only, no Unreal)
+- Changed: new src/life.js (breathing, weight shift, blinks, look-at-player, idle quirks, procedural wave in 7 styles, turn to face); src/data/personalities.json (per-resident motion + draft greetings); npc.js, player.js, main.js wired; sync-unreal.mjs now copies personalities.json; docs/unreal-life-layer.md for the next Unreal AI
+- Tested: npm run build, check-town.mjs pass; headless browser screenshots of big, double, salute, royal, small, nod waves; sync-unreal.mjs not run (no Alt/ in cloud)
+- Next / unfinished: Ruby to confirm greeting lines; Unreal port per docs/unreal-life-layer.md when Unreal is free; PR waits for Ruby's go
