@@ -1,0 +1,63 @@
+--- Interactions.cpp.bak-19122026-nyx	2026-12-19 12:53:59.349377800 +0800
++++ Interactions.cpp	2026-12-19 19:55:28.156538100 +0800
+@@ -1,6 +1,7 @@
+ #include "Interactions.h"
+ #include "LanternHUD.h"
+ #include "TownData.h"
++#include "NyxChat.h"
+ #include "EngineUtils.h"
+ #include "Engine/Engine.h"
+ #include "Engine/Canvas.h"
+@@ -199,6 +200,22 @@
+   if(const TArray<FString>* Solo=Town.Lines.Find(Id)) Lines.Append(*Solo);
+   for(const FTownChat& Chat:Town.Chats) for(const FTownChatLine& L:Chat.Lines) if(L.Speaker==Id||L.Speaker==T.Name) Lines.AddUnique(L.Text);
+   if(Lines.IsEmpty()) Lines.Add(TEXT("Lovely day on the Loop."));
++  if(Id==TEXT("nyx"))
++  {
++   // Nyx Connect: open the private live chat with the real Nyx on CODE27 (scripted line only as a labelled offline fallback).
++   // Keeps the daily friendship count, but nothing she says goes to TownLink posts, the save or the log.
++   FNyxChat::Open(GetWorld(),Lines[T.Line++%Lines.Num()]);
++   if(APlayerController* PC=GetWorld()->GetFirstPlayerController())
++    if(ALanternHUD* HUD=Cast<ALanternHUD>(PC->GetHUD()))
++     if(FObjectProperty* Prop=FindFProperty<FObjectProperty>(ALanternHUD::StaticClass(),TEXT("Story")))
++      if(ULanternMemory* Story=Cast<ULanternMemory>(Prop->GetObjectPropertyValue_InContainer(HUD)))
++      {
++       FString& Last=Story->LastDay.FindOrAdd(T.Name);
++       if(Last!=Today()){Last=Today(); ++Story->Friendships.FindOrAdd(T.Name); UGameplayStatics::SaveGameToSlot(Story,ULanternMemory::Slot(),0);}
++      }
++   UE_LOG(LogTemp,Display,TEXT("Interact: Talk to Nyx (live chat opened)"));
++   return;
++  }
+   Bubble=Lines[T.Line++%Lines.Num()];
+   BubbleOn=Current; BubbleUntil=Now+5;
+   // The same friendship count the old greet button kept, in the HUD's save.
+@@ -255,7 +272,7 @@
+   if(D>90&&FVector::DotProduct(Ahead,(P-Here).GetSafeNormal2D())<.35) continue;
+   if(D<Best){Best=D; Current=i;}
+  }
+- if(Current>=0&&PC->WasInputKeyJustPressed(EKeys::E)) Interact();
++ if(Current>=0&&!FNyxChat::IsOpen()&&PC->WasInputKeyJustPressed(EKeys::E)) Interact();
+ #if !UE_BUILD_SHIPPING
+  if(TestStep<0&&TestIndex==0&&FParse::Param(FCommandLine::Get(),TEXT("InteractTest"))) {TestStep=0; TestAt=Now+3;}
+  if(TestStep>=0) RunTest(Pawn,Now);
+@@ -306,7 +323,7 @@
+   {
+    float X=0,Y=0; bool Down=false;
+    PC->GetInputTouchState(static_cast<ETouchIndex::Type>(i),X,Y,Down);
+-   if(Down&&!D->Held[i]&&!Act.IsEmpty()&&Area.IsInside(FVector2D(X,Y))) D->Interact();
++   if(Down&&!D->Held[i]&&!Act.IsEmpty()&&!FNyxChat::IsOpen()&&Area.IsInside(FVector2D(X,Y))) D->Interact();
+    D->Held[i]=Down;
+   }
+  }
+--- LaRobotica.Build.cs.bak-19122026-nyx	2026-12-19 19:21:03.384212400 +0800
++++ LaRobotica.Build.cs	2026-12-19 19:55:17.669369700 +0800
+@@ -19,7 +19,8 @@
+ 			"StateTreeModule",
+ 			"GameplayStateTreeModule",
+ 			"UMG",
+-			"Slate", "HTTP", "Json", "RenderCore"
++			"Slate", "HTTP", "Json", "RenderCore",
++			"SlateCore" // Nyx Connect chat box (NyxChat.cpp), 19/12/2026
+ 		});
+ 
+ 		PrivateDependencyModuleNames.AddRange(new string[] { });

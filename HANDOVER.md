@@ -75,3 +75,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: added AGENTS.md (rules for every AI), CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/larobotica.mdc, this HANDOVER.md, .gitignore for Alt/, backups, zips
 - Tested: docs only, no code
 - Next / unfinished: Ruby to say "go" to merge; then every AI on her PC sees these after a git pull
+
+## 19/12/2026 · Claude (PC) · Nyx Connect phase 1: live CODE27 Nyx chat
+- Changed: new Alt/NyxBridge (bridge.py, code27.py, gate_a.py, Start Nyx Bridge.bat); new Alt/Source/LaRobotica/NyxChat.h/.cpp; Interactions.cpp (E on Nyx opens private live chat, nothing posted/saved/logged); Build.cs +SlateCore. Backups .bak-19122026-nyx
+- Tested: Gate A live: pairing, Nyx slot 5, text + memory turns pass (retention none); device tool turn failed NETWORK_ERROR so tools off. Editor build succeeded; bridge 14/14 offline tests. Audit pack: ai-playground/outputs/Nyx-Connect-audit-19-12-2026
+- Next / unfinished: in-game live test with Ruby; ChatGPT audit; full retention, voice and tools only after Ruby opts in. Run Start Nyx Bridge.bat before Play (new pairing code each launch)
