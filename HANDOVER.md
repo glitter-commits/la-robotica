@@ -75,3 +75,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: added AGENTS.md (rules for every AI), CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/larobotica.mdc, this HANDOVER.md, .gitignore for Alt/, backups, zips
 - Tested: docs only, no code
 - Next / unfinished: Ruby to say "go" to merge; then every AI on her PC sees these after a git pull
+
+## 19/12/2026 · Claude (cloud) · Resident autonomy plan
+- Changed: plan only, no code. LaRobotica-outputs/autonomy-plan.md (Pino-style brain: local Town Brain + Ollama, per-resident memory/diary/mood/relations in Alt\Saved\Minds, schedule as fallback)
+- Tested: not tested (plan)
+- Next / unfinished: Ruby to approve milestone 1 "Nyx runs her own day" via CODE27 bridge
