@@ -10,6 +10,8 @@ import {
 } from 'three'
 import { moveWithCollision } from './collision.js'
 import { tickGesture } from './gestures.js'
+import { createLife, dampAngle, personalityFor, wrapAngle } from './life.js'
+import lifeData from './data/resident-life.json'
 import { makeLabel } from './labels.js'
 import { WORLD_LIMIT } from './places.js'
 import { createPlaceholder } from './residents.js'
@@ -22,6 +24,11 @@ const discMat = new MeshBasicMaterial({
   opacity: 0.34,
   depthWrite: false,
 })
+
+// Where every resident stands this frame, so friends can glance at each other.
+const positions = new Map()
+
+const GREET_SECONDS = { nod: 1.5, bow: 1.9 }
 
 function clipKey(name) {
   const lower = name.toLowerCase()
@@ -39,12 +46,15 @@ export function createNpc(scene, resident, loaded) {
   let mixer = null
   let vrm = null
   const actions = new Map()
+  const personality = personalityFor(lifeData, resident.id)
+  let life = null
 
   if (loaded) {
     bob.add(loaded.scene)
     vrm = loaded.vrm
     if (vrm) calmSkirtSprings(vrm)
     else if (!loaded.animations?.length) relaxHorizontalArms(loaded.scene)
+    if (!vrm) life = createLife(loaded.scene, personality)
     const label = makeLabel(resident.name, 1.45)
     label.position.y = loaded.hover ? 1.9 : 2.2
     root.add(label)
@@ -81,6 +91,10 @@ export function createNpc(scene, resident, loaded) {
   let activity = resident.job
   let allowWander = true
   let goalFacing = resident.facing
+  let desiredYaw = resident.facing
+  let greeting = null
+  let lookFriend = null
+  let friendTimer = 0
   const goal = new Vector3(resident.position[0], 0, resident.position[2])
   const circle = { x: root.position.x, z: root.position.z, radius: 0.42 }
 
@@ -97,14 +111,16 @@ export function createNpc(scene, resident, loaded) {
       action.setLoop(LoopRepeat, Infinity)
       actions.set(clipKey(clip.name), action)
     }
+    // Nobody breathes in step with the whole town: start each idle at a random point
+    // and run it a touch faster or slower to suit the resident.
     const idle = actions.get('idle')
-    if (idle) idle.play()
-    mixer.addEventListener('finished', (event) => {
-      if (event.action !== actions.get('wave')) return
-      waving = false
-      const nextName = mode === 'walk' && actions.has('walk') ? 'walk' : 'idle'
-      play(nextName, true)
-    })
+    if (idle) {
+      idle.timeScale = (0.88 + Math.random() * 0.16) * (0.85 + personality.energy * 0.15)
+      idle.time = Math.random() * idle.getClip().duration
+      idle.play()
+    }
+    const walk = actions.get('walk')
+    if (walk) walk.timeScale = 0.95 + Math.random() * 0.1
   }
 
   if (loaded) bindMixer(loaded)
@@ -118,6 +134,7 @@ export function createNpc(scene, resident, loaded) {
     vrm = model.vrm ?? null
     if (vrm) calmSkirtSprings(vrm)
     else if (!model.animations?.length) relaxHorizontalArms(model.scene)
+    life = vrm ? null : createLife(model.scene, personality)
     bindMixer(model)
     const label = makeLabel(resident.name, 1.45)
     label.position.y = model.hover ? 1.9 : 2.2
@@ -129,27 +146,71 @@ export function createNpc(scene, resident, loaded) {
     return true
   }
 
-  function play(name, force = false) {
+  function play(name, force = false, fade = 0.35) {
     if (waving && !force) return
     const next = actions.get(name)
     if (!next || clip === name) return
     const previous = actions.get(clip)
+    // Keep the idle's own phase (so residents stay out of step), but re-enable it:
+    // a finished fade-out leaves an action disabled, which shows the bind pose.
+    if (name === 'idle') next.enabled = true
+    else next.reset()
     next.setLoop(LoopRepeat, Infinity)
-    next.reset().fadeIn(0.25).play()
-    if (previous && previous !== next) previous.fadeOut(0.25)
+    next.setEffectiveWeight(1).fadeIn(fade).play()
+    if (previous && previous !== next) previous.fadeOut(fade)
     clip = name
   }
 
+  // Greet Nova in this resident's own style. Waves use the baked clip, softened:
+  // a slower blend in, an early blend out (no snap back to idle), speed and size
+  // from their energy, and a lean and head tilt layered on top in life.js.
   function wave() {
+    const style = personality.greeting
     const action = actions.get('wave')
-    if (!action) return
+    const usesClip = action && (style === 'wave' || style === 'small-wave' || style === 'big-wave')
+    const speed = style === 'big-wave' ? 1.1 : style === 'small-wave' ? 0.85 : 1
+    const timeScale = speed * (0.85 + personality.energy * 0.15)
+    const seconds = usesClip ? action.getClip().duration / timeScale : GREET_SECONDS[style] ?? 1.5
+    greeting = { style, elapsed: 0, seconds }
+    if (!usesClip) return
     waving = true
     action.setLoop(LoopOnce, 1)
     action.clampWhenFinished = true
+    action.timeScale = timeScale
     const previous = actions.get(clip)
-    action.reset().fadeIn(0.15).play()
-    if (previous && previous !== action) previous.fadeOut(0.15)
+    action.reset().setEffectiveWeight(style === 'small-wave' ? 0.7 : 1).fadeIn(0.3).play()
+    // A small wave lets some of the idle show through, so the arm stays lower.
+    if (previous && previous !== action) {
+      if (style === 'small-wave') previous.setEffectiveWeight(1)
+      else previous.fadeOut(0.3)
+    }
     clip = 'wave'
+  }
+
+  function finishWave() {
+    if (!waving) return
+    waving = false
+    const action = actions.get('wave')
+    const nextName = mode === 'walk' && actions.has('walk') ? 'walk' : 'idle'
+    const next = actions.get(nextName)
+    if (action) action.fadeOut(0.45)
+    if (next) {
+      if (next.isRunning() && next.getEffectiveWeight() > 0.01) {
+        // A small wave kept the idle playing underneath, so just let it take over.
+        next.stopFading().setEffectiveWeight(1)
+      } else {
+        next.setLoop(LoopRepeat, Infinity)
+        next.reset().setEffectiveWeight(1).fadeIn(0.45).play()
+      }
+    }
+    clip = nextName
+  }
+
+  function lookAngles(x, z) {
+    const dx = x - root.position.x
+    const dz = z - root.position.z
+    const distance = Math.hypot(dx, dz)
+    return { yaw: wrapAngle(Math.atan2(dx, dz) - root.rotation.y), distance }
   }
 
   function walkToward(dt, target, obstacles, player, arriveFacing) {
@@ -160,7 +221,7 @@ export function createNpc(scene, resident, loaded) {
     if (distance < 0.28 || walkTime > 18) {
       mode = 'work'
       timer = allowWander ? 4 + Math.random() * 5 : 999
-      root.rotation.y = arriveFacing
+      desiredYaw = arriveFacing
       return
     }
     const step = Math.min(1.15 * dt, distance)
@@ -175,7 +236,7 @@ export function createNpc(scene, resident, loaded) {
     )
     root.position.x = next.x
     root.position.z = next.z
-    root.rotation.y = Math.atan2(dx, dz)
+    desiredYaw = Math.atan2(dx, dz)
   }
 
   function update(dt, obstacles, player, routine) {
@@ -205,7 +266,8 @@ export function createNpc(scene, resident, loaded) {
       index = (index + 1) % points.length
     }
 
-    if (!working) {
+    // Stop and give Nova full attention while greeting.
+    if (!working && !greeting) {
       const local = index === 0 || !allowWander ? goal : points[index]
       const arrive = index === 0 || !allowWander ? goalFacing : resident.facing
       walkToward(dt, local, obstacles, player, arrive)
@@ -213,13 +275,69 @@ export function createNpc(scene, resident, loaded) {
 
     bob.position.y = mixer ? 0 : Math.sin(time * (working ? 2 : 7)) * (working ? 0.025 : 0.045)
     tickGesture(resident.gesture, prop, time, mode === 'work')
+
+    // Greeting timeline, and turning the whole body to face Nova while greeting.
+    let greet = null
+    if (greeting) {
+      greeting.elapsed += dt
+      const progress = Math.min(1, greeting.elapsed / greeting.seconds)
+      greet = { style: greeting.style, progress }
+      const wave = actions.get('wave')
+      if (waving && wave && wave.time >= wave.getClip().duration - 0.45 * wave.timeScale) finishWave()
+      if (progress >= 1) {
+        finishWave()
+        greeting = null
+      }
+    }
+    const walkingNow = mode === 'walk' && !greeting
+    let turnTarget = desiredYaw
+    let turnRate = walkingNow ? 7 : 3.5
+    if (greet && player) {
+      turnTarget = Math.atan2(player.x - root.position.x, player.z - root.position.z)
+      turnRate = 6
+    }
+    root.rotation.y = dampAngle(root.rotation.y, turnTarget, turnRate, dt)
+
     if (mixer) {
-      play(mode === 'walk' && actions.has('walk') ? 'walk' : 'idle')
+      play(walkingNow && actions.has('walk') ? 'walk' : 'idle')
       mixer.update(dt)
+    }
+
+    if (life) {
+      // Who to look at: Nova while greeting or walking past, else a nearby friend now and then.
+      let look = null
+      const sleepy = !allowWander
+      if (player) {
+        const seen = lookAngles(player.x, player.z)
+        const watching = greet || (!sleepy && seen.distance < personality.curiosity && Math.abs(seen.yaw) < 1.75)
+        if (watching) look = { yaw: seen.yaw, pitch: seen.distance < 1.4 ? 0.12 : 0 }
+      }
+      friendTimer -= dt
+      if (friendTimer <= 0) {
+        friendTimer = 3 + Math.random() * 5
+        lookFriend = null
+        if (Math.random() < 0.55) {
+          for (const id of personality.friends) {
+            const spot = positions.get(id)
+            if (!spot) continue
+            const near = lookAngles(spot.x, spot.z)
+            if (near.distance < 6 && Math.abs(near.yaw) < 1.6) {
+              lookFriend = id
+              break
+            }
+          }
+        }
+      }
+      if (!look && lookFriend && mode === 'work' && !sleepy) {
+        const spot = positions.get(lookFriend)
+        if (spot) look = { yaw: lookAngles(spot.x, spot.z).yaw, pitch: 0 }
+      }
+      life.update(dt, root.quaternion, { time, walking: walkingNow, sleepy, look, greet })
     }
     if (vrm) stepVrm(vrm, dt, time)
     circle.x = root.position.x
     circle.z = root.position.z
+    positions.set(resident.id, circle)
   }
 
   return {
