@@ -1624,10 +1624,54 @@
           "solid": 0
         },
         {
-          "mesh": "Rug",
-          "x": 25,
+          "mesh": "/Game/LoopInteriors/hypno_disco/hypno_disco/StaticMeshes/hypno_disco",
+          "x": 60,
           "y": 0,
-          "w": 310
+          "z": -30,
+          "w": 420,
+          "solid": 0,
+          "spin": 12
+        }
+      ],
+      "accents": [
+        {
+          "x": 150,
+          "y": -200,
+          "z": 250,
+          "color": [
+            1,
+            0.2,
+            0.8
+          ],
+          "power": 5000,
+          "radius": 500,
+          "pulse": 0.9
+        },
+        {
+          "x": 150,
+          "y": 200,
+          "z": 250,
+          "color": [
+            0.2,
+            0.5,
+            1
+          ],
+          "power": 5000,
+          "radius": 500,
+          "pulse": 0.7
+        },
+        {
+          "x": 350,
+          "y": 0,
+          "z": 60,
+          "color": [
+            0.6,
+            0.2,
+            1
+          ],
+          "power": 4000,
+          "radius": 450,
+          "pulse": 1.3
         }
       ]
     },
@@ -2672,6 +2716,28 @@
           "y": 0,
           "z": 270,
           "w": 70
+        },
+        {
+          "mesh": "/Game/LoopInteriors/tech_difficulties/tech_difficulties/StaticMeshes/tech_difficulties",
+          "x": -110,
+          "y": -290,
+          "w": 150,
+          "yaw": 30,
+          "solid": 0
+        }
+      ],
+      "accents": [
+        {
+          "x": 300,
+          "y": 0,
+          "z": 250,
+          "color": [
+            0.6,
+            0.8,
+            1
+          ],
+          "power": 2500,
+          "radius": 500
         }
       ]
     },
@@ -2810,6 +2876,60 @@
           "y": 0,
           "z": 270,
           "w": 70
+        },
+        {
+          "mesh": "/Game/LoopInteriors/food_meal/food_meal/StaticMeshes/food_meal",
+          "x": 40,
+          "y": -250,
+          "z": 80,
+          "w": 110,
+          "solid": 0
+        },
+        {
+          "mesh": "/Game/LoopInteriors/food_cookies/food_cookies/StaticMeshes/food_cookies",
+          "x": 40,
+          "y": 240,
+          "z": 80,
+          "w": 90,
+          "solid": 0
+        },
+        {
+          "mesh": "/Game/LoopInteriors/food_sandwich/food_sandwich/StaticMeshes/food_sandwich",
+          "x": 250,
+          "y": 155,
+          "z": 87,
+          "w": 70,
+          "solid": 0
+        },
+        {
+          "mesh": "/Game/LoopInteriors/food_candy/food_candy/StaticMeshes/food_candy",
+          "x": 382,
+          "y": -160,
+          "z": 105,
+          "w": 150,
+          "yaw": 90,
+          "solid": 0
+        },
+        {
+          "mesh": "/Game/LoopInteriors/plant_fern/plant_fern/StaticMeshes/plant_fern",
+          "x": -400,
+          "y": 330,
+          "w": 110,
+          "solid": 0
+        }
+      ],
+      "accents": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 260,
+          "color": [
+            1,
+            0.75,
+            0.5
+          ],
+          "power": 2500,
+          "radius": 550
         }
       ]
     },
@@ -2904,6 +3024,21 @@
           "y": 0,
           "z": 250,
           "w": 70
+        },
+        {
+          "mesh": "/Game/LoopInteriors/food_sandwich/food_sandwich/StaticMeshes/food_sandwich",
+          "x": 140,
+          "y": 0,
+          "z": 74,
+          "w": 60,
+          "solid": 0
+        },
+        {
+          "mesh": "/Game/LoopInteriors/plant_fern/plant_fern/StaticMeshes/plant_fern",
+          "x": 60,
+          "y": 300,
+          "w": 100,
+          "solid": 0
         }
       ]
     },
@@ -2950,7 +3085,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_rainbow_obsidian/crystal_rainbow_obsidian/StaticMeshes/crystal_rainbow_obsidian",
@@ -2963,7 +3099,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_turquoise/crystal_turquoise/StaticMeshes/crystal_turquoise",
@@ -2976,7 +3113,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_amethyst/crystal_amethyst/StaticMeshes/crystal_amethyst",
@@ -2989,7 +3127,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_malachite/crystal_malachite/StaticMeshes/crystal_malachite",
@@ -3002,7 +3141,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "Table",
@@ -3021,7 +3161,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_labradorite/crystal_labradorite/StaticMeshes/crystal_labradorite",
@@ -3034,7 +3175,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_banded_agate/crystal_banded_agate/StaticMeshes/crystal_banded_agate",
@@ -3047,7 +3189,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_rhodochrosite/crystal_rhodochrosite/StaticMeshes/crystal_rhodochrosite",
@@ -3060,7 +3203,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "mesh": "/Game/LoopInteriors/crystal_black_obsidian/crystal_black_obsidian/StaticMeshes/crystal_black_obsidian",
@@ -3073,7 +3217,8 @@
             1,
             1,
             1
-          ]
+          ],
+          "spin": 14
         },
         {
           "shape": "Cylinder",
@@ -3190,6 +3335,44 @@
           "z": 330,
           "w": 70
         }
+      ],
+      "accents": [
+        {
+          "x": -160,
+          "y": 300,
+          "z": 150,
+          "color": [
+            0.7,
+            0.45,
+            1
+          ],
+          "power": 2500,
+          "radius": 320
+        },
+        {
+          "x": 60,
+          "y": 300,
+          "z": 150,
+          "color": [
+            0.35,
+            0.9,
+            1
+          ],
+          "power": 2500,
+          "radius": 320
+        },
+        {
+          "x": -300,
+          "y": -200,
+          "z": 300,
+          "color": [
+            0.4,
+            0.45,
+            1
+          ],
+          "power": 1800,
+          "radius": 500
+        }
       ]
     },
     "records": {
@@ -3245,6 +3428,46 @@
           "y": 300,
           "w": 70
         }
+      ],
+      "accents": [
+        {
+          "x": 250,
+          "y": -250,
+          "z": 350,
+          "color": [
+            1,
+            0.25,
+            0.7
+          ],
+          "power": 6000,
+          "radius": 600,
+          "pulse": 0.25
+        },
+        {
+          "x": 250,
+          "y": 250,
+          "z": 350,
+          "color": [
+            0.3,
+            0.4,
+            1
+          ],
+          "power": 6000,
+          "radius": 600,
+          "pulse": 0.2
+        },
+        {
+          "x": -200,
+          "y": 0,
+          "z": 220,
+          "color": [
+            1,
+            0.75,
+            0.45
+          ],
+          "power": 2500,
+          "radius": 450
+        }
       ]
     },
     "repair": {
@@ -3274,7 +3497,8 @@
           "y": 0,
           "z": 105,
           "w": 240,
-          "solid": 0
+          "solid": 0,
+          "yaw": 180
         },
         {
           "mesh": "Shelf",
@@ -3541,6 +3765,13 @@
           "y": 0,
           "z": 260,
           "w": 70
+        },
+        {
+          "mesh": "/Game/LoopInteriors/plant_fern/plant_fern/StaticMeshes/plant_fern",
+          "x": 430,
+          "y": -330,
+          "w": 100,
+          "solid": 0
         }
       ]
     },
@@ -3693,6 +3924,13 @@
           "y": 0,
           "z": 250,
           "w": 70
+        },
+        {
+          "mesh": "/Game/LoopInteriors/plant_flowers/plant_flowers/StaticMeshes/plant_flowers",
+          "x": 100,
+          "y": 330,
+          "w": 260,
+          "solid": 0
         }
       ]
     },
