@@ -17,6 +17,7 @@ import { createHomesPanel } from './homes-panel.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createMinimap } from './minimap.js'
+import { greetingFor } from './life.js'
 import { createNpc } from './npc.js'
 import { createPlayer } from './player.js'
 import lines from './lines.json'
@@ -137,6 +138,11 @@ const view = {
   releaseCamera() {
     cameraHold = null
   },
+  talkTo(id) {
+    const npc = npcs.find((item) => item.resident.id === id)
+    if (npc) showSpeech(npc)
+    return Boolean(npc)
+  },
   people() {
     return npcs.map((npc) => ({
       id: npc.resident.id,
@@ -166,18 +172,29 @@ function nearestNpc() {
   return best
 }
 
+// The first chat with someone in each part of the day opens with their greeting.
+const greeted = new Set()
+let currentBlock = 'morning'
+
 function showSpeech(npc) {
   const set = lines[npc.resident.id]
   if (!set?.length) return
-  speechIndex = speechId === npc.resident.id ? (speechIndex + 1) % set.length : 0
+  const greetKey = `${npc.resident.id}:${currentBlock}`
+  const greeting = greeted.has(greetKey) ? null : greetingFor(npc.resident.id, currentBlock)
+  if (greeting) {
+    greeted.add(greetKey)
+    speechIndex = -1
+  } else {
+    speechIndex = speechId === npc.resident.id ? (speechIndex + 1) % set.length : 0
+  }
   speechId = npc.resident.id
   speechWho.textContent = npc.resident.name
-  speechLine.textContent = set[speechIndex]
+  speechLine.textContent = greeting ?? set[speechIndex]
   speechPortrait.src = portraitSrc(npc.resident.id)
   speechPortrait.alt = npc.resident.name
   speech.hidden = false
   speechTimer = 6.5
-  npc.wave()
+  npc.wave({ x: player.group.position.x, z: player.group.position.z })
 }
 
 function yieldFrame() {
@@ -261,6 +278,7 @@ function frame(now) {
   const near = nearestNpc()
   if (control.wavePressed && near) showSpeech(near)
   const cycleInfo = cycle.update(dt)
+  currentBlock = cycleInfo.block
   player.update(
     dt,
     control,

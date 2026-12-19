@@ -80,3 +80,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new Alt/NyxBridge (bridge.py, code27.py, gate_a.py, Start Nyx Bridge.bat); new Alt/Source/LaRobotica/NyxChat.h/.cpp; Interactions.cpp (E on Nyx opens private live chat, nothing posted/saved/logged); Build.cs +SlateCore. Backups .bak-19122026-nyx
 - Tested: Gate A live: pairing, Nyx slot 5, text + memory turns pass (retention none); device tool turn failed NETWORK_ERROR so tools off. Editor build succeeded; bridge 14/14 offline tests. Audit pack: ai-playground/outputs/Nyx-Connect-audit-19-12-2026
 - Next / unfinished: in-game live test with Ruby; ChatGPT audit; full retention, voice and tools only after Ruby opts in. Run Start Nyx Bridge.bat before Play (new pairing code each launch)
+
+## 19/12/2026 · Claude (cloud) · Residents feel alive (web only, no Unreal)
+- Changed: new src/life.js (breathing, weight shift, blinks, look-at-player, idle quirks, procedural wave in 7 styles, turn to face); src/data/personalities.json (per-resident motion + draft greetings); npc.js, player.js, main.js wired; sync-unreal.mjs now copies personalities.json; docs/unreal-life-layer.md for the next Unreal AI
+- Tested: npm run build, check-town.mjs pass; headless browser screenshots of big, double, salute, royal, small, nod waves; sync-unreal.mjs not run (no Alt/ in cloud)
+- Next / unfinished: Ruby to confirm greeting lines; Unreal port per docs/unreal-life-layer.md when Unreal is free; PR waits for Ruby's go

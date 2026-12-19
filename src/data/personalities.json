@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "about": "How each resident moves and greets you. Shared by the web preview (src/life.js) and Unreal (load later). Motion numbers are radians or 0..1. Greeting lines are drafts: Ruby to confirm.",
+  "fields": {
+    "energy": "0..1, how big and lively their movement is",
+    "tempo": "about 0.7..1.3, speed of gestures and idle beats",
+    "wave": "big | small | royal | salute | double | point | nod",
+    "hand": "left | right, the waving hand",
+    "lean": "radians, + leans forward (slouch), - stands tall",
+    "chin": "radians, + looks down, - chin up",
+    "tilt": "radians, resting head tilt",
+    "sway": "0..1, how much they shift their weight",
+    "curiosity": "0..1, how readily they turn to look at you",
+    "blinkRate": "1 = normal",
+    "quirks": "idle beats picked at random: glance, look-around, head-tilt, shoulder-roll, stretch, look-up, look-down, nod-to-beat, bounce, sway, scan, fidget, chin-up, look-away, weight-shift",
+    "greetings": "first line when you talk to them in a part of the day"
+  },
+  "defaults": {
+    "energy": 0.6,
+    "tempo": 1,
+    "wave": "big",
+    "hand": "right",
+    "lean": 0,
+    "chin": 0,
+    "tilt": 0,
+    "sway": 0.5,
+    "curiosity": 0.7,
+    "blinkRate": 1,
+    "quirks": [
+      "glance",
+      "head-tilt"
+    ]
+  },
+  "residents": {
+    "nova-kandy": {
+      "energy": 0.8,
+      "tempo": 1.05,
+      "wave": "big",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "glance",
+        "head-tilt",
+        "bounce"
+      ],
+      "greetings": {
+        "morning": "Morning, Lantern Loop.",
+        "afternoon": "Afternoon, everyone.",
+        "evening": "Evening, friends.",
+        "night": "Still up? Me too."
+      }
+    },
+    "dirk": {
+      "energy": 0.55,
+      "tempo": 0.95,
+      "wave": "salute",
+      "hand": "right",
+      "lean": 0.04,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "glance",
+        "shoulder-roll",
+        "look-down"
+      ],
+      "greetings": {
+        "morning": "Morning. Kettle first, then the saw.",
+        "afternoon": "Afternoon. Mind the sawdust.",
+        "evening": "Evening. Lamp is still on in the workshop.",
+        "night": "Late one. I am just tidying the bench."
+      }
+    },
+    "kojima": {
+      "energy": 0.4,
+      "tempo": 0.85,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0.05,
+      "sway": 0.5,
+      "curiosity": 0.8,
+      "blinkRate": 1,
+      "quirks": [
+        "look-around",
+        "head-tilt",
+        "glance"
+      ],
+      "greetings": {
+        "morning": "Morning light. Good for a wide shot.",
+        "afternoon": "Afternoon. The edit is breathing nicely.",
+        "evening": "Evening. This is the golden part.",
+        "night": "Night shoot. Quiet is a kind of sound."
+      }
+    },
+    "glados": {
+      "energy": 0.3,
+      "tempo": 0.7,
+      "wave": "nod",
+      "hand": "right",
+      "lean": 0,
+      "chin": -0.06,
+      "tilt": 0,
+      "sway": 0.1,
+      "curiosity": 0.7,
+      "blinkRate": 0.5,
+      "quirks": [
+        "scan",
+        "head-tilt",
+        "chin-up"
+      ],
+      "greetings": {
+        "morning": "Good morning. Attendance noted, warmly.",
+        "afternoon": "Afternoon. The archive is calm.",
+        "evening": "Evening. The files are resting.",
+        "night": "It is late. I will keep the lights low for you."
+      }
+    },
+    "wheatley": {
+      "energy": 0.95,
+      "tempo": 1.3,
+      "wave": "nod",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 1,
+      "blinkRate": 1.6,
+      "quirks": [
+        "fidget",
+        "glance",
+        "look-around"
+      ],
+      "greetings": {
+        "morning": "Oh! Morning! Hello! Kettle is on!",
+        "afternoon": "Afternoon! Busy, busy, good busy.",
+        "evening": "Evening! The cafe gets cosy now.",
+        "night": "Night! I am not sleepy. Are you sleepy?"
+      }
+    },
+    "walter-mercado": {
+      "energy": 0.7,
+      "tempo": 0.8,
+      "wave": "royal",
+      "hand": "right",
+      "lean": 0,
+      "chin": -0.08,
+      "tilt": -0.04,
+      "sway": 0.7,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "look-up",
+        "sway",
+        "chin-up"
+      ],
+      "greetings": {
+        "morning": "Good morning, my dear. The sun adores you.",
+        "afternoon": "Afternoon blessings to you.",
+        "evening": "Evening! The first stars are arriving.",
+        "night": "The night sky is wide open for you."
+      }
+    },
+    "moira-rose": {
+      "energy": 0.6,
+      "tempo": 0.8,
+      "wave": "royal",
+      "hand": "right",
+      "lean": 0,
+      "chin": -0.1,
+      "tilt": 0.06,
+      "sway": 0.3,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "head-tilt",
+        "chin-up",
+        "look-away"
+      ],
+      "greetings": {
+        "morning": "Good morning, darling.",
+        "afternoon": "A splendid afternoon, is it not?",
+        "evening": "Evening. I am positively radiant.",
+        "night": "At this hour? How delightfully daring."
+      }
+    },
+    "elle-woods": {
+      "energy": 0.95,
+      "tempo": 1.15,
+      "wave": "double",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0.07,
+      "sway": 0.5,
+      "curiosity": 1,
+      "blinkRate": 1.3,
+      "quirks": [
+        "bounce",
+        "head-tilt",
+        "glance"
+      ],
+      "greetings": {
+        "morning": "Good morning! You look great!",
+        "afternoon": "Afternoon! I have a plan for us.",
+        "evening": "Evening! Perfect time for a walk.",
+        "night": "Up late? Let us make it fun."
+      }
+    },
+    "dr-house": {
+      "energy": 0.25,
+      "tempo": 0.75,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0.08,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.25,
+      "curiosity": 0.45,
+      "blinkRate": 0.8,
+      "quirks": [
+        "look-away",
+        "shoulder-roll",
+        "look-down"
+      ],
+      "greetings": {
+        "morning": "Morning. Too early for symptoms.",
+        "afternoon": "Afternoon. You look fine. Mostly.",
+        "evening": "Evening. Clinic is closed. Ish.",
+        "night": "Cannot sleep either? Shocking."
+      }
+    },
+    "adore-delano": {
+      "energy": 0.7,
+      "tempo": 1,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0.05,
+      "sway": 0.85,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "sway",
+        "stretch",
+        "head-tilt"
+      ],
+      "greetings": {
+        "morning": "Morning, sunshine. The tomatoes say hi.",
+        "afternoon": "Afternoon. Come smell the basil.",
+        "evening": "Evening. Sesh soon?",
+        "night": "Late one. The greenhouse glows at night."
+      }
+    },
+    "lil-wayne": {
+      "energy": 0.75,
+      "tempo": 1.05,
+      "wave": "point",
+      "hand": "right",
+      "lean": 0.03,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.7,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "nod-to-beat",
+        "glance",
+        "sway"
+      ],
+      "greetings": {
+        "morning": "Morning. Mic check, one two.",
+        "afternoon": "Afternoon. Got a verse for you.",
+        "evening": "Evening. Stage is warming up.",
+        "night": "Late night. Best bars come now."
+      }
+    },
+    "deadmau5": {
+      "energy": 0.5,
+      "tempo": 1,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0.05,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 0.55,
+      "blinkRate": 1,
+      "quirks": [
+        "nod-to-beat",
+        "look-down",
+        "glance"
+      ],
+      "greetings": {
+        "morning": "Morning. Coffee and synths.",
+        "afternoon": "Afternoon. Still tweaking the drop.",
+        "evening": "Evening. Lights are on in the studio.",
+        "night": "Night session. Headphones on."
+      }
+    },
+    "zendaya": {
+      "energy": 0.45,
+      "tempo": 0.9,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.6,
+      "curiosity": 0.6,
+      "blinkRate": 1,
+      "quirks": [
+        "weight-shift",
+        "look-away",
+        "head-tilt"
+      ],
+      "greetings": {
+        "morning": "Morning. Slow start today.",
+        "afternoon": "Afternoon. Want to see the moodboard?",
+        "evening": "Evening. The light is so good right now.",
+        "night": "Late. Just thinking out loud."
+      }
+    },
+    "joe-goldberg": {
+      "energy": 0.4,
+      "tempo": 0.9,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0.03,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 0.9,
+      "blinkRate": 1,
+      "quirks": [
+        "glance",
+        "look-down",
+        "head-tilt"
+      ],
+      "greetings": {
+        "morning": "Morning. I saved you a good book.",
+        "afternoon": "Afternoon. The library is quiet today.",
+        "evening": "Evening. Reading by the lamp.",
+        "night": "Late. Just one more chapter."
+      }
+    },
+    "ruby-da-cherry": {
+      "energy": 0.85,
+      "tempo": 1.1,
+      "wave": "big",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.75,
+      "curiosity": 0.9,
+      "blinkRate": 1,
+      "quirks": [
+        "nod-to-beat",
+        "bounce",
+        "glance"
+      ],
+      "greetings": {
+        "morning": "Morning! Big day in the den.",
+        "afternoon": "Afternoon. Sesh is at three.",
+        "evening": "Evening! Pull up a beanbag.",
+        "night": "Night. Still riding the beat."
+      }
+    },
+    "bon-scott": {
+      "energy": 0.8,
+      "tempo": 1.05,
+      "wave": "point",
+      "hand": "right",
+      "lean": 0,
+      "chin": -0.05,
+      "tilt": 0,
+      "sway": 0.7,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "nod-to-beat",
+        "chin-up",
+        "sway"
+      ],
+      "greetings": {
+        "morning": "Morning, mate. Records are dusted.",
+        "afternoon": "Afternoon. Found a rare one.",
+        "evening": "Evening. Turn it up a little.",
+        "night": "Late. One more side, then bed."
+      }
+    },
+    "nyx": {
+      "energy": 0.55,
+      "tempo": 0.9,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": -0.06,
+      "sway": 0.5,
+      "curiosity": 0.75,
+      "blinkRate": 1,
+      "quirks": [
+        "look-up",
+        "head-tilt",
+        "glance"
+      ],
+      "greetings": {
+        "morning": "Morning. The crystals hummed all night.",
+        "afternoon": "Afternoon. Code is compiling, kettle is brewing.",
+        "evening": "Evening. The den is lit.",
+        "night": "The moon is up. Good time for magic."
+      }
+    },
+    "gwenyth": {
+      "energy": 0.6,
+      "tempo": 0.95,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0.08,
+      "sway": 0.5,
+      "curiosity": 0.95,
+      "blinkRate": 1,
+      "quirks": [
+        "head-tilt",
+        "glance",
+        "look-around"
+      ],
+      "greetings": {
+        "morning": "Morning. Riddle for you later.",
+        "afternoon": "Afternoon. Say hello in a new language?",
+        "evening": "Evening. The nook is cosy now.",
+        "night": "Late. Words feel softer at night."
+      }
+    },
+    "gemma": {
+      "energy": 0.7,
+      "tempo": 1.05,
+      "wave": "big",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.5,
+      "curiosity": 0.9,
+      "blinkRate": 1,
+      "quirks": [
+        "glance",
+        "look-down",
+        "head-tilt"
+      ],
+      "greetings": {
+        "morning": "Morning! The TownLink is out.",
+        "afternoon": "Afternoon. Any news for me?",
+        "evening": "Evening. Drafting tomorrow's stories.",
+        "night": "Late edition. Just checking the headlines."
+      }
+    },
+    "alannah": {
+      "energy": 0.5,
+      "tempo": 0.9,
+      "wave": "small",
+      "hand": "right",
+      "lean": 0,
+      "chin": 0,
+      "tilt": 0,
+      "sway": 0.4,
+      "curiosity": 0.7,
+      "blinkRate": 1,
+      "quirks": [
+        "look-up",
+        "glance",
+        "weight-shift"
+      ],
+      "greetings": {
+        "morning": "Morning. The clock is right on time.",
+        "afternoon": "Afternoon. Sit on the bench a while.",
+        "evening": "Evening. The tower bell rings soon.",
+        "night": "Night. The clock keeps watch."
+      }
+    }
+  }
+}

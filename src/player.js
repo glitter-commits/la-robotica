@@ -8,6 +8,7 @@ import {
   Vector3,
 } from 'three'
 import { moveWithCollision } from './collision.js'
+import { createLife } from './life.js'
 import { WORLD_LIMIT } from './places.js'
 
 const WALK_SPEED = 1.85
@@ -25,8 +26,8 @@ export function cameraRelativeWish(cameraYaw, inputX, inputZ, target) {
 
 const CLIP_ORDER = ['wave', 'run', 'walk', 'idle']
 
-function chooseClip(input, moving) {
-  if (input.wave) return 'wave'
+function chooseClip(input, moving, ownWave) {
+  if (input.wave && !ownWave) return 'wave'
   if (!moving) return 'idle'
   if (input.run) return 'run'
   return 'walk'
@@ -63,6 +64,8 @@ export function createPlayer(scene) {
   let current = null
   let clipName = 'idle'
   let yaw = 0
+  let life = null
+  const spareBob = new Group()
 
   function fadeTo(name) {
     const next = actions.get(name)
@@ -93,6 +96,7 @@ export function createPlayer(scene) {
       action.enabled = true
       actions.set(name, action)
     }
+    life = createLife(root, group, spareBob, 'nova-kandy')
     const idle = actions.get('idle')
     if (idle) {
       idle.play()
@@ -127,8 +131,12 @@ export function createPlayer(scene) {
       moved = Math.hypot(next.x - beforeX, next.z - beforeZ) > 0.0008
     }
     group.rotation.y = yaw
-    fadeTo(chooseClip(input, moving && moved))
+    // Nova waves with the same layered wave as everyone else instead of the stiff baked clip.
+    const ownWave = Boolean(life?.rigged)
+    if (ownWave && (input.wavePressed || (input.wave && !life.waving))) life.startWave()
+    fadeTo(chooseClip(input, moving && moved, ownWave))
     if (mixer) mixer.update(dt)
+    if (ownWave) life.update(dt, { walking: moving && moved })
   }
 
   function face(nextYaw) {

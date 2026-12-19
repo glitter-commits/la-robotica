@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const dir='Alt/Content/Data/'
-const sources=['src/lines.json', ...['townlinkCopy','townlink-morning','lantern-lane','town-layout'].map(n=>'src/data/'+n+'.json')]
+const sources=['src/lines.json', ...['townlinkCopy','townlink-morning','lantern-lane','town-layout','personalities'].map(n=>'src/data/'+n+'.json')]
 const files=sources.map(p=>[p.split('/').pop(),fs.readFileSync(p,'utf8')])
 const [, , ,{homes},layout]=files.map(([,text])=>JSON.parse(text))
 const ids=new Set(homes.map(h=>h.id))
@@ -29,4 +29,4 @@ for(const [name,data] of files){
  if(!process.argv.includes('--check')) fs.writeFileSync(dir+name,data)
  assert.equal(fs.readFileSync(dir+name,'utf8')===data,true,name+' differs')
 }
-console.log('Verified 5 files, 20 homes, 17 web buildings, 12 Unreal sites and 6 crop beds.')
+console.log('Verified 6 files, 20 homes, 17 web buildings, 12 Unreal sites and 6 crop beds.')
