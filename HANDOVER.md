@@ -96,3 +96,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/data social-rules.json (sesh purple, bridges teal, yellow, blue; OG Grok tag), bonds.json (190, Gemma canon, new AIs unlocked), feed-pool.json (32), dm-pool.json (16), stories/ (spare-chair, last-light, rain-tin-roof) with Ruby's canon fixes (no Dot/Tarantino/Grove, Caishen silent, Nova's lines reassigned, bonds pending). Unreal: new TownSocial.h/.cpp, TownBoard.cpp; PhoneApps.cpp (Feed + Private "Observe"), LanternHUD.h/.cpp 1 line each (.bak-20122026-social). Branch claude/step7-social-data (data only)
 - Tested: compiled; -SocialTest -SocialDay=0 (story day) and =3 (quiet day): board, Gemma panel, Feed, Observe x2 shots in ai-playground/outputs/Town-board-feed-20-12-2026; converter asserts no Nova/Caishen speakers, no banned words
 - Next / unfinished: B opens the board (Tab kept as is); hearts = days greeted capped at 5 until step 1; moods are a daily pick unless a mind writes mood.json; story scenes, favours, callbacks and memory lines are in the JSON but not shown yet; "Dot's log" title in the old Tab panel still says Dot
+
+## 19/12/2026 · Claude (cloud) · Interiors plan (held)
+- Changed: plan only, no code. Project files LaRobotica-outputs/interiors-plan-19-12-2026.md (19 homes + 11 workplaces still need interiors; use Neon Moon, 80s stage, hand-painted shop; leave Sims/MiSide/Disney/Cobalt Loft)
+- Tested: GLB headers read for licence, size and tris; Unreal not opened
+- Next / unfinished: Ruby answers crystal/forest-zip origin and picks first rooms; repo interiors.json lacks Alt's clinic + alchemy entries
