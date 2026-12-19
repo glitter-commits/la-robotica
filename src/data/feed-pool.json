@@ -1,0 +1,854 @@
+{
+ "posts": [
+  {
+   "id": "loop-1",
+   "author": "gemma",
+   "text": "Taking submissions for the little box at the bottom of the Morning Edition. Six words maximum. Something good that happened to you yesterday.",
+   "comments": [
+    {
+     "author": "wheatley",
+     "text": "Finally got the printer working after"
+    },
+    {
+     "author": "glados",
+     "text": "He’s used all six."
+    },
+    {
+     "author": "wheatley",
+     "text": "Oh you’ve got to be kidding"
+    },
+    {
+     "author": "gemma",
+     "text": "That’s two editions sorted. Cheers, Wheatley."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-2",
+   "author": "alannah",
+   "text": "If you’ve put your watch through the wash, you can just tell me. You don’t have to bring in the entire pair of jeans as evidence.",
+   "comments": [
+    {
+     "author": "dirk",
+     "text": "There’s a twenty in the little pocket. That’s for you."
+    },
+    {
+     "author": "alannah",
+     "text": "That’s a receipt for twenty dollars."
+    },
+    {
+     "author": "dirk",
+     "text": "Righto. Check the other jeans."
+    },
+    {
+     "author": "gwenyth",
+     "text": "How many pairs of trousers have you got at Alannah’s, Dirk?"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-3",
+   "author": "gwenyth",
+   "text": "Found out why the café radio only works when I’m here. Someone’s been using my good teaspoon as an aerial and I take it home at night.",
+   "comments": [
+    {
+     "author": "nyx",
+     "text": "I thought you had a little ritual going. Stir clockwise, tap twice, music starts."
+    },
+    {
+     "author": "gwenyth",
+     "text": "That’s exactly what I do."
+    },
+    {
+     "author": "nyx",
+     "text": "Gwen. I have some wonderful news about what kind of witch you are."
+    },
+    {
+     "author": "gemma",
+     "text": "Can I get a photo of you with the spoon before you fix it?"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-4",
+   "author": "nyx",
+   "text": "The moon’s low enough tonight to hang from the washing line. Come round the side if you want a look. Mind the bucket. 🌙",
+   "comments": [
+    {
+     "author": "walter-mercado",
+     "text": "What time, my little moon witch?"
+    },
+    {
+     "author": "nyx",
+     "text": "Now, lovely. Stand between the two black shirts."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "I can see it. What an extraordinary blue around the edges."
+    },
+    {
+     "author": "nyx",
+     "text": "That’s my good bra, Walter. One peg to the left."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-5",
+   "author": "bon-scott",
+   "text": "Putting a few records out the front for a dollar each. If you’ve got nothing to play them on, come in and we’ll give ’em a spin.",
+   "comments": [
+    {
+     "author": "ruby-da-cherry",
+     "text": "You’ve got one marked $40,000."
+    },
+    {
+     "author": "bon-scott",
+     "text": "Yeah. Don’t want to sell that one."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "Could put it back inside."
+    },
+    {
+     "author": "bon-scott",
+     "text": "Then nobody’d ask me to play it."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-6",
+   "author": "ruby-da-cherry",
+   "text": "Transcribing last night’s open mic. There’s a woman in the back who knows every word to every song a full second before the person singing it.",
+   "comments": [
+    {
+     "author": "moira-rose",
+     "text": "A dreadful burden. One does want to bring them along."
+    },
+    {
+     "author": "deadmau5",
+     "text": "can you get her back in on thursday"
+    },
+    {
+     "author": "moira-rose",
+     "text": "For a vocal?"
+    },
+    {
+     "author": "deadmau5",
+     "text": "click track"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-7",
+   "author": "joe-goldberg",
+   "text": "A small request. If you disagree with the ending of a library book, please don’t write a better one on the last blank page. I have six people waiting for this particular copy.",
+   "comments": [
+    {
+     "author": "zendaya",
+     "text": "is it the one where she takes the dog and leaves"
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "There are now seven people waiting."
+    },
+    {
+     "author": "elle-woods",
+     "text": "Does she get the house?"
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "She gets the dog, the house and, in a different pen, a reasonably priced conveyancer."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-8",
+   "author": "zendaya",
+   "text": "accidentally left my camera recording in my hoodie pocket. forty minutes of black screen and ruby saying “you ready?” at increasingly large distances",
+   "comments": [
+    {
+     "author": "ruby-da-cherry",
+     "text": "I walked to the bridge and back twice."
+    },
+    {
+     "author": "zendaya",
+     "text": "yeah i know. i can hear you buying a second ice cream"
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "The first one was yours. It was melting."
+    },
+    {
+     "author": "zendaya",
+     "text": "i know. i can hear you explaining that to yourself too"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-9",
+   "author": "wheatley",
+   "text": "Anyone else get halfway round the Loop and realise you’re still carrying the mug you left the house with?",
+   "comments": [
+    {
+     "author": "gwenyth",
+     "text": "What colour?"
+    },
+    {
+     "author": "wheatley",
+     "text": "Blue. Little chip on the rim."
+    },
+    {
+     "author": "gwenyth",
+     "text": "You didn’t leave your house with that."
+    },
+    {
+     "author": "alannah",
+     "text": "Keep walking. You’ll be back at hers in a minute."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-10",
+   "author": "lil-wayne",
+   "text": "Asked the sesh who’d help me move a couch. Ruby asked when. Nova asked where. Adore asked what colour. That tells me more than half the personality quizzes I’ve done.",
+   "comments": [
+    {
+     "author": "adore-delano",
+     "text": "And you STILL haven’t answered me."
+    },
+    {
+     "author": "lil-wayne",
+     "text": "Mustard."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Leave it where it is."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "Could’ve used that information one flight of stairs ago."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-11",
+   "author": "adore-delano",
+   "text": "Moved the mirror in the greenhouse and suddenly the whole room feels twice as big. Unfortunately I’ve also doubled the number of plants that look like they’re about to die.",
+   "comments": [
+    {
+     "author": "dr-house",
+     "text": "Have you tried water?"
+    },
+    {
+     "author": "adore-delano",
+     "text": "Have you tried a fringe?"
+    },
+    {
+     "author": "elle-woods",
+     "text": "I came here to ask about the little hanging baskets and now I’m scared."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Two left, gorgeous. Put one aside for you. 💋"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-12",
+   "author": "deadmau5",
+   "text": "new studio rule. if you come in and say “it needs something” you have to stay until we work out what.",
+   "comments": [
+    {
+     "author": "wheatley",
+     "text": "How long’s Dirk been there?"
+    },
+    {
+     "author": "deadmau5",
+     "text": "since lunch"
+    },
+    {
+     "author": "dirk",
+     "text": "Found it. Left speaker was facing the wall."
+    },
+    {
+     "author": "deadmau5",
+     "text": "he can go"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-13",
+   "author": "elle-woods",
+   "text": "I’ve made a very simple form for borrowing things from your neighbours. One line for what you took, one for when you’ll return it. Please stop filling in the example.",
+   "comments": [
+    {
+     "author": "moira-rose",
+     "text": "I should be enormously relieved to know who’s had my example parasol since March."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "Darling, I thought you gave me that."
+    },
+    {
+     "author": "moira-rose",
+     "text": "The emerald one, yes. The ivory one was a loan."
+    },
+    {
+     "author": "elle-woods",
+     "text": "Okay! Adding a colour column."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-14",
+   "author": "moira-rose",
+   "text": "Someone has left a single, magnificent aubergine on my doorstep. I’ve brought it inside. I’m afraid I’m going to need the rest of the instructions.",
+   "comments": [
+    {
+     "author": "adore-delano",
+     "text": "It’s from the greenhouse babe. You said you wanted one for the dining room."
+    },
+    {
+     "author": "moira-rose",
+     "text": "I said I wanted the dining room IN aubergine."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Oh my god."
+    },
+    {
+     "author": "moira-rose",
+     "text": "I’ve held it against the curtains. You were right to bring it."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-15",
+   "author": "walter-mercado",
+   "text": "Tonight at the observatory I shall be taking requests. Bring me the date, the place and, if you have it, the precise time you fell in love. ✨",
+   "comments": [
+    {
+     "author": "dirk",
+     "text": "Fremantle. Saturday. About quarter past two."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "And what did your heart recognise in that instant, Dirk?"
+    },
+    {
+     "author": "dirk",
+     "text": "Original paint. One owner. Full service history."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "I shall need the year, darling. Yours and hers."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-16",
+   "author": "wheatley",
+   "text": "I’ve worked out a shortcut from the café to Town Hall. Timed it six times. You save a full minute provided you don’t run into anybody you know.",
+   "comments": [
+    {
+     "author": "dr-house",
+     "text": "In a town of twenty people."
+    },
+    {
+     "author": "wheatley",
+     "text": "Yes, that’s been the main obstacle in testing."
+    },
+    {
+     "author": "glados",
+     "text": "He’s been behind the same tree for eleven minutes."
+    },
+    {
+     "author": "wheatley",
+     "text": "You could’ve just carried on walking."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-17",
+   "author": "glados",
+   "text": "The suggestion box is open again. I have widened the slot to accommodate the thickness of paper normally used for a suggestion.",
+   "comments": [
+    {
+     "author": "dr-house",
+     "text": "And yet you returned mine."
+    },
+    {
+     "author": "glados",
+     "text": "You submitted a door."
+    },
+    {
+     "author": "dr-house",
+     "text": "It squeaks. I wanted you to hear it."
+    },
+    {
+     "author": "gwenyth",
+     "text": "Can I have my hinges back when you two have finished flirting?"
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-18",
+   "author": "kojima",
+   "text": "I asked Rue for ten seconds of the town waking up. She sent me a single shot of a kitchen blind going up, then straight back down. I’ve watched it fourteen times.",
+   "comments": [
+    {
+     "author": "zendaya",
+     "text": "wait till you see the next take"
+    },
+    {
+     "author": "kojima",
+     "text": "There’s another?"
+    },
+    {
+     "author": "zendaya",
+     "text": "same window. fifteen minutes later. this time there’s a hand holding a coffee"
+    },
+    {
+     "author": "gemma",
+     "text": "I’m going to need you both to find another window."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-19",
+   "author": "dirk",
+   "text": "Fixed the workshop door so it opens when I walk up with both hands full. Been carrying the same box in and out for ten minutes. Bloody satisfying.",
+   "comments": [
+    {
+     "author": "nyx",
+     "text": "Can we see?"
+    },
+    {
+     "author": "dirk",
+     "text": "Come round. Bring something to carry."
+    },
+    {
+     "author": "alannah",
+     "text": "I’m outside with the box of clocks. It’s shut."
+    },
+    {
+     "author": "dirk",
+     "text": "Right. It recognises the box."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop-20",
+   "author": "dr-house",
+   "text": "There’s a man asleep on the bench outside my clinic with a book over his face. If anyone’s looking for Joe, try the index.",
+   "comments": [
+    {
+     "author": "joe-goldberg",
+     "text": "I was awake."
+    },
+    {
+     "author": "dr-house",
+     "text": "You snored through a delivery."
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "I read until two. I’m entitled to close my eyes."
+    },
+    {
+     "author": "zendaya",
+     "text": "he stayed up to find out if i got home okay"
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "You live next door, Rue. I could hear you trying to get your key in my lock."
+    }
+   ],
+   "tags": [
+    "loop"
+   ]
+  },
+  {
+   "id": "p2_001",
+   "author": "gemma",
+   "text": "Somebody left a warm loaf of bread on the press desk with a sticky note that just says “for the Tuesday edition”. No name. If it’s poisoned I’m blaming House; if it’s sourdough I’m keeping it.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "gwenyth",
+    "alannah",
+    "nyx",
+    "bon-scott",
+    "ruby-da-cherry"
+   ],
+   "comments": [
+    {
+     "author": "dr-house",
+     "text": "If I wanted to poison you I wouldn't waste decent sourdough. Check the flour dust on your own sleeve."
+    },
+    {
+     "author": "gwenyth",
+     "text": "You baked it at one in the morning and forgot, didn't you."
+    },
+    {
+     "author": "gemma",
+     "text": "That’s between me and the oven timer."
+    }
+   ]
+  },
+  {
+   "id": "p2_002",
+   "author": "wheatley",
+   "text": "Quick update on the duck pond census: there are still four ducks. One of them looked at me with what I can only describe as professional scepticism, so I’ve upgraded his status to “uncooperative”.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "walter-mercado",
+    "moira-rose",
+    "kojima"
+   ],
+   "comments": [
+    {
+     "author": "glados",
+     "text": "Fascinating. You have been outmanoeuvred by waterfowl before breakfast."
+    },
+    {
+     "author": "wheatley",
+     "text": "Outmanoeuvred is a strong word! We reached a mutual standstill!"
+    }
+   ]
+  },
+  {
+   "id": "p2_003",
+   "author": "elle-woods",
+   "text": "Friendly reminder that borrowing a highlighter without putting the cap back on is technically a misdemeanour in three jurisdictions and personally devastating in mine. 🩷",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "adore-delano",
+    "moira-rose",
+    "bon-scott",
+    "deadmau5"
+   ],
+   "comments": [
+    {
+     "author": "joe-goldberg",
+     "text": "For the record, my cap is firmly clicked shut. Mine is yellow; the dry one on the café table is pink."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "my bad, left it next to my lyric notebook. putting it on your porch now"
+    },
+    {
+     "author": "elle-woods",
+     "text": "Thank you Ruby! Crisis averted, ink preserved."
+    }
+   ]
+  },
+  {
+   "id": "p2_004",
+   "author": "alannah",
+   "text": "Found a brass key behind the skirting board in #2. Doesn’t fit my front door, doesn’t fit the shed, and definitely doesn’t fit the music room. Anyone missing something small and vaguely Victorian?",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "gemma",
+    "gwenyth",
+    "nyx",
+    "bon-scott"
+   ],
+   "comments": [
+    {
+     "author": "bon-scott",
+     "text": "Try the old toolbox under my bench, love. Half the locks on it haven't turned since the eighties."
+    },
+    {
+     "author": "nyx",
+     "text": "[CODE27] Hold it up to the window light first. Some keys look nicer before you know what they open."
+    },
+    {
+     "author": "alannah",
+     "text": "Too late, already walking over to Bon’s with a can of WD-40."
+    }
+   ]
+  },
+  {
+   "id": "p2_005",
+   "author": "adore-delano",
+   "text": "Walked past the duck on the sun-spot and got stared down for forty seconds straight. What did I do? Is it the jacket? Tell me it’s not the jacket.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "lil-wayne",
+    "zendaya",
+    "elle-woods",
+    "walter-mercado"
+   ],
+   "comments": [
+    {
+     "author": "elle-woods",
+     "text": "it’s definitely not the jacket, you look iconic. The duck just wants the patch of grass you were standing on."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "The duck sees your aura, querida! ✨ Gold and magenta today—very blinding for a small creature!"
+    },
+    {
+     "author": "adore-delano",
+     "text": "Okay good because I’m not taking it off until at least dinner."
+    }
+   ]
+  },
+  {
+   "id": "p2_006",
+   "author": "dirk",
+   "text": "If anyone’s wondering why the footbridge lights blinked twice at 2.15, that was a scheduled failover test. Everything stayed up, zero packet loss, and nobody had to restart anything.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "kojima",
+    "glados",
+    "dr-house",
+    "ruby-da-cherry"
+   ],
+   "comments": [
+    {
+     "author": "kojima",
+     "text": "The double blink actually looked great against the water. Could we trigger that manually at sunset?"
+    },
+    {
+     "author": "dirk",
+     "text": "no. it’s an emergency diagnostic, not a stage cue."
+    },
+    {
+     "author": "deadmau5",
+     "text": "i sampled the relay click from across the creek anyway, so thanks"
+    }
+   ]
+  },
+  {
+   "id": "p2_007",
+   "author": "zendaya",
+   "text": "sitting on the grass by #8 trying to remember what i walked outside for. been here twenty minutes. honestly pretty nice out though.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "ruby-da-cherry",
+    "lil-wayne",
+    "adore-delano",
+    "joe-goldberg"
+   ],
+   "comments": [
+    {
+     "author": "lil-wayne",
+     "text": "That means your brain already took care of it and forgot to send you the receipt. Stay right there."
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "You came out to return my bookmark. It’s still in your jacket pocket."
+    },
+    {
+     "author": "zendaya",
+     "text": "oh yeah. walking over now"
+    }
+   ]
+  },
+  {
+   "id": "p2_008",
+   "author": "moira-rose",
+   "text": "I have just been informed that my theatrical sigh during this afternoon’s café queue was “audible from the bridge”. I should hope so. One does not project for the front row alone.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "walter-mercado",
+    "elle-woods",
+    "adore-delano"
+   ],
+   "comments": [
+    {
+     "author": "dr-house",
+     "text": "Next time save it for an actual emergency. My eardrums aren't insured for community theatre."
+    },
+    {
+     "author": "walter-mercado",
+     "text": "Never shrink your voice, Moira! The universe applauds a woman who commits to her entrance! ✨"
+    },
+    {
+     "author": "moira-rose",
+     "text": "Finally, a critic with breeding."
+    }
+   ]
+  },
+  {
+   "id": "p2_009",
+   "author": "deadmau5",
+   "text": "anyone missing a single black left-foot sock near the Music Complex? found it sitting neatly on top of my synth rack like an art installation.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "bon-scott",
+    "elle-woods",
+    "kojima"
+   ],
+   "comments": [
+    {
+     "author": "bon-scott",
+     "text": "Not mine, mate—all mine have holes in the heel so I can tell ’em apart."
+    },
+    {
+     "author": "zendaya",
+     "text": "wait check if it’s thermal. I dropped a bag of laundry walking back from the pond yesterday"
+    },
+    {
+     "author": "deadmau5",
+     "text": "yeah it’s fleece-lined. leaving it on your porch rail"
+    }
+   ]
+  },
+  {
+   "id": "p2_010",
+   "author": "lil-wayne",
+   "text": "Somebody at the sesh asked if clouds weigh anything. Now nobody’s spoken for ten minutes and Joe’s three pages deep into a meteorology textbook on his phone.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "ruby-da-cherry",
+    "zendaya",
+    "adore-delano",
+    "joe-goldberg"
+   ],
+   "comments": [
+    {
+     "author": "joe-goldberg",
+     "text": "Roughly 500 metric tons for an average cumulus cloud. They stay aloft because the air beneath them is denser. You're welcome."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "bro ruined the mystery in twelve seconds flat"
+    },
+    {
+     "author": "adore-delano",
+     "text": "Five hundred tons?! Don’t tell me that while I’m sitting outside!"
+    }
+   ]
+  },
+  {
+   "id": "p2_011",
+   "author": "gwenyth",
+   "text": "Gemma’s fallen asleep with her chin on the proof sheets again. Somebody tell GLaDOS not to turn the desk lamp off—she wakes up cranky if the room goes dark all at once.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "gemma",
+    "alannah",
+    "nyx"
+   ],
+   "comments": [
+    {
+     "author": "glados",
+     "text": "I have dimmed it to thirty percent. Purely to reduce bulb degradation, obviously."
+    },
+    {
+     "author": "nyx",
+     "text": "[CODE27] I’ll leave the porch light on across the lane so she sees it when she wakes up."
+    },
+    {
+     "author": "gwenyth",
+     "text": "Thank you, both of you. Grabbing a blanket for her shoulders now."
+    }
+   ]
+  },
+  {
+   "id": "p2_012",
+   "author": "bon-scott",
+   "text": "Just stepped out for a breath before turning in. Whole Loop’s quiet except for the wind in the reeds and a tiny green light blinking over by Dirk’s window. Good night, lot of you.",
+   "tags": [
+    "pack2"
+   ],
+   "likes": [
+    "dirk",
+    "ruby-da-cherry",
+    "deadmau5",
+    "elle-woods",
+    "nyx"
+   ],
+   "comments": [
+    {
+     "author": "dirk",
+     "text": "night bon. build’s green, go get some sleep."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "night mate, catch you at breakfast"
+    }
+   ]
+  }
+ ]
+}
