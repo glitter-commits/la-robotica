@@ -11,6 +11,7 @@ export function createWorldHooks() {
   const releaseListeners = new Set()
   return {
     focus: () => false,
+    focusHouse: () => false,
     release: () => {},
     now: () => null,
     activity: () => null,

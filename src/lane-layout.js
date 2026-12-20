@@ -66,3 +66,71 @@ export function onLane(x, z, pad = 0) {
   }
   return false
 }
+
+// ---- Walking home: routes between the village and Loop front doors ----
+// Residents keep to the lane, cross the creek on the footbridge and follow the ring road,
+// so nobody wades the creek or cuts through a neighbour's house.
+
+const LANE_TURN = { x: LANE.points[1][0], z: 0 }
+const BRIDGE_Z = (BRIDGE.z0 + BRIDGE.z1) / 2
+const BRIDGE_WEST = { x: CREEK.x0 - 2.2, z: BRIDGE_Z }
+const BRIDGE_EAST = { x: LANE.points[1][0], z: BRIDGE_Z }
+const LOOP_ENTRY = onEllipse(Math.PI, 0)
+// How far out from the road centreline a resident stands at their front door.
+const DOOR_EXTRA = HOUSE_SET_BACK - 2.3
+
+// The spot on the path just in front of house n, facing the front door.
+export function doorSpot(n) {
+  const angle = houseAngle(n)
+  const at = onEllipse(angle, DOOR_EXTRA)
+  const ox = Math.cos(angle) / (LOOP.a + DOOR_EXTRA)
+  const oz = Math.sin(angle) / (LOOP.b + DOOR_EXTRA)
+  return { x: at.x, z: at.z, facing: Math.atan2(ox, oz) }
+}
+
+// East of the creek counts as the Loop side.
+export function onLoopSide(x) {
+  return x > (CREEK.x0 + CREEK.x1) / 2
+}
+
+// Inside the ring of homes (road, green, front paths), as opposed to the lane out west.
+function inRing(p) {
+  const u = (p.x - LOOP.x) / (LOOP.a + HOUSE_SET_BACK + 0.5)
+  const v = (p.z - LOOP.z) / (LOOP.b + HOUSE_SET_BACK + 0.5)
+  return u * u + v * v < 1
+}
+
+function ringAngleOf(x, z) {
+  return Math.atan2((z - LOOP.z) / LOOP.b, (x - LOOP.x) / LOOP.a)
+}
+
+// Points along the ring road from angle a to angle b, the short way round.
+function ringPath(a, b) {
+  const delta = Math.atan2(Math.sin(b - a), Math.cos(b - a))
+  const steps = Math.max(1, Math.ceil(Math.abs(delta) / (Math.PI / 7)))
+  const points = []
+  for (let i = 1; i <= steps; i += 1) points.push(onEllipse(a + (delta * i) / steps, 0))
+  return points
+}
+
+// Waypoints (not including `from`, ending at `to`) for a walk anywhere in town.
+// Close to the Loop, a point is treated by its ring angle; in the village it walks straight.
+export function routeBetween(from, to) {
+  const fromLoop = onLoopSide(from.x)
+  const toLoop = onLoopSide(to.x)
+  const route = []
+  const intoRing = (p) => (inRing(p) ? [LOOP_ENTRY, ...ringPath(Math.PI, ringAngleOf(p.x, p.z))] : [])
+  if (fromLoop && inRing(from)) {
+    const a = ringAngleOf(from.x, from.z)
+    if (toLoop && inRing(to)) route.push(...ringPath(a, ringAngleOf(to.x, to.z)))
+    else route.push(...ringPath(a, Math.PI), LANE_TURN, ...(toLoop ? [] : [BRIDGE_EAST, BRIDGE_WEST]))
+  } else if (fromLoop) {
+    // On the lane between the footbridge and the Loop.
+    if (toLoop) route.push(LANE_TURN, ...intoRing(to))
+    else route.push(BRIDGE_EAST, BRIDGE_WEST)
+  } else if (toLoop) {
+    route.push(BRIDGE_WEST, BRIDGE_EAST, LANE_TURN, ...intoRing(to))
+  }
+  route.push({ x: to.x, z: to.z })
+  return route.map((p) => ({ x: p.x, z: p.z }))
+}

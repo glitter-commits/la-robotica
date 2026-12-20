@@ -19,6 +19,7 @@ export function createCameraGlide(camera) {
   let goal = 0
   let side = new Vector3(0, 0, 1)
   let label = ''
+  let shot = { distance: 4.4, lookY: 1.25, lift: 1.1 }
   const smoothPos = new Vector3()
   const smoothLook = new Vector3()
   let fresh = true
@@ -28,14 +29,17 @@ export function createCameraGlide(camera) {
     for (const listener of listeners) listener(goal === 1 ? label : null)
   }
 
-  // getter returns { x, z } (live, so the camera follows someone who is walking)
-  function focus(getter, name = '') {
+  // getter returns { x, z } (live, so the camera follows someone who is walking).
+  // opts: { distance, lookY, lift } for a wider shot (a house), and { side: {x, z} } to frame it from the front.
+  function focus(getter, name = '', opts = {}) {
     const point = getter()
     if (!point) return false
     getTarget = getter
     label = name
     // Come in from the side the camera is already on, so the move feels like a glide, not a cut.
-    side.set(camera.position.x - point.x, 0, camera.position.z - point.z)
+    shot = { distance: opts.distance ?? 4.4, lookY: opts.lookY ?? 1.25, lift: opts.lift ?? 1.1 }
+    if (opts.side) side.set(opts.side.x, 0, opts.side.z)
+    else side.set(camera.position.x - point.x, 0, camera.position.z - point.z)
     if (side.lengthSq() < 0.01) side.set(0, 0, 1)
     side.normalize()
     if (goal === 0) fresh = true
@@ -64,11 +68,11 @@ export function createCameraGlide(camera) {
     followPos.copy(camera.position)
     followLook.set(followTarget.x, followTarget.y + 1.4, followTarget.z)
 
-    shotLook.set(target.x, 1.25, target.z)
-    const distance = 4.4
+    shotLook.set(target.x, shot.lookY, target.z)
+    const distance = shot.distance
     let scale = 1
     for (let step = 0; step < 6; step += 1) {
-      shotPos.set(target.x + side.x * distance * scale, 1.2 + 1.1 * scale, target.z + side.z * distance * scale)
+      shotPos.set(target.x + side.x * distance * scale, 1.2 + shot.lift * scale, target.z + side.z * distance * scale)
       if (!obstacles || !cameraBlocked(shotPos.x, shotPos.y, shotPos.z, obstacles)) break
       scale *= 0.78
     }

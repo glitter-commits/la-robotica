@@ -63,7 +63,8 @@ export function createLiveliness({ scene, camera, player, npcs }) {
     for (const npc of npcs) {
       const distance = Math.hypot(npc.x - p.x, npc.z - p.z)
       let kind = null
-      if (npc === speaker && talkTime > 0) kind = 'talk'
+      if (npc.inside) kind = null
+      else if (npc === speaker && talkTime > 0) kind = 'talk'
       else if (distance > BUBBLE_RANGE) kind = null
       else if (npc === ctx.near) kind = 'think'
       else if (npc.chatting) {

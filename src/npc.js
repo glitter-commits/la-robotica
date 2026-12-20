@@ -13,6 +13,7 @@ import { gaitFor } from './gait.js'
 import { tickGesture } from './gestures.js'
 import { createLife } from './life.js'
 import { makeLabel } from './labels.js'
+import { routeBetween } from './lane-layout.js'
 import { WORLD_LIMIT } from './places.js'
 import { createPlaceholder } from './residents.js'
 import { calmSkirtSprings, poseRelaxedArms, relaxHorizontalArms, settleSprings, stepVrm } from './vrm-pose.js'
@@ -87,6 +88,16 @@ export function createNpc(scene, resident, loaded) {
   let waving = false
   let waveDelay = -1
   let block = ''
+  let routineKey = ''
+  // Waypoints still to walk before the goal (lane, footbridge, ring road) on long walks.
+  let route = []
+  let goInside = false
+  let inside = false
+  let doorTimer = 0
+  // Unsticking: when a wall stops progress, side-step along it for a moment.
+  let stuckTime = 0
+  let detourTime = 0
+  let detourSide = 1
   let activity = resident.job
   let allowWander = true
   let goalFacing = resident.facing
@@ -213,7 +224,14 @@ export function createNpc(scene, resident, loaded) {
     const dz = target.z - root.position.z
     const distance = Math.hypot(dx, dz)
     walkTime += dt
-    if (distance < 0.28 || walkTime > 18) {
+    if (route.length && target === route[0] && (distance < 0.6 || walkTime > 60)) {
+      // Waypoint reached: carry on to the next one without stopping.
+      route.shift()
+      walkTime = 0
+      return
+    }
+    if (distance < 0.28 || walkTime > (route.length ? 30 : 18)) {
+      if (goInside && target === goal) doorTimer = 0.9
       mode = 'work'
       timer = allowWander ? 4 + Math.random() * 5 : 999
       settleFacing = arriveFacing
@@ -221,14 +239,28 @@ export function createNpc(scene, resident, loaded) {
     }
     // Ease in from a standstill, slow down on arrival, and now and then stop to look around.
     if (pauseTime > 0) pauseTime -= dt
-    else if (walkTime > 2.5 && distance > 2 && Math.random() < gait.dawdle * dt) pauseTime = 1 + Math.random() * 1.6
-    const wanted = pauseTime > 0 ? 0 : gait.speed * Math.max(0.35, Math.min(1, distance / 1.1))
+    else if (!route.length && walkTime > 2.5 && distance > 2 && Math.random() < gait.dawdle * dt) pauseTime = 1 + Math.random() * 1.6
+    // Long walks across town (home to the Loop and back) are brisk, so they fit the town clock.
+    const brisk = route.length ? 1.5 : 1
+    const wanted = pauseTime > 0 ? 0 : brisk * gait.speed * Math.max(0.35, Math.min(1, distance / 1.1))
     curSpeed = rampSpeed(curSpeed, wanted, dt)
     const step = Math.min(curSpeed * dt, distance)
     const avoid = player ? [player] : []
+    let dirX = dx / distance
+    let dirZ = dz / distance
+    if (detourTime > 0) {
+      detourTime -= dt
+      // Mostly sideways, a little forward, so they slide round the corner of a building.
+      const sx = -dirZ * detourSide
+      const sz = dirX * detourSide
+      dirX = sx * 0.9 + dirX * 0.3
+      dirZ = sz * 0.9 + dirZ * 0.3
+    }
+    const fromX = root.position.x
+    const fromZ = root.position.z
     const next = moveWithCollision(
-      root.position.x + (dx / distance) * step,
-      root.position.z + (dz / distance) * step,
+      fromX + dirX * step,
+      fromZ + dirZ * step,
       0.32,
       obstacles,
       avoid,
@@ -236,6 +268,14 @@ export function createNpc(scene, resident, loaded) {
     )
     root.position.x = next.x
     root.position.z = next.z
+    const moved = Math.hypot(next.x - fromX, next.z - fromZ)
+    if (step > 0.004 && moved < step * 0.35) stuckTime += dt
+    else stuckTime = Math.max(0, stuckTime - dt * 0.5)
+    if (stuckTime > 0.5 && detourTime <= 0) {
+      stuckTime = 0
+      detourTime = 1.1 + Math.random() * 0.6
+      detourSide = Math.random() < 0.6 ? detourSide : -detourSide
+    }
     // Ease into turns instead of snapping to the new heading.
     heading = Math.atan2(dx, dz)
     root.rotation.y = turnToward(root.rotation.y, heading, gait.turn, dt)
@@ -295,8 +335,18 @@ export function createNpc(scene, resident, loaded) {
   function update(dt, obstacles, player, routine, neighbours = []) {
     time += dt
     socialise(dt, neighbours, player)
-    if (routine && routine.block !== block) {
+    const nextKey = routine ? routine.key ?? routine.block : routineKey
+    if (routine && nextKey !== routineKey) {
+      routineKey = nextKey
       block = routine.block
+      goInside = Boolean(routine.inside)
+      doorTimer = 0
+      if (inside) {
+        // Out the front door again.
+        inside = false
+        root.visible = true
+        circle.radius = 0.42
+      }
       activity = routine.activity
       allowWander = routine.status !== 'sleeping'
       goal.set(routine.x, 0, routine.z)
@@ -311,6 +361,18 @@ export function createNpc(scene, resident, loaded) {
       index = 0
       mode = 'walk'
       walkTime = 0
+      route = routeBetween({ x: root.position.x, z: root.position.z }, goal).slice(0, -1)
+    }
+    if (inside) return
+    if (doorTimer > 0) {
+      // Pause on the doorstep, then head in for the night.
+      doorTimer -= dt
+      if (doorTimer <= 0) {
+        inside = true
+        root.visible = false
+        circle.radius = 0
+        return
+      }
     }
     timer -= dt
     const working = mode === 'work'
@@ -320,7 +382,9 @@ export function createNpc(scene, resident, loaded) {
       index = (index + 1) % points.length
     }
 
-    if (!working) {
+    if (!working && route.length) {
+      walkToward(dt, route[0], obstacles, player, goalFacing)
+    } else if (!working) {
       const local = index === 0 || !allowWander ? goal : points[index]
       const arrive = index === 0 || !allowWander ? goalFacing : resident.facing
       walkToward(dt, local, obstacles, player, arrive)
@@ -398,6 +462,9 @@ export function createNpc(scene, resident, loaded) {
     adoptModel,
     update,
     root,
+    get inside() {
+      return inside
+    },
     get walking() {
       return mode === 'walk'
     },

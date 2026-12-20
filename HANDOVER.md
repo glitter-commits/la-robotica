@@ -125,3 +125,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/gait.js (own walk speed, accel, bob, sway per resident), bubbles.js (talk/think/chat/phone/star over heads), dust.js, camera-feel.js (Shift-run FOV pull-back, cosy talk two-shot), liveliness.js; life.js (phone, stretch-arms, sky beats, neighbour glances, stride sway), npc.js (ease in/out, dawdles, neighbour chats, notice-and-nod), player.js (smooth accel/brake), main.js hooks + nearest-first 3-at-a-time resident loading
 - Tested: npm run build, check-town.mjs pass; headless desktop + Pixel 7 touch: run, Talk, bubbles, dust, no page errors; pose harness shots of phone/stretch/sky. Homes "Copy for Unreal" untouched
 - Next / unfinished: Unreal port of gait/bubbles not done; on phones the Feed/Homes buttons overlap the speech card (HUD lane); PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Phone speech-card fix, residents walk home to the Loop
+- Changed: new src/hud/speech-lift.js + hud.css (dock/arrivals lift above the speech card on phones); lane-layout.js doorSpot/routeBetween (lane, footbridge, ring road); schedule.js "home" = Loop door from homes.js, wind-down 20:00, wake 07:00, Gemma/Alannah default day; npc.js waypoints, brisk long walks, unstick side-step, go inside at night; Homes drawer glides to the house ("Find them" = resident). exportHomes untouched
+- Tested: npm run build, check-town.mjs pass; headless Pixel 7 + desktop: dock clear of card, house glide; clock 20:30→23:18 residents crossed the bridge, Kojima went inside; no page errors
+- Next / unfinished: Gwenyth sleeps above the repair shop per schedule (not her Loop house); Unreal has no walk-home yet; PR waits for Ruby's go
