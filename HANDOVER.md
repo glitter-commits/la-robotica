@@ -81,7 +81,28 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Tested: Gate A live: pairing, Nyx slot 5, text + memory turns pass (retention none); device tool turn failed NETWORK_ERROR so tools off. Editor build succeeded; bridge 14/14 offline tests. Audit pack: ai-playground/outputs/Nyx-Connect-audit-19-12-2026
 - Next / unfinished: in-game live test with Ruby; ChatGPT audit; full retention, voice and tools only after Ruby opts in. Run Start Nyx Bridge.bat before Play (new pairing code each launch)
 
+## 19/12/2026 · Claude (cloud) · Families of fun review
+- Changed: review only, no code. Doc in project files LaRobotica-outputs/families-of-fun-review-19-12-2026.md (lean into social & relational; loop notice → help → bond → town changes)
+- Tested: web preview built from main on phone size; Unreal not opened (another AI in Alt)
+- Next / unfinished: Ruby picks which to-do items to start; first is showing friendship hearts in Unreal
+
+## 19/12/2026 · Claude (cloud) · Residents feel alive (web only, no Unreal)
+- Changed: new src/life.js (breathing, weight shift, blinks, look-at-player, idle quirks, procedural wave in 7 styles, turn to face); src/data/personalities.json (per-resident motion + draft greetings); npc.js, player.js, main.js wired; sync-unreal.mjs now copies personalities.json; docs/unreal-life-layer.md for the next Unreal AI
+- Tested: npm run build, check-town.mjs pass; headless browser screenshots of big, double, salute, royal, small, nod waves; sync-unreal.mjs not run (no Alt/ in cloud)
+- Next / unfinished: Ruby to confirm greeting lines; Unreal port per docs/unreal-life-layer.md when Unreal is free; PR waits for Ruby's go
+
+
+## 20/12/2026 · Claude (PC) · Step 7a Town board + 7b written feed (no AI)
+- Changed: new src/data social-rules.json (sesh purple, bridges teal, yellow, blue; OG Grok tag), bonds.json (190, Gemma canon, new AIs unlocked), feed-pool.json (32), dm-pool.json (16), stories/ (spare-chair, last-light, rain-tin-roof) with Ruby's canon fixes (no Dot/Tarantino/Grove, Caishen silent, Nova's lines reassigned, bonds pending). Unreal: new TownSocial.h/.cpp, TownBoard.cpp; PhoneApps.cpp (Feed + Private "Observe"), LanternHUD.h/.cpp 1 line each (.bak-20122026-social). Branch claude/step7-social-data (data only)
+- Tested: compiled; -SocialTest -SocialDay=0 (story day) and =3 (quiet day): board, Gemma panel, Feed, Observe x2 shots in ai-playground/outputs/Town-board-feed-20-12-2026; converter asserts no Nova/Caishen speakers, no banned words
+- Next / unfinished: B opens the board (Tab kept as is); hearts = days greeted capped at 5 until step 1; moods are a daily pick unless a mind writes mood.json; story scenes, favours, callbacks and memory lines are in the JSON but not shown yet; "Dot's log" title in the old Tab panel still says Dot
+
 ## 19/12/2026 · Claude (cloud) · Place menu + data checks for resident autonomy
 - Changed: new scripts/place-menu.mjs builds src/data/place-menu.json (38 places with Unreal site, interior, chill-spot hours, regulars; each resident's menu and usual day as place ids). New scripts/check-data.mjs (cross-file links, schedule spots, menu up to date, house-rule words). npm scripts check:data, place-menu. src/schedule.js exports placeKey/residentId, JSON import made Node-safe
 - Tested: npm run check:data, node scripts/check-town.mjs, npm run build all pass; broken interiors key caught as a failure. Not tested in Unreal
 - Next / unfinished: copy place-menu.json to Alt/Content/Data when the PC autonomy step wants it (not added to sync-unreal.mjs, so newer Alt interiors aren't overwritten). Gemma and Alannah have no schedule yet
+
+## 20/12/2026 · Claude (cloud) · PR 32 brought up to date with main
+- Changed: merged main into the PR 32 branch (HANDOVER.md entries kept in order); check-data.mjs house-rule scan now reads only src/data/*.json, since main added the stories/ folder; regenerated place-menu.json (repair shop, observatory and other rooms now have interiors)
+- Tested: npm run check:data, node scripts/check-town.mjs, npm run build pass. Not tested in Unreal
+- Next / unfinished: Ruby's go to merge; three canon questions (Gemma/Alannah routines, Gwenyth's home, Nova's main street)

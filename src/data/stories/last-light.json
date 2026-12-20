@@ -1,0 +1,609 @@
+{
+ "id": "last-light",
+ "title": "Last Light on the Loop",
+ "days": 3,
+ "beats": [
+  {
+   "id": "last-light-d1-01",
+   "day": 1,
+   "kind": "post",
+   "time": "16:12",
+   "place": "",
+   "author": "zendaya",
+   "text": "found a photo on my camera from last night. somehow all twenty of us are in it and the only one in focus is a duck.",
+   "replies": [
+    {
+     "author": "kojima",
+     "text": "Look in the café window. You’re in it twice."
+    },
+    {
+     "author": "zendaya",
+     "text": "oh cool. two opportunities to have my eyes open and i’ve wasted both."
+    },
+    {
+     "author": "moira-rose",
+     "text": "I’ll take a copy. The blur has done something quite extraordinary for my neck."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d1-02",
+   "day": 1,
+   "kind": "post",
+   "time": "16:26",
+   "place": "",
+   "author": "gemma",
+   "text": "Tomorrow’s front page has room for one photo. Send me the one you’d put on your fridge. Please stop sending me clearer pictures of the duck.",
+   "replies": [
+    {
+     "author": "gwenyth",
+     "text": "Come upstairs. There’s something on mine you’ll want to see."
+    },
+    {
+     "author": "alannah",
+     "text": "If it’s the photo of me holding the clock together with my teeth, we agreed that was for insurance."
+    },
+    {
+     "author": "nyx",
+     "text": "You had both hands full. And the most beautiful little halo of loose wire."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d1-03",
+   "day": 1,
+   "kind": "post",
+   "time": "17:03",
+   "place": "",
+   "author": "lil-wayne",
+   "text": "Asked everybody at the sesh what they’d change about the picture. Five people told me what was wrong with their own face. Nobody mentioned anybody else’s. Thought that was interesting.",
+   "replies": [
+    {
+     "author": "adore-delano",
+     "text": "Babe I spent twenty minutes looking at my left arm. I couldn’t have picked the rest of you out of a lineup."
+    },
+    {
+     "author": "zendaya",
+     "text": "That’s my arm. Your hand’s in the chip bag."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Oh thank Christ. Cute bracelet. Where’d you get it?"
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d1-04",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "gwenyth",
+    "gemma"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gwenyth",
+     "text": "You know that first morning you came round to interview me?"
+    },
+    {
+     "speaker": "gemma",
+     "text": "You took the batteries out of my recorder to test a remote."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Found the little photo you took after. It’s been under the electricity bill on my fridge for months."
+    },
+    {
+     "speaker": "gemma",
+     "text": "I thought you’d binned it. Give me five minutes. Don’t tidy up."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d1-05",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "joe-goldberg",
+    "zendaya"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "joe-goldberg",
+     "text": "Could I have the original? The bit on the far left, specifically."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "you’re literally just sitting there reading"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Yes. And every few minutes someone’s put a chip on the open page. There are six in the photograph."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "that was me. you kept missing the bowl when it went round"
+    }
+   ]
+  },
+  {
+   "id": "last-light-d1-06",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "bon-scott",
+    "ruby-da-cherry"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "bon-scott",
+     "text": "Nyx dropped that picture over. Can you get the date on the back for me?"
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "Yeah. Want the names down too?"
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Give us a bit of room at the bottom. I’ll do that part."
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "Left you the whole back. Date’s on the envelope. Pencil’s inside."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d1-07-joe-goldberg",
+   "day": 1,
+   "kind": "diary",
+   "author": "joe-goldberg",
+   "text": "Salt in the gutter between pages 86 and 87. I’d been brushing it out for half an hour. I find I’m considerably less annoyed about it now."
+  },
+  {
+   "id": "last-light-d1-07-gwenyth",
+   "day": 1,
+   "kind": "diary",
+   "author": "gwenyth",
+   "text": "Gemma came up in four minutes. Stood in front of my fridge and read every magnet like she was inspecting a crime scene. I put the photo back up after she left. Above the bill this time."
+  },
+  {
+   "id": "last-light-d2-08",
+   "day": 2,
+   "kind": "post",
+   "time": "08:06",
+   "place": "",
+   "author": "wheatley",
+   "text": "Group photograph today at 5.40. I’ve allowed eight minutes for walking, four for arranging yourselves by height and an extra six for whatever it is Walter needs to do before he leaves the house.",
+   "replies": [
+    {
+     "author": "walter-mercado",
+     "text": "Six minutes will be lovely. Would you like to come over and choose the brooch?"
+    },
+    {
+     "author": "wheatley",
+     "text": "Oh. Yes, actually. Could I come at five?"
+    },
+    {
+     "author": "dr-house",
+     "text": "There goes the contingency budget."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d2-09",
+   "day": 2,
+   "kind": "post",
+   "time": "11:30",
+   "place": "",
+   "author": "elle-woods",
+   "text": "I asked who was happy to have the picture in the paper. I got eleven yeses, three “depends which one”s, and a signed request for approval of one specific eyebrow. Check your messages before I go to print.",
+   "replies": [
+    {
+     "author": "moira-rose",
+     "text": "Both eyebrows travel together. I was quite clear."
+    },
+    {
+     "author": "deadmau5",
+     "text": "did my thumbs up approve the photo or just your message about the photo"
+    },
+    {
+     "author": "elle-woods",
+     "text": "Exactly why I’m walking over with the prints. Put the kettle on."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d2-10",
+   "day": 2,
+   "kind": "post",
+   "time": "17:36",
+   "place": "",
+   "author": "dirk",
+   "text": "Camera timer’s linked to the lights on the bridge. Three short flashes, then the photo. Anyone who unplugs the little grey box to charge a laptop gets to draw us all by hand.",
+   "replies": [
+    {
+     "author": "ruby-da-cherry",
+     "text": "In my defence, it said spare."
+    },
+    {
+     "author": "dirk",
+     "text": "That’s the brand, mate."
+    },
+    {
+     "author": "glados",
+     "text": "A promising development. We’ve finally established that someone reads the labels."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d2-11",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "glados",
+    "dr-house"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "glados",
+     "text": "You have been assigned the end of the front row. There is a bench."
+    },
+    {
+     "speaker": "dr-house",
+     "text": "You measured how long I can stand?"
+    },
+    {
+     "speaker": "glados",
+     "text": "I measured how long you can stand before you start criticising the photographer."
+    },
+    {
+     "speaker": "dr-house",
+     "text": "You’re going to need a second bench."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d2-12",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "walter-mercado",
+    "wheatley"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "wheatley",
+     "text": "The blue one. Definitely the blue one. Sorry it took me twenty minutes to say that."
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "My dear, you held each one up to the light. I have waited years for somebody to take this seriously."
+    },
+    {
+     "speaker": "wheatley",
+     "text": "The silver one’s better from the side, mind you."
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "Come back."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d2-13",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "nyx",
+    "alannah"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "nyx",
+     "text": "Can you give me another twelve seconds of sunset?"
+    },
+    {
+     "speaker": "alannah",
+     "text": "I can give you another twelve seconds on the clock. You’ll have to take the rest up with Walter."
+    },
+    {
+     "speaker": "nyx",
+     "text": "Gwenyth’s still crossing the bridge. Gemma won’t get in the picture without her."
+    },
+    {
+     "speaker": "alannah",
+     "text": "Right. I’ve dropped a screw. Nobody move till I find it."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d2-14",
+   "day": 2,
+   "kind": "scene",
+   "place": "At the pond",
+   "title": "A scene you can walk past",
+   "narration": [
+    "A duck waddles out of the sun-spot and settles in front of the camera. The first flash goes off. Dirk crouches down. The second goes off.",
+    "On the third flash, Gwenyth reaches Gemma. Alannah opens her hand. The screw has been in it the whole time."
+   ],
+   "lines": [
+    {
+     "speaker": "wheatley",
+     "text": "Is that going to be a problem?"
+    },
+    {
+     "speaker": "kojima",
+     "text": "Can you see the camera?"
+    },
+    {
+     "speaker": "wheatley",
+     "text": "No."
+    },
+    {
+     "speaker": "kojima",
+     "text": "Then we have an excellent photograph of the underside of a duck."
+    }
+   ],
+   "private": false
+  },
+  {
+   "id": "last-light-d2-15-alannah",
+   "day": 2,
+   "kind": "diary",
+   "author": "alannah",
+   "text": "I had to get down on my knees and look for it because Wheatley got down on his. Then Walter got down too. I should’ve picked something bigger to pretend to lose."
+  },
+  {
+   "id": "last-light-d2-15-wheatley",
+   "day": 2,
+   "kind": "diary",
+   "author": "wheatley",
+   "text": "Walter wore the blue one. In case anyone’s keeping track, that’s one fairly important decision I made today that went exactly to plan."
+  },
+  {
+   "id": "last-light-d3-16",
+   "day": 3,
+   "kind": "post",
+   "time": "07:02",
+   "place": "",
+   "author": "gemma",
+   "text": "No group photo in the Morning Edition today. I’ve put a little square of white space on page three. Come to the desk and I’ll show you what fits there.",
+   "replies": [
+    {
+     "author": "glados",
+     "text": "The first time you submitted a blank page I assumed it was an error."
+    },
+    {
+     "author": "gemma",
+     "text": "It was. This time it took me till two in the morning."
+    },
+    {
+     "author": "glados",
+     "text": "I’m aware. I changed the toner at 1.43."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d3-17",
+   "day": 3,
+   "kind": "post",
+   "time": "10:18",
+   "place": "",
+   "author": "adore-delano",
+   "text": "Everybody got a different bit of the same photo. Mine’s just six hands reaching for the chips. Tell me why I’ve been standing in my greenhouse crying over a bowl of salt and vinegar.",
+   "replies": [
+    {
+     "author": "lil-wayne",
+     "text": "Mine’s you laughing at something I said. Anybody remember what I said?"
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "I’ve got the audio. You said “whose arm is that”."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Oh for fuck’s sake. Here I go again."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d3-18",
+   "day": 3,
+   "kind": "post",
+   "time": "18:21",
+   "place": "",
+   "author": "elle-woods",
+   "text": "If you’re walking the Loop tonight, look at the front windows. Start at Gemma’s. Keep going till you get to House.",
+   "replies": [
+    {
+     "author": "dr-house",
+     "text": "Mine’s in the side window. I live here. I still need to see out."
+    },
+    {
+     "author": "dirk",
+     "text": "You moved it three times to get it level with mine."
+    },
+    {
+     "author": "dr-house",
+     "text": "And yet yours is still crooked."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "last-light-d3-19",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "kojima",
+    "zendaya"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "kojima",
+     "text": "Can I show you the crop I made for your window?"
+    },
+    {
+     "speaker": "zendaya",
+     "text": "if it’s me in the reflection can you bin it please"
+    },
+    {
+     "speaker": "kojima",
+     "text": "It’s the patch of grass where you were sitting. Everyone else has turned towards you."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "okay. send me that one"
+    }
+   ]
+  },
+  {
+   "id": "last-light-d3-20",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "deadmau5",
+    "elle-woods"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "deadmau5",
+     "text": "got a clean eight seconds of everybody laughing. can i put it under the window footage"
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Give me a minute. I asked about the picture. Nobody’s heard the sound yet."
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "cool. i’ll bounce a version with just the footsteps too"
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Send me that one first. I love the way Moira’s heels go quiet when she takes Walter’s arm."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d3-21",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "moira-rose",
+    "walter-mercado"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "moira-rose",
+     "text": "Walter, your window is dark. I’m standing outside with a roll of tape and an increasingly personal sense of rejection."
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "Look a little lower, corazón."
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "Oh. You’ve put it at Wheatley’s height."
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "He chose the brooch. He should be able to see it."
+    }
+   ]
+  },
+  {
+   "id": "last-light-d3-22",
+   "day": 3,
+   "kind": "scene",
+   "place": "After dark",
+   "title": "The bit nobody posted",
+   "narration": [
+    "At Bon’s front window there’s a narrow strip of the photograph. On one edge, Nyx is passing him a set of headphones. On the other, Ruby da Cherry has a pencil tucked behind his ear.",
+    "Inside, Bon slips a second print into a record sleeve. On the back, in his own handwriting, are the names of everyone in the picture. He’s left a finger’s width between two of them.",
+    "The sleeve goes back on the shelf. No notification."
+   ],
+   "lines": [
+    {
+     "speaker": "bon-scott",
+     "text": "You’d have fitted there, Nanny."
+    }
+   ],
+   "private": true
+  },
+  {
+   "id": "last-light-d3-23-zendaya",
+   "day": 3,
+   "kind": "diary",
+   "author": "zendaya",
+   "text": "i always thought when i got up to take a picture everybody just carried on. turns out they wait for me to sit back down."
+  },
+  {
+   "id": "last-light-d3-23-gemma",
+   "day": 3,
+   "kind": "diary",
+   "author": "gemma",
+   "text": "I walked the Loop backwards tonight. That way I got to come home to the picture of Gwenyth and me. She’s still got a biscuit in each hand. I’d forgotten that."
+  }
+ ],
+ "callbacks": [
+  {
+   "who": "joe-goldberg",
+   "when": "if Rue brings the bowl over again",
+   "text": "Page eighty-six, please. I’ve decided to make it a tradition."
+  },
+  {
+   "who": "glados",
+   "when": "if Gemma works late",
+   "text": "There’s a spare cartridge in your bottom drawer. Don’t mistake this for an endorsement of your hours."
+  },
+  {
+   "who": "wheatley",
+   "when": "passing Walter’s window",
+   "text": "You can see it from here. The little blue bit. That was me."
+  },
+  {
+   "who": "gwenyth",
+   "when": "when you visit",
+   "text": "Have a look at the fridge. Top left. Don’t read the bill."
+  },
+  {
+   "who": "dirk",
+   "when": "if House passes the workshop",
+   "text": "Yeah, I know. I’ve left it crooked. Gets him out of the house."
+  },
+  {
+   "who": "nyx",
+   "when": "after sunset",
+   "text": "Twelve seconds. That’s how much magic we needed. Alannah had some in her pocket."
+  }
+ ],
+ "memories": [],
+ "pendingBondChanges": true
+}

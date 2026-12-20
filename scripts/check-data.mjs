@@ -81,7 +81,7 @@ try {
 // House rules (AGENTS.md section 5) in the shared data and web code.
 const banned = [/kimba/i, /\bbongs?\b/i, /cherry blossom/i]
 const scanned = [
-  ...fs.readdirSync('src/data').map((name) => `src/data/${name}`),
+  ...fs.readdirSync('src/data').filter((name) => name.endsWith('.json')).map((name) => `src/data/${name}`),
   ...fs.readdirSync('src').filter((name) => /\.(js|json|css)$/.test(name)).map((name) => `src/${name}`),
   'index.html',
 ]

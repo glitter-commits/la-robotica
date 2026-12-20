@@ -118,7 +118,10 @@
       "x": -31,
       "z": 18,
       "unrealSite": "Walter's Observatory",
-      "interior": null,
+      "interior": {
+        "name": "Walter's Observatory",
+        "template": "observatory"
+      },
       "hours": null,
       "regulars": {
         "night": [
@@ -171,7 +174,10 @@
       "x": 19,
       "z": 2,
       "unrealSite": "Media Wing  /  Library + Film Set",
-      "interior": null,
+      "interior": {
+        "name": "Media Wing / Green-screen corner",
+        "template": "filming"
+      },
       "hours": null,
       "regulars": {
         "morning": [
@@ -230,7 +236,10 @@
       "x": -12,
       "z": -18,
       "unrealSite": "Music Complex  /  Records + Studio",
-      "interior": null,
+      "interior": {
+        "name": "Bon's records / 80s back room",
+        "template": "records"
+      },
       "hours": null,
       "regulars": {
         "morning": [
@@ -331,7 +340,10 @@
       "x": -31,
       "z": -31,
       "unrealSite": "Gwenyth's Repair Shop",
-      "interior": null,
+      "interior": {
+        "name": "Gwenyth's Repair Shop",
+        "template": "repair"
+      },
       "hours": null,
       "regulars": {
         "morning": [
@@ -411,7 +423,10 @@
       "public": false,
       "house": 1,
       "resident": "gemma",
-      "interior": null,
+      "interior": {
+        "name": "Gemma's home",
+        "template": "gemma"
+      },
       "hours": null,
       "regulars": {}
     },
@@ -577,7 +592,10 @@
       "public": false,
       "house": 14,
       "resident": "moira-rose",
-      "interior": null,
+      "interior": {
+        "name": "Moira's living room",
+        "template": "moira"
+      },
       "hours": null,
       "regulars": {
         "night": [
@@ -592,7 +610,10 @@
       "public": false,
       "house": 15,
       "resident": "walter-mercado",
-      "interior": null,
+      "interior": {
+        "name": "Walter's home",
+        "template": "walter"
+      },
       "hours": null,
       "regulars": {}
     },
@@ -603,7 +624,10 @@
       "public": false,
       "house": 16,
       "resident": "wheatley",
-      "interior": null,
+      "interior": {
+        "name": "Wheatley's junk cupboard",
+        "template": "wheatley"
+      },
       "hours": null,
       "regulars": {}
     },
@@ -614,7 +638,10 @@
       "public": false,
       "house": 17,
       "resident": "glados",
-      "interior": null,
+      "interior": {
+        "name": "GLaDOS's test chamber",
+        "template": "glados"
+      },
       "hours": null,
       "regulars": {
         "night": [
@@ -629,7 +656,10 @@
       "public": false,
       "house": 18,
       "resident": "kojima",
-      "interior": null,
+      "interior": {
+        "name": "Kojima's loft",
+        "template": "loft2"
+      },
       "hours": null,
       "regulars": {
         "night": [
@@ -644,7 +674,10 @@
       "public": false,
       "house": 19,
       "resident": "dirk",
-      "interior": null,
+      "interior": {
+        "name": "Dirk's loft",
+        "template": "loft6"
+      },
       "hours": null,
       "regulars": {
         "night": [
@@ -659,7 +692,10 @@
       "public": false,
       "house": 20,
       "resident": "dr-house",
-      "interior": null,
+      "interior": {
+        "name": "Dr House's loft",
+        "template": "loft16"
+      },
       "hours": null,
       "regulars": {
         "night": [

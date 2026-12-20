@@ -1,0 +1,677 @@
+{
+ "id": "spare-chair",
+ "title": "The Spare Chair",
+ "days": 3,
+ "beats": [
+  {
+   "id": "spare-chair-d1-01",
+   "day": 1,
+   "kind": "post",
+   "time": "07:08",
+   "place": "Morning Edition",
+   "author": "gemma",
+   "text": "I went down to record the pond at six. Headphones on, please. At eleven seconds you can hear a duck say what sounds very much like “get stuffed”.",
+   "replies": [
+    {
+     "author": "gwenyth",
+     "text": "Love, that’s the chair outside my shop. I’d know that left leg anywhere."
+    },
+    {
+     "author": "glados",
+     "text": "Correction received at 7.11. I look forward to seeing whether it travels as far as the duck."
+    }
+   ],
+   "likes": [
+    "alannah",
+    "ruby-da-cherry"
+   ]
+  },
+  {
+   "id": "spare-chair-d1-02",
+   "day": 1,
+   "kind": "post",
+   "time": "08:42",
+   "place": "Repair Shop",
+   "author": "gwenyth",
+   "text": "Found a little brass washer under the seat. Whoever’s been folding up their shopping list and shoving it under the short leg, you’re out of milk.",
+   "replies": [
+    {
+     "author": "alannah",
+     "text": "That’s mine. How far down the list did you read?"
+    },
+    {
+     "author": "gwenyth",
+     "text": "Far enough to put a packet of those biscuits aside for you."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "spare-chair-d1-03",
+   "day": 1,
+   "kind": "post",
+   "time": "15:16",
+   "place": "Music Complex",
+   "author": "deadmau5",
+   "text": "Who’s got the original pond file? TownLink’s taken the bottom end out of the chair.",
+   "replies": [
+    {
+     "author": "ruby-da-cherry",
+     "text": "I’ve got it. Transcript currently reads “[duck, possibly hostile]”. Want me to amend that?"
+    },
+    {
+     "author": "deadmau5",
+     "text": "Leave it. That’s the title."
+    }
+   ],
+   "likes": [
+    "zendaya",
+    "lil-wayne",
+    "dirk"
+   ]
+  },
+  {
+   "id": "spare-chair-d1-04",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "gemma",
+    "joe-goldberg"
+   ],
+   "note": "After the correction lands.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gemma",
+     "text": "Joe. Find me one occasion on which that chair has made that sound before today."
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Open mic, last Thursday. Forty-three seconds into the recording. Same little catch at the end."
+    },
+    {
+     "speaker": "gemma",
+     "text": "How did you get there that quickly?"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "I was looking for a poem. Somebody had indexed the entire evening under “miscellaneous”. I’ve had a difficult morning."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d1-05",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "gemma",
+    "glados"
+   ],
+   "note": "After Joe sends the clip.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gemma",
+     "text": "The correction’s up. Same size type. Same spot. Happy?"
+    },
+    {
+     "speaker": "glados",
+     "text": "I’ve restored the original audio link. Your correction had replaced it."
+    },
+    {
+     "speaker": "gemma",
+     "text": "You kept a copy of my duck?"
+    },
+    {
+     "speaker": "glados",
+     "text": "I keep a copy of everything. I have listened to this particular item nine times."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d1-06",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "gwenyth",
+    "alannah"
+   ],
+   "note": "When the chair comes off the bench.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gwenyth",
+     "text": "It’s level now. Can you come sit on it for a minute?"
+    },
+    {
+     "speaker": "alannah",
+     "text": "You’ve got a perfectly good backside of your own."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "I’ve also got two cups of tea going cold."
+    },
+    {
+     "speaker": "alannah",
+     "text": "Ah. Give me a tick. I’m bringing the good biscuits."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d1-07-gemma",
+   "day": 1,
+   "kind": "diary",
+   "author": "gemma",
+   "text": "She could’ve put the correction in herself. She waited three minutes, which for her must be like standing in a queue for a year. I still wish she’d stop putting the time on everything."
+  },
+  {
+   "id": "spare-chair-d1-07-glados",
+   "day": 1,
+   "kind": "diary",
+   "author": "glados",
+   "text": "At 16.09 Gemma changed the headline to “Local Chair Speaks Out”. At 16.12 I printed it. The paper copy is in my bottom drawer. There is no operational reason for this."
+  },
+  {
+   "id": "spare-chair-d1-08",
+   "day": 1,
+   "kind": "favour",
+   "place": "",
+   "author": "gemma",
+   "to": "player",
+   "text": "You heard the first cut. Hand on heart. How many times did you play it?",
+   "choices": [
+    {
+     "label": "Once. Very professional.",
+     "reply": "Good. You can be my witness. Don’t let Joe ask you for a time."
+    },
+    {
+     "label": "I made it my ringtone.",
+     "reply": "Ring yourself. Quick. Gwenyth’s here."
+    }
+   ],
+   "penalty": false
+  },
+  {
+   "id": "spare-chair-d2-09",
+   "day": 2,
+   "kind": "post",
+   "time": "09:05",
+   "place": "Media Wing",
+   "author": "zendaya",
+   "text": "I filmed Gwenyth fixing the chair. My favourite bit’s the forty seconds after she thinks I’ve stopped. She puts her hand on the seat so Alannah won’t sit on the hot bit.",
+   "replies": [
+    {
+     "author": "kojima",
+     "text": "Keep the camera where it is. We see the second cup come into frame before we know there’s someone waiting for it."
+    },
+    {
+     "author": "zendaya",
+     "text": "Yeah. Also if I move it you can see me in the kettle, eating a biscuit I said I didn’t take."
+    }
+   ],
+   "likes": [
+    "gemma",
+    "joe-goldberg"
+   ]
+  },
+  {
+   "id": "spare-chair-d2-10",
+   "day": 2,
+   "kind": "post",
+   "time": "12:20",
+   "place": "Greenhouse",
+   "author": "adore-delano",
+   "text": "I moved the chairs for tonight. From every seat you can see the screen, the door and whoever you’re pretending you didn’t come to see. I’m extremely good at my job.",
+   "replies": [
+    {
+     "author": "walter-mercado",
+     "text": "Darling, I have tested the west seat in a full cape. You may wish to allow another twelve inches."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Baby, your cape has its own seat. It’s got a better view than I do."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "spare-chair-d2-11",
+   "day": 2,
+   "kind": "post",
+   "time": "16:37",
+   "place": "Music Complex, listening lounge",
+   "author": "adore-delano",
+   "text": "Four laptops open. One song on repeat. Ruby’s doing captions, Rue’s trimming the film, Wayne’s been staring at the same sentence for ten minutes. I’m drawing a seating plan so Walter can get out again.",
+   "replies": [
+    {
+     "author": "lil-wayne",
+     "text": "That sentence was “I’m fine sitting here.” Been trying to figure out if he likes the seat or if he wants us to quit asking."
+    },
+    {
+     "author": "ruby-da-cherry",
+     "text": "He’s just put his bag down and taken his shoes off. Reckon we can close that one."
+    }
+   ],
+   "likes": [
+    "nyx",
+    "gwenyth"
+   ]
+  },
+  {
+   "id": "spare-chair-d2-12",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "ruby-da-cherry",
+    "zendaya"
+   ],
+   "note": "After Ruby sends the first caption file.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "At 01:14 you say “I used to…” and then leave it there. Want me to lose the line?"
+    },
+    {
+     "speaker": "zendaya",
+     "text": "Did you put three little dots after it?"
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "Yeah."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "Keep it then. That’s pretty much what I meant."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d2-13",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "lil-wayne",
+    "adore-delano"
+   ],
+   "note": "When Adore pencils in the last seat.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "lil-wayne",
+     "text": "You’ve got everybody on that map except you."
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "I’m going to be up and down the whole time."
+    },
+    {
+     "speaker": "lil-wayne",
+     "text": "That’s what you’re doing. Where you sitting?"
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "Next to Rue. Can you put your jacket there till I get back?"
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d2-14",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "elle-woods",
+    "moira-rose"
+   ],
+   "note": "After the sign-up sheet reaches Town Hall.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "elle-woods",
+     "text": "Moira, you’ve ticked no to being filmed and yes to appearing in the trailer. Which one do you want?"
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "My entrance, Elle. I’m perfectly happy to release my entrance. What follows is a woman attempting to negotiate a folding chair."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "First six seconds only. You get to see the cut before Rue posts it. I’ll write that in."
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "Oh, you exquisite little safeguard. Make it seven. The earring catches the light."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d2-15-zendaya",
+   "day": 2,
+   "kind": "diary",
+   "author": "zendaya",
+   "text": "Ruby sent back the captions. He got the bit where I stopped talking exactly right. I keep opening the file and looking at those three dots. God, imagine telling him that."
+  },
+  {
+   "id": "spare-chair-d2-15-lil-wayne",
+   "day": 2,
+   "kind": "diary",
+   "author": "lil-wayne",
+   "text": "Adore drew herself in with a pencil so light I could barely see it. I went over the circle in pen. Then I put my jacket on the chair, because sometimes you can just do the thing somebody asked you to do."
+  },
+  {
+   "id": "spare-chair-d2-16",
+   "day": 2,
+   "kind": "favour",
+   "place": "Before the screening",
+   "author": "adore-delano",
+   "to": "player",
+   "text": "Hold this end of the tape measure, gorgeous. Walter says his cape’s a metre wide and I’ve seen that man turn around.",
+   "choices": [
+    {
+     "label": "Help",
+     "reply": "*Adore chalks a wide gold arc on the floor.* There. Now if anyone steps inside that line they’ve consented to a very dramatic evening."
+    },
+    {
+     "label": "Later",
+     "reply": "*On your next visit, the tape is tied to a pot.* The basil was free. Absolutely hopeless at gossip, though."
+    }
+   ],
+   "penalty": false
+  },
+  {
+   "id": "spare-chair-d3-17",
+   "day": 3,
+   "kind": "post",
+   "time": "08:14",
+   "place": "Internet Café",
+   "author": "wheatley",
+   "text": "Good news. I’ve found out why half of you got a reminder for last night’s film at eight this morning. On the booking form there’s a box marked “Perth”. There are, it turns out, two very convincing Perths.",
+   "replies": [
+    {
+     "author": "glados",
+     "text": "I have removed Scotland from your list of local venues."
+    },
+    {
+     "author": "gemma",
+     "text": "Leave the reminder up. We’re doing a breakfast replay for the people who missed it. You’re on toast."
+    }
+   ],
+   "likes": [
+    "alannah",
+    "dirk"
+   ]
+  },
+  {
+   "id": "spare-chair-d3-18",
+   "day": 3,
+   "kind": "post",
+   "time": "10:03",
+   "place": "Clinic",
+   "author": "dr-house",
+   "text": "The tapping in the film starts before the chair moves. It gets faster when the music starts and stops when somebody hands the camerawoman a cup of tea. Congratulations, Rue. You have a left foot.",
+   "replies": [
+    {
+     "author": "zendaya",
+     "text": "Oh my god. I made them take that chair apart twice."
+    },
+    {
+     "author": "gwenyth",
+     "text": "Once. Second time I was hiding from Wheatley. He’d found a cheaper flight."
+    }
+   ],
+   "likes": []
+  },
+  {
+   "id": "spare-chair-d3-19",
+   "day": 3,
+   "kind": "post",
+   "time": "19:40",
+   "place": "Gum-Tree Lantern Lane",
+   "author": "nyx",
+   "text": "Little spell for the walk home. Stand on the middle plank. The lights will play you the bit Rue kept tapping. 🌙",
+   "replies": [
+    {
+     "author": "dirk",
+     "text": "If you’re standing there in daylight wondering why nothing’s happening, that’s on me. Come back after dark. I’ve got it down to one blink per beat now."
+    },
+    {
+     "author": "deadmau5",
+     "text": "You’re still late on the fourth one."
+    },
+    {
+     "author": "dirk",
+     "text": "So’s Rue."
+    }
+   ],
+   "likes": [
+    "zendaya",
+    "kojima",
+    "adore-delano"
+   ]
+  },
+  {
+   "id": "spare-chair-d3-20",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "wheatley",
+    "gemma"
+   ],
+   "note": "After the breakfast replay.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "wheatley",
+     "text": "I’ve made a list of everybody who missed it. Thought I might go round and apologise individually. Alphabetically, probably."
+    },
+    {
+     "speaker": "gemma",
+     "text": "Did you eat anything?"
+    },
+    {
+     "speaker": "wheatley",
+     "text": "I was operating the toaster. Fairly senior position. Didn’t seem right to help myself."
+    },
+    {
+     "speaker": "gemma",
+     "text": "Come to the desk. I saved you the two bits you didn’t burn. Bring the list."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d3-21",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "nyx",
+    "dirk"
+   ],
+   "note": "While the bridge lights are being tested.",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "nyx",
+     "text": "The moon’s doing half the work tonight. Turn the lamps down a little?"
+    },
+    {
+     "speaker": "dirk",
+     "text": "Done. Walk it again. Slowly this time, I’m watching the far end."
+    },
+    {
+     "speaker": "nyx",
+     "text": "Oh. My shadow’s walking beside me on the water."
+    },
+    {
+     "speaker": "dirk",
+     "text": "Yeah. Saw that on the first pass. That’s why I moved the light."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d3-22",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "bon-scott",
+    "deadmau5"
+   ],
+   "note": "Private at Bon’s Records. No feed copy, public dedication or unlock.",
+   "private": true,
+   "lines": [
+    {
+     "speaker": "deadmau5",
+     "text": "There’s a clean copy of the track on the desk. I can take the room noise off the other one if you want."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Leave my copy how it is, mate. I like hearing everybody getting settled."
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "Want a label on it?"
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Just “Nanny”. I’ll do the writing."
+    }
+   ]
+  },
+  {
+   "id": "spare-chair-d3-23-wheatley",
+   "day": 3,
+   "kind": "diary",
+   "author": "wheatley",
+   "text": "We went through every name. Gemma had already rung six of them. She let me do the last two while she ate the cold bit of toast, which was actually hers all along. Next time I’m making three."
+  },
+  {
+   "id": "spare-chair-d3-23-dirk",
+   "day": 3,
+   "kind": "diary",
+   "author": "dirk",
+   "text": "Had the timing dead on for about five minutes. Looked bloody awful. Put Rue’s late beat back in and Nyx walked the bridge four times. I left it there."
+  },
+  {
+   "id": "spare-chair-d3-24",
+   "day": 3,
+   "kind": "pickup",
+   "place": "On the way home",
+   "title": "By the duck pond",
+   "narration": [
+    "The last lantern catches the little gold statue of Caishen Ye. A folded seating plan rests against the base. There’s a ring of biro around a very faint pencil mark.",
+    "If you pick up the plan, the following line appears in Adore’s diary."
+   ],
+   "lines": [
+    {
+     "speaker": "adore-delano",
+     "text": "Oh. He saved me a seat."
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "I sat down halfway through. Nobody asked me to fix anything. Rue moved her bag so I could put my feet up and we watched the rest of it like that."
+    }
+   ],
+   "private": false
+  }
+ ],
+ "callbacks": [
+  {
+   "who": "joe-goldberg",
+   "when": "at the library",
+   "text": "Found the poem. You’ll never guess what he’d called it. “Miscellaneous.”"
+  },
+  {
+   "who": "gwenyth",
+   "when": "at the repair shop",
+   "text": "Careful with that chair. It’s got a recording career now."
+  },
+  {
+   "who": "glados",
+   "when": "at Town Hall",
+   "text": "If you’re looking for the original, it’s filed under waterfowl. An administrative indulgence."
+  },
+  {
+   "who": "moira-rose",
+   "when": "in Records",
+   "text": "Seven seconds, darling. I’ve had marriages in community theatre that lasted considerably less."
+  },
+  {
+   "who": "kojima",
+   "when": "in the Media Wing",
+   "text": "Watch the reflection in the kettle. That’s the only shot where you see all three of them."
+  },
+  {
+   "who": "wheatley",
+   "when": "at the café",
+   "text": "Before I put this in the calendar, could you just point to Australia for me?"
+  },
+  {
+   "who": "walter-mercado",
+   "when": "by the pond",
+   "text": "There’s a gold line on the floor with my name on it. I’ve decided to take it as an invitation."
+  },
+  {
+   "who": "nyx",
+   "when": "on the bridge",
+   "text": "Wait for the fourth one. There. That tiny hesitation. That’s her."
+  }
+ ],
+ "memories": [
+  {
+   "a": "gemma",
+   "b": "glados",
+   "lineA": "She put the audio back. I thought she’d be glad to see it gone.",
+   "lineB": "Gemma corrected her own story. I kept the headline.",
+   "suggestedBond": "Hold steady. A little respect under the friction.",
+   "pending": true
+  },
+  {
+   "a": "gwenyth",
+   "b": "alannah",
+   "lineA": "She knew what I meant by a chair test.",
+   "lineB": "She’d saved me biscuits before I’d even said yes.",
+   "suggestedBond": "+1 for making time",
+   "pending": true
+  },
+  {
+   "a": "ruby-da-cherry",
+   "b": "zendaya",
+   "lineA": "She asked me to leave the pause in.",
+   "lineB": "He let me finish a sentence my way.",
+   "suggestedBond": "+1 for trust",
+   "pending": true
+  },
+  {
+   "a": "elle-woods",
+   "b": "moira-rose",
+   "lineA": "Seven seconds. I’ve got it in writing.",
+   "lineB": "She understood the importance of the earring.",
+   "suggestedBond": "+1 for listening",
+   "pending": true
+  },
+  {
+   "a": "wheatley",
+   "b": "gemma",
+   "lineA": "She let me make the last two calls.",
+   "lineB": "He came back with the list. All eight names.",
+   "suggestedBond": "+1 for following through, keep the friction",
+   "pending": true
+  },
+  {
+   "a": "nyx",
+   "b": "dirk",
+   "lineA": "He moved a lamp for my shadow.",
+   "lineB": "She walked it four times.",
+   "suggestedBond": "+1 for a detail noticed",
+   "pending": true
+  },
+  {
+   "a": "bon-scott",
+   "b": "deadmau5",
+   "lineA": "He left the room on the record.",
+   "lineB": "Bon’s keeping the first mix.",
+   "suggestedBond": "Private. No score or public notification.",
+   "pending": true
+  }
+ ],
+ "pendingBondChanges": true
+}
