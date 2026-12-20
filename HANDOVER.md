@@ -160,3 +160,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new scripts/vite-slim-models.mjs (build-only: dist GLBs get meshopt + WebP q90, same texture size; models/ files untouched for Unreal); vite.config.js (plugin + three.js own chunk); residents.js/garden.js meshopt decoder, three-vrm lazy, nyx.vrm (22 MB, unused while nyx.glb exists) no longer shipped; main.js decor loads after residents. devDeps: gltf-transform, meshoptimizer, sharp
 - Tested: build, check-town, check:data pass; headless Pixel 7 on 9 Mbps: download 31→24 MB, all residents in ~55→40 s, dist 63→31 MB, main JS 989→192 KB (+654 KB three chunk); before/after screenshots match; no page errors
 - Next / unfinished: PR waits for Ruby's go; if Cloudflare's build can't load sharp it falls back to meshopt only (warning in log)
+
+## 20/12/2026 · Claude (cloud) · Role tags on places (who can do what where)
+- Changed: src/data/town-layout.json new placeActions (per building: action id, label, who = resident ids or "anyone"; e.g. den/debug_signal nyx, townlink-desk/publish_bulletin gemma, clock-bench/tune_chimes alannah); place-menu.mjs copies them to places[].actions + residents[].can; check-data.mjs validates ids. Copy for Unreal / lantern-lane untouched
+- Tested: check:data, check-town, build pass; sync-unreal --check not runnable in cloud (no Alt/)
+- Next / unfinished: Unreal mind reads can-list (Remote Control thread work); PR waits for Ruby's go
