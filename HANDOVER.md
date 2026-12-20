@@ -130,3 +130,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/hud/speech-lift.js + hud.css (dock/arrivals lift above the speech card on phones); lane-layout.js doorSpot/routeBetween (lane, footbridge, ring road); schedule.js "home" = Loop door from homes.js, wind-down 20:00, wake 07:00, Gemma/Alannah default day; npc.js waypoints, brisk long walks, unstick side-step, go inside at night; Homes drawer glides to the house ("Find them" = resident). exportHomes untouched
 - Tested: npm run build, check-town.mjs pass; headless Pixel 7 + desktop: dock clear of card, house glide; clock 20:30→23:18 residents crossed the bridge, Kojima went inside; no page errors
 - Next / unfinished: Gwenyth sleeps above the repair shop per schedule (not her Loop house); Unreal has no walk-home yet; PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Gwenyth sleeps at her Loop house
+- Changed: src/data/town-schedule.json Gwenyth night location → "Gwenyth's home on Lantern Loop" (Ruby's yes)
+- Tested: npm run build, check-town.mjs pass; sync-unreal --check as shown in PR 42
+- Next / unfinished: run node scripts/sync-unreal.mjs on Ruby's PC so Unreal gets it
