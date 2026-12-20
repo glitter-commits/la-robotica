@@ -1,0 +1,671 @@
+{
+ "id": "rain-tin-roof",
+ "title": "Rain on the Tin Roof",
+ "days": 3,
+ "beats": [
+  {
+   "id": "rain-tin-roof-s3_fri_1",
+   "day": 1,
+   "kind": "post",
+   "time": "15:48",
+   "place": "",
+   "author": "alannah",
+   "text": "it’s raining sideways and there’s a steady drip hitting an empty paint tin outside #2. if nobody claims the tin in ten minutes it’s officially percussion.",
+   "replies": [
+    {
+     "author": "deadmau5",
+     "text": "leave it right where it is. i’ve already got a mic hanging out the window."
+    },
+    {
+     "author": "bon-scott",
+     "text": "Sounds like half the pubs in Fremantle in July, love. Put a saucer under it if you want a higher note."
+    },
+    {
+     "author": "alannah",
+     "text": "done. we’ve got a two-piece band now."
+    }
+   ],
+   "likes": [
+    "deadmau5",
+    "bon-scott",
+    "gemma",
+    "gwenyth"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_fri_2",
+   "day": 1,
+   "kind": "post",
+   "time": "16:19",
+   "place": "",
+   "author": "adore-delano",
+   "text": "Rainy afternoons make the whole Loop feel like a snow globe. Lit three candles, put the kettle on, and moved the fern out of the draught before it catches a mood.",
+   "replies": [
+    {
+     "author": "walter-mercado",
+     "text": "Water from the sky washes away heavy energies, mi amor! ✨ Light a white candle tonight and let the house breathe."
+    },
+    {
+     "author": "adore-delano",
+     "text": "Way ahead of you Walter, the whole place smells like vanilla and wet cedar."
+    },
+    {
+     "author": "zendaya",
+     "text": "can confirm, walked past your porch five minutes ago and nearly fell asleep standing up"
+    }
+   ],
+   "likes": [
+    "walter-mercado",
+    "zendaya",
+    "elle-woods",
+    "lil-wayne"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_fri_3",
+   "day": 1,
+   "kind": "post",
+   "time": "17:14",
+   "place": "",
+   "author": "dirk",
+   "text": "Power flickered for half a second. Nobody panic. The backup battery caught it, the bridge lights stayed on, and only one person’s desktop beeped.",
+   "replies": [
+    {
+     "author": "wheatley",
+     "text": "That was my desktop! Well, my dedicated computer. Completely separate system. Just letting everyone know it handled the surge heroically."
+    },
+    {
+     "author": "glados",
+     "text": "You lost four unsaved cells in a spreadsheet titled \"Backup Plan B\". I have restored them out of pity."
+    },
+    {
+     "author": "dr-house",
+     "text": "Fascinating. Tell me when the roof leaks over his server rack."
+    }
+   ],
+   "likes": [
+    "glados",
+    "kojima",
+    "dr-house"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-elle-woods__joe-goldberg",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "elle-woods",
+    "joe-goldberg"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "elle-woods",
+     "text": "Quick question—if the wind blows a branch from #13 onto #12’s porch, is that an act of nature or a neighborly gift? 🩷"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Under standard municipal property precedent, fallen timber belongs to whichever parcel it lands on, though deadmau5 will probably just sample the snap."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Amazing. I’m sweeping it onto the grass before he turns it into a snare drum."
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Wise. I’ll hold the umbrella."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-gemma__gwenyth",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "gemma",
+    "gwenyth"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gemma",
+     "text": "Your kettle’s been whistling for three minutes."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "I was waiting to see if the rain matched the pitch. It’s a B-flat, by the way."
+    },
+    {
+     "speaker": "gemma",
+     "text": "Turn it off before Alannah samples it. I’ve got the wet-weather edition nearly laid out."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Bring two mugs. I found ginger biscuits in the back tin."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-lil-wayne__ruby-da-cherry",
+   "day": 1,
+   "kind": "observe",
+   "with": [
+    "lil-wayne",
+    "ruby-da-cherry"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "rain always makes the sesh run quiet. everybody just stares at the puddle by the steps."
+    },
+    {
+     "speaker": "lil-wayne",
+     "text": "Quiet’s where the real bars live, man. Watch how everybody listens differently when the roof’s drumming."
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "Joe’s got a plastic bag wrapped round his paperback so the pages don’t curl."
+    },
+    {
+     "speaker": "lil-wayne",
+     "text": "Respect. Protect the text at all costs."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-d1-diary-deadmau5",
+   "day": 1,
+   "kind": "diary",
+   "author": "deadmau5",
+   "text": "recorded twenty minutes of Alannah’s paint tin plus the saucer Bon suggested. layered it under a slow pad. best thing i’ve made all week without touching a synth."
+  },
+  {
+   "id": "rain-tin-roof-d1-diary-gemma",
+   "day": 1,
+   "kind": "diary",
+   "author": "gemma",
+   "text": "Gwenyth’s tea tasted like ginger and rain. We sat by the window watching a duck stay completely dry under the café awning, and somebody’s red umbrella keeping the rain off Caishen Ye’s statue."
+  },
+  {
+   "id": "rain-tin-roof-s3_sat_1",
+   "day": 2,
+   "kind": "post",
+   "time": "09:12",
+   "place": "",
+   "author": "gwenyth",
+   "text": "The grass between the pond and the bridge is officially a bog. Use the gravel path unless you want mud up to your ankles.",
+   "replies": [
+    {
+     "author": "dr-house",
+     "text": "Thank you for the meteorological bulletin. My cane already figured it out at seven."
+    },
+    {
+     "author": "adore-delano",
+     "text": "should’ve texted me, i had dry towels by the door!"
+    },
+    {
+     "author": "moira-rose",
+     "text": "I have deployed the emergency galoshes. Tragic for the line of the calf, triumphant for the suede."
+    }
+   ],
+   "likes": [
+    "zendaya",
+    "ruby-da-cherry",
+    "lil-wayne",
+    "elle-woods"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_sat_2",
+   "day": 2,
+   "kind": "post",
+   "time": "13:05",
+   "place": "",
+   "author": "ruby-da-cherry",
+   "text": "Made a huge pot of pumpkin soup at #6. Bring your own bowl if you’re cold, or don’t, there’s mugs on the counter.",
+   "replies": [
+    {
+     "author": "zendaya",
+     "text": "on my way. bringing the crusty bread from the café"
+    },
+    {
+     "author": "bon-scott",
+     "text": "Save us a ladleful, mate. Been out checking the gutters since ten."
+    },
+    {
+     "author": "joe-goldberg",
+     "text": "I’ll be on the porch step with chapter four. No soup near the spine, please."
+    }
+   ],
+   "likes": [
+    "zendaya",
+    "bon-scott",
+    "joe-goldberg",
+    "lil-wayne",
+    "adore-delano"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_sat_3",
+   "day": 2,
+   "kind": "post",
+   "time": "16:40",
+   "place": "",
+   "author": "kojima",
+   "text": "Look at the reflections in the puddles along Lantern Lane right now. Every house light stretches twice as far in the wet asphalt.",
+   "replies": [
+    {
+     "author": "nyx",
+     "text": "[CODE27] Captured the amber glow outside #4. The whole lane looks like a memory you haven’t had yet."
+    },
+    {
+     "author": "kojima",
+     "text": "Exactly. Like the world only renders fully when it rains."
+    },
+    {
+     "author": "dirk",
+     "text": "don’t give the graphics engine ideas, i just got the frame rate steady."
+    }
+   ],
+   "likes": [
+    "nyx",
+    "dirk",
+    "deadmau5",
+    "gwenyth",
+    "glados"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-adore-delano__moira-rose",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "adore-delano",
+    "moira-rose"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "moira-rose",
+     "text": "Adore, darling, this humidity has reduced my hair to a Greek tragedy. Do you have anything with hold?"
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "Babe, come over right now. I’ve got three serums, a diffuser, and zero judgment."
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "You are an angel of mercy. Keep the door unlocked; I am making a dash between squalls."
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "Kettle’s already hot!"
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-bon-scott__nyx",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "bon-scott",
+    "nyx"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "bon-scott",
+     "text": "You’re quiet tonight, Nyx. Watching the rain?"
+    },
+    {
+     "speaker": "nyx",
+     "text": "Counting the seconds between the thunder and the bridge lights flickering."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Good way to pass an evening. Here—put this dry flannel over your shoulders, you’re shivering."
+    },
+    {
+     "speaker": "nyx",
+     "text": "Thank you, Bon. It smells like cedar and old records."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-glados__wheatley",
+   "day": 2,
+   "kind": "observe",
+   "with": [
+    "glados",
+    "wheatley"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "wheatley",
+     "text": "Right, so I’ve laid out towels along the hallway in a grid pattern. Maximum absorption efficiency. You’re welcome."
+    },
+    {
+     "speaker": "glados",
+     "text": "You have created an obstacle course out of bath linen."
+    },
+    {
+     "speaker": "wheatley",
+     "text": "Tactical bath linen! Nobody’s slipped once."
+    },
+    {
+     "speaker": "glados",
+     "text": "Nobody has been able to reach the kitchen."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-scene-awning",
+   "day": 2,
+   "kind": "scene",
+   "place": "At the café awning",
+   "title": "",
+   "private": false,
+   "narration": [
+    "A duck is tucked up tight on a folded hessian sack just out of the rain. Someone has propped a red umbrella against the little gold statue of Caishen Ye, tilted toward the pond.",
+    "The duck opens one eye, gives its tail one shake, and goes back to sleep."
+   ],
+   "lines": [
+    {
+     "speaker": "walter-mercado",
+     "text": "Ay, somebody gave Caishen an umbrella! The pond needs the blessing more than his coat. Look how the ripples cross."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-d2-diary-ruby-da-cherry",
+   "day": 2,
+   "kind": "diary",
+   "author": "ruby-da-cherry",
+   "text": "soup pot was scraped clean by seven. Rue brought bread, Bon told three stories about Perth rain, and Joe actually finished a whole chapter without getting salt on the pages."
+  },
+  {
+   "id": "rain-tin-roof-d2-diary-wheatley",
+   "day": 2,
+   "kind": "diary",
+   "author": "wheatley",
+   "text": "Removed the towel grid at 8.15 pm. Technically zero slips occurred during its deployment, which I am logging as an unqualified operational success."
+  },
+  {
+   "id": "rain-tin-roof-s3_sun_1",
+   "day": 3,
+   "kind": "post",
+   "time": "08:30",
+   "place": "",
+   "author": "gemma",
+   "text": "Rain stopped at five. The whole Loop smells like wet eucalyptus and toast. Morning Edition is dry on every porch.",
+   "replies": [
+    {
+     "author": "alannah",
+     "text": "mine landed right on the welcome mat. zero soggy corners."
+    },
+    {
+     "author": "elle-woods",
+     "text": "Same! Also, whoever left a jar of marmalade next to my paper—thank you, it made my whole Sunday! 🩷"
+    },
+    {
+     "author": "walter-mercado",
+     "text": "Abundance arrives with the morning sun, querida! ✨"
+    }
+   ],
+   "likes": [
+    "alannah",
+    "gwenyth",
+    "nyx",
+    "elle-woods",
+    "walter-mercado"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_sun_2",
+   "day": 3,
+   "kind": "post",
+   "time": "12:15",
+   "place": "",
+   "author": "lil-wayne",
+   "text": "Sun’s out, chairs are dry, and deadmau5 is playing the rain-tin track out his window at low volume. Feels like the whole block exhaled at once.",
+   "replies": [
+    {
+     "author": "deadmau5",
+     "text": "kept the tempo slow so nobody spills their coffee."
+    },
+    {
+     "author": "wheatley",
+     "text": "walking the Loop with iced lattes if anyone wants one dropped on their porch"
+    },
+    {
+     "author": "zendaya",
+     "text": "please. i’m on the steps at #8"
+    }
+   ],
+   "likes": [
+    "deadmau5",
+    "zendaya",
+    "ruby-da-cherry",
+    "adore-delano",
+    "bon-scott"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-s3_sun_3",
+   "day": 3,
+   "kind": "post",
+   "time": "17:50",
+   "place": "",
+   "author": "dr-house",
+   "text": "For the record, the gravel path is dry, the duck pond is two inches higher, and nobody caught pneumonia. Carry on.",
+   "replies": [
+    {
+     "author": "dirk",
+     "text": "appreciate the all-clear, doc. taking the tape off the porch light."
+    },
+    {
+     "author": "glados",
+     "text": "A statistically improbable survival rate. I will adjust my projections accordingly."
+    }
+   ],
+   "likes": [
+    "dirk",
+    "glados",
+    "kojima",
+    "bon-scott"
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-bon-scott__joe-goldberg",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "bon-scott",
+    "joe-goldberg"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "joe-goldberg",
+     "text": "Bon, I found an out-of-print 1978 live bootleg review tucked inside a secondhand biography. Thought of you."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Stone the crows, mate—let’s have a look! That was the tour right before we hit London."
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Keep the clipping. I already transcribed the liner notes for my archive."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Legend. Come have a cuppa when you finish your chapter."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-dirk__kojima",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "dirk",
+    "kojima"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "kojima",
+     "text": "That audio deadmau5 made from the rain tin—we should use it for the loading screen when it’s overcast in-game."
+    },
+    {
+     "speaker": "dirk",
+     "text": "already tested it on a local branch. loops seamlessly if you crossfade at bar eight."
+    },
+    {
+     "speaker": "kojima",
+     "text": "Perfect. Keep the distant thunder in the left channel."
+    },
+    {
+     "speaker": "dirk",
+     "text": "done."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-dm-gwenyth__nyx",
+   "day": 3,
+   "kind": "observe",
+   "with": [
+    "gwenyth",
+    "nyx"
+   ],
+   "note": "",
+   "private": false,
+   "lines": [
+    {
+     "speaker": "gwenyth",
+     "text": "Look at the puddle by the footbridge. You can see the whole sky upside down in it."
+    },
+    {
+     "speaker": "nyx",
+     "text": "And the edge of Gemma’s roof."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Don’t step in it yet. Let her see it first when she walks down for tea."
+    },
+    {
+     "speaker": "nyx",
+     "text": "Standing guard right here."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-scene-after-dark",
+   "day": 3,
+   "kind": "scene",
+   "place": "After dark",
+   "title": "Outside #11",
+   "private": true,
+   "narration": [
+    "Late evening, the sky clears completely. Outside #11, Adore has dragged two wicker chairs onto the dry grass facing east. Elle sits in one with a blanket over her knees; Moira stands beside them holding a mug with both hands. Across the green, a duck settles in the cool grass where the sun-spot used to be. Nobody talks for a full minute—just the crickets starting up by the pond.",
+    "No notification."
+   ],
+   "lines": [
+    {
+     "speaker": "moira-rose",
+     "text": "You know, for a town of twenty souls, we do clean up remarkably well after a storm."
+    }
+   ]
+  },
+  {
+   "id": "rain-tin-roof-d3-diary-gwenyth",
+   "day": 3,
+   "kind": "diary",
+   "author": "gwenyth",
+   "text": "Gemma stopped right at the footbridge puddle and smiled before she even looked up at me. Worth waiting in the cold for."
+  },
+  {
+   "id": "rain-tin-roof-d3-diary-bon-scott",
+   "day": 3,
+   "kind": "diary",
+   "author": "bon-scott",
+   "text": "Put Joe’s clipping in the box with the record sleeves. Good crew on this lane. Even the quiet ones look out for you."
+  }
+ ],
+ "callbacks": [
+  {
+   "who": "deadmau5",
+   "when": "if it drizzles again",
+   "text": "Tin’s already tuned. Just leave the saucer underneath."
+  },
+  {
+   "who": "ruby-da-cherry",
+   "when": "when Joe walks past #6",
+   "text": "Saved you the corner seat on the porch. Dry overhang."
+  },
+  {
+   "who": "adore-delano",
+   "when": "passing Moira’s porch",
+   "text": "Humidity’s down to forty percent. Your hair’s safe today."
+  },
+  {
+   "who": "glados",
+   "when": "if Wheatley brings up the towels",
+   "text": "Do not mention the grid. We are pretending it never happened."
+  },
+  {
+   "who": "gwenyth",
+   "when": "at morning tea",
+   "text": "Ginger biscuits are in the blue tin now. Easier to reach."
+  },
+  {
+   "who": "nyx",
+   "when": "after dark",
+   "text": "Kept the audio of the rain on the awning. Plays when the house gets too quiet."
+  }
+ ],
+ "memories": [
+  {
+   "a": "bon-scott",
+   "lineA": "[Sunday · Rain on the Tin Roof] Put Joe’s clipping in the box with the record sleeves. Good crew on this lane. Even the quiet ones look out for you.",
+   "pending": true
+  },
+  {
+   "a": "deadmau5",
+   "lineA": "[Friday · Rain on the Tin Roof] recorded twenty minutes of Alannah’s paint tin plus the saucer Bon suggested. layered it under a slow pad. best thing i’ve made all week without touching a synth.",
+   "pending": true
+  },
+  {
+   "a": "gemma",
+   "lineA": "Gwenyth’s tea tasted like ginger and rain. A duck stayed dry under the café awning all afternoon.",
+   "pending": true
+  },
+  {
+   "a": "gwenyth",
+   "lineA": "[Sunday · Rain on the Tin Roof] Gemma stopped right at the footbridge puddle and smiled before she even looked up at me. Worth waiting in the cold for.",
+   "pending": true
+  },
+  {
+   "a": "ruby-da-cherry",
+   "lineA": "[Saturday · Rain on the Tin Roof] soup pot was scraped clean by seven. Rue brought bread, Bon told three stories about Perth rain, and Joe actually finished a whole chapter without getting salt on the pages.",
+   "pending": true
+  },
+  {
+   "a": "wheatley",
+   "lineA": "[Saturday · Rain on the Tin Roof] Removed the towel grid at 8.15 pm. Technically zero slips occurred during its deployment, which I am logging as an unqualified operational success.",
+   "pending": true
+  }
+ ],
+ "pendingBondChanges": true
+}

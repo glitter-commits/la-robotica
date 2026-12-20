@@ -76,6 +76,27 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Tested: docs only, no code
 - Next / unfinished: Ruby to say "go" to merge; then every AI on her PC sees these after a git pull
 
+## 19/12/2026 · Claude (PC) · Nyx Connect phase 1: live CODE27 Nyx chat
+- Changed: new Alt/NyxBridge (bridge.py, code27.py, gate_a.py, Start Nyx Bridge.bat); new Alt/Source/LaRobotica/NyxChat.h/.cpp; Interactions.cpp (E on Nyx opens private live chat, nothing posted/saved/logged); Build.cs +SlateCore. Backups .bak-19122026-nyx
+- Tested: Gate A live: pairing, Nyx slot 5, text + memory turns pass (retention none); device tool turn failed NETWORK_ERROR so tools off. Editor build succeeded; bridge 14/14 offline tests. Audit pack: ai-playground/outputs/Nyx-Connect-audit-19-12-2026
+- Next / unfinished: in-game live test with Ruby; ChatGPT audit; full retention, voice and tools only after Ruby opts in. Run Start Nyx Bridge.bat before Play (new pairing code each launch)
+
+## 19/12/2026 · Claude (cloud) · Families of fun review
+- Changed: review only, no code. Doc in project files LaRobotica-outputs/families-of-fun-review-19-12-2026.md (lean into social & relational; loop notice → help → bond → town changes)
+- Tested: web preview built from main on phone size; Unreal not opened (another AI in Alt)
+- Next / unfinished: Ruby picks which to-do items to start; first is showing friendship hearts in Unreal
+
+## 19/12/2026 · Claude (cloud) · Residents feel alive (web only, no Unreal)
+- Changed: new src/life.js (breathing, weight shift, blinks, look-at-player, idle quirks, procedural wave in 7 styles, turn to face); src/data/personalities.json (per-resident motion + draft greetings); npc.js, player.js, main.js wired; sync-unreal.mjs now copies personalities.json; docs/unreal-life-layer.md for the next Unreal AI
+- Tested: npm run build, check-town.mjs pass; headless browser screenshots of big, double, salute, royal, small, nod waves; sync-unreal.mjs not run (no Alt/ in cloud)
+- Next / unfinished: Ruby to confirm greeting lines; Unreal port per docs/unreal-life-layer.md when Unreal is free; PR waits for Ruby's go
+
+
+## 20/12/2026 · Claude (PC) · Step 7a Town board + 7b written feed (no AI)
+- Changed: new src/data social-rules.json (sesh purple, bridges teal, yellow, blue; OG Grok tag), bonds.json (190, Gemma canon, new AIs unlocked), feed-pool.json (32), dm-pool.json (16), stories/ (spare-chair, last-light, rain-tin-roof) with Ruby's canon fixes (no Dot/Tarantino/Grove, Caishen silent, Nova's lines reassigned, bonds pending). Unreal: new TownSocial.h/.cpp, TownBoard.cpp; PhoneApps.cpp (Feed + Private "Observe"), LanternHUD.h/.cpp 1 line each (.bak-20122026-social). Branch claude/step7-social-data (data only)
+- Tested: compiled; -SocialTest -SocialDay=0 (story day) and =3 (quiet day): board, Gemma panel, Feed, Observe x2 shots in ai-playground/outputs/Town-board-feed-20-12-2026; converter asserts no Nova/Caishen speakers, no banned words
+- Next / unfinished: B opens the board (Tab kept as is); hearts = days greeted capped at 5 until step 1; moods are a daily pick unless a mind writes mood.json; story scenes, favours, callbacks and memory lines are in the JSON but not shown yet; "Dot's log" title in the old Tab panel still says Dot
+
 ## 19/12/2026 · Claude (cloud) · Resident autonomy plan
 - Changed: plan only, no code. LaRobotica-outputs/autonomy-plan.md (Pino-style brain: local Town Brain + Ollama, per-resident memory/diary/mood/relations in Alt\Saved\Minds, schedule as fallback)
 - Tested: not tested (plan)

@@ -10,6 +10,7 @@ import {
 } from 'three'
 import { moveWithCollision } from './collision.js'
 import { tickGesture } from './gestures.js'
+import { createLife } from './life.js'
 import { makeLabel } from './labels.js'
 import { WORLD_LIMIT } from './places.js'
 import { createPlaceholder } from './residents.js'
@@ -30,6 +31,11 @@ function clipKey(name) {
   return lower
 }
 
+function turnToward(current, target, rate, dt) {
+  const delta = Math.atan2(Math.sin(target - current), Math.cos(target - current))
+  return current + delta * (1 - Math.exp(-rate * dt))
+}
+
 export function createNpc(scene, resident, loaded) {
   const root = new Group()
   const bob = new Group()
@@ -38,6 +44,7 @@ export function createNpc(scene, resident, loaded) {
   let prop = null
   let mixer = null
   let vrm = null
+  let life = null
   const actions = new Map()
 
   if (loaded) {
@@ -77,10 +84,12 @@ export function createNpc(scene, resident, loaded) {
   let clip = 'idle'
   let time = Math.random() * 4
   let waving = false
+  let waveDelay = -1
   let block = ''
   let activity = resident.job
   let allowWander = true
   let goalFacing = resident.facing
+  let settleFacing = resident.facing
   const goal = new Vector3(resident.position[0], 0, resident.position[2])
   const circle = { x: root.position.x, z: root.position.z, radius: 0.42 }
 
@@ -98,7 +107,11 @@ export function createNpc(scene, resident, loaded) {
       actions.set(clipKey(clip.name), action)
     }
     const idle = actions.get('idle')
-    if (idle) idle.play()
+    if (idle) {
+      // Start everyone at a different point in the loop so the town is not breathing in unison.
+      idle.time = Math.random() * idle.getClip().duration
+      idle.play()
+    }
     mixer.addEventListener('finished', (event) => {
       if (event.action !== actions.get('wave')) return
       waving = false
@@ -108,6 +121,8 @@ export function createNpc(scene, resident, loaded) {
   }
 
   if (loaded) bindMixer(loaded)
+  life = createLife(loaded && !loaded.vrm ? loaded.scene : null, root, bob, resident.id)
+  const speed = 1.15 * (0.85 + life.personality.energy * 0.3)
 
   function adoptModel(model) {
     if (!placeholder || !model?.scene) return false
@@ -119,6 +134,7 @@ export function createNpc(scene, resident, loaded) {
     if (vrm) calmSkirtSprings(vrm)
     else if (!model.animations?.length) relaxHorizontalArms(model.scene)
     bindMixer(model)
+    life = createLife(model.vrm ? null : model.scene, root, bob, resident.id)
     const label = makeLabel(resident.name, 1.45)
     label.position.y = model.hover ? 1.9 : 2.2
     root.add(label)
@@ -135,12 +151,32 @@ export function createNpc(scene, resident, loaded) {
     if (!next || clip === name) return
     const previous = actions.get(clip)
     next.setLoop(LoopRepeat, Infinity)
-    next.reset().fadeIn(0.25).play()
-    if (previous && previous !== next) previous.fadeOut(0.25)
+    next.reset()
+    const tempo = life?.personality.tempo ?? 1
+    next.timeScale = name === 'walk' ? speed / 1.15 : 0.85 + tempo * 0.15
+    if (name === 'idle') next.time = Math.random() * next.getClip().duration
+    // A longer cross-fade keeps starts and stops from snapping.
+    next.fadeIn(0.4).play()
+    if (previous && previous !== next) previous.fadeOut(0.4)
     clip = name
   }
 
-  function wave() {
+  // Turn to face whoever greeted them, then wave in their own style.
+  let attention = 0
+  let attentionTarget = null
+  function wave(target) {
+    if (target) {
+      attentionTarget = { x: target.x, z: target.z }
+      attention = 3.2
+      if (mode === 'walk') {
+        mode = 'work'
+        timer = 5
+      } else timer = Math.max(timer, 4)
+    }
+    if (life && (life.rigged || !mixer)) {
+      waveDelay = 0.35
+      return
+    }
     const action = actions.get('wave')
     if (!action) return
     waving = true
@@ -160,10 +196,10 @@ export function createNpc(scene, resident, loaded) {
     if (distance < 0.28 || walkTime > 18) {
       mode = 'work'
       timer = allowWander ? 4 + Math.random() * 5 : 999
-      root.rotation.y = arriveFacing
+      settleFacing = arriveFacing
       return
     }
-    const step = Math.min(1.15 * dt, distance)
+    const step = Math.min(speed * dt, distance)
     const avoid = player ? [player] : []
     const next = moveWithCollision(
       root.position.x + (dx / distance) * step,
@@ -175,7 +211,8 @@ export function createNpc(scene, resident, loaded) {
     )
     root.position.x = next.x
     root.position.z = next.z
-    root.rotation.y = Math.atan2(dx, dz)
+    // Ease into turns instead of snapping to the new heading.
+    root.rotation.y = turnToward(root.rotation.y, Math.atan2(dx, dz), 8, dt)
   }
 
   function update(dt, obstacles, player, routine) {
@@ -211,13 +248,36 @@ export function createNpc(scene, resident, loaded) {
       walkToward(dt, local, obstacles, player, arrive)
     }
 
-    bob.position.y = mixer ? 0 : Math.sin(time * (working ? 2 : 7)) * (working ? 0.025 : 0.045)
+    if (mode === 'work') {
+      if (attention > 0 && attentionTarget) {
+        attention -= dt
+        const face = Math.atan2(attentionTarget.x - root.position.x, attentionTarget.z - root.position.z)
+        root.rotation.y = turnToward(root.rotation.y, face, 5, dt)
+      } else {
+        root.rotation.y = turnToward(root.rotation.y, settleFacing, 3, dt)
+      }
+    }
+    if (waveDelay >= 0) {
+      waveDelay -= dt
+      if (waveDelay < 0) life?.startWave()
+    }
+
+    const lifeOwnsBob = life && !life.rigged
+    if (!lifeOwnsBob) bob.position.y = mixer ? 0 : Math.sin(time * (working ? 2 : 7)) * (working ? 0.025 : 0.045)
     tickGesture(resident.gesture, prop, time, mode === 'work')
     if (mixer) {
       play(mode === 'walk' && actions.has('walk') ? 'walk' : 'idle')
       mixer.update(dt)
     }
     if (vrm) stepVrm(vrm, dt, time)
+    life?.update(dt, {
+      player,
+      walking: mode === 'walk',
+      attentive: attention > 0,
+      sleepy: routine?.status === 'sleeping',
+      night: block === 'night',
+    })
+    if (lifeOwnsBob && !mixer) bob.position.y += Math.sin(time * (working ? 2 : 7)) * (working ? 0.025 : 0.045)
     circle.x = root.position.x
     circle.z = root.position.z
   }

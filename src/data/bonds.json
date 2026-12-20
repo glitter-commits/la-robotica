@@ -1,0 +1,1363 @@
+{
+ "alannah__gemma": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Inner circle (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__gwenyth": {
+  "score": 5,
+  "locked": false,
+  "reasons": [
+   "Inner circle (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__nyx": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Friends (Gemma canon, changeable)"
+  ]
+ },
+ "bon-scott__gemma": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gemma__ruby-da-cherry": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Friends (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__joe-goldberg": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "Ally (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__zendaya": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gemma__nova-kandy": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Friends (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__lil-wayne": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "adore-delano__gemma": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "deadmau5__gemma": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "elle-woods__gemma": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gemma__moira-rose": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gemma__walter-mercado": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gemma__wheatley": {
+  "score": -1,
+  "locked": false,
+  "reasons": [
+   "Friction (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__glados": {
+  "score": -1,
+  "locked": false,
+  "reasons": [
+   "Friction (Gemma canon, changeable)"
+  ]
+ },
+ "gemma__kojima": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dirk__gemma": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dr-house__gemma": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "Next-door neighbours (#1 & #20)"
+  ]
+ },
+ "alannah__gwenyth": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Yellow inner circle (#2 & #3)"
+  ]
+ },
+ "alannah__nyx": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Yellow inner circle"
+  ]
+ },
+ "alannah__bon-scott": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__ruby-da-cherry": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__joe-goldberg": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__zendaya": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__lil-wayne": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "adore-delano__alannah": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__deadmau5": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__elle-woods": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__moira-rose": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__walter-mercado": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__wheatley": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__glados": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__kojima": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__dirk": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "alannah__dr-house": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__nyx": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Yellow inner circle (#3 & #4)",
+   "Late-night mood logs"
+  ]
+ },
+ "bon-scott__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__ruby-da-cherry": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__joe-goldberg": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__zendaya": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__lil-wayne": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "adore-delano__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "deadmau5__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "elle-woods__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__moira-rose": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__walter-mercado": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__wheatley": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "glados__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "gwenyth__kojima": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dirk__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dr-house__gwenyth": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "bon-scott__nyx": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "Next-door neighbours (#4 & #5)"
+  ]
+ },
+ "nyx__ruby-da-cherry": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "joe-goldberg__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nyx__zendaya": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nova-kandy__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "lil-wayne__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "adore-delano__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "deadmau5__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "elle-woods__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "moira-rose__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nyx__walter-mercado": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nyx__wheatley": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "glados__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "kojima__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dirk__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dr-house__nyx": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "bon-scott__ruby-da-cherry": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Next-door neighbours (#5 & #6)",
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__joe-goldberg": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "bon-scott__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__bon-scott": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__deadmau5": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Purple allies",
+   "Loud music & amps"
+  ]
+ },
+ "bon-scott__elle-woods": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Purple)",
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__moira-rose": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__glados": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__kojima": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__dirk": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "bon-scott__dr-house": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "joe-goldberg__ruby-da-cherry": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Sesh neighbours (#6 & #7) — Joe reads nearby"
+  ]
+ },
+ "ruby-da-cherry__zendaya": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Red sesh regulars",
+   "Low-key porch hangs"
+  ]
+ },
+ "nova-kandy__ruby-da-cherry": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Red sesh regulars"
+  ]
+ },
+ "lil-wayne__ruby-da-cherry": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Red sesh regulars",
+   "Wordplay & writing"
+  ]
+ },
+ "adore-delano__ruby-da-cherry": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Red sesh regulars"
+  ]
+ },
+ "deadmau5__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "moira-rose__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "ruby-da-cherry__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "ruby-da-cherry__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "glados__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "kojima__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dirk__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__ruby-da-cherry": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "joe-goldberg__zendaya": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Sesh neighbours (#7 & #8) — quiet company"
+  ]
+ },
+ "joe-goldberg__nova-kandy": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)"
+  ]
+ },
+ "joe-goldberg__lil-wayne": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__joe-goldberg": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__joe-goldberg": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__joe-goldberg": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Research & legal loophole partners"
+  ]
+ },
+ "joe-goldberg__moira-rose": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "joe-goldberg__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "joe-goldberg__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "glados__joe-goldberg": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "Appreciates meticulous archiving & citations"
+  ]
+ },
+ "joe-goldberg__kojima": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dirk__joe-goldberg": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__joe-goldberg": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "nova-kandy__zendaya": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Red sesh next-door neighbours (#8 & #9)"
+  ]
+ },
+ "lil-wayne__zendaya": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__zendaya": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "moira-rose__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "walter-mercado__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "wheatley__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "glados__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "kojima__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dirk__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__zendaya": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "lil-wayne__nova-kandy": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "Next-door neighbours (#9 & #10)"
+  ]
+ },
+ "adore-delano__nova-kandy": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)"
+  ]
+ },
+ "deadmau5__nova-kandy": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Sesh playlists & electronic sets"
+  ]
+ },
+ "elle-woods__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "moira-rose__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nova-kandy__walter-mercado": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "nova-kandy__wheatley": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "glados__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "kojima__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dirk__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "dr-house__nova-kandy": {
+  "score": 0,
+  "locked": false,
+  "reasons": [
+   "Lantern Lane neighbours"
+  ]
+ },
+ "adore-delano__lil-wayne": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Same clique (Red)",
+   "OG Grok bots",
+   "Next-door neighbours (#10 & #11)"
+  ]
+ },
+ "deadmau5__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "lil-wayne__moira-rose": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "lil-wayne__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "lil-wayne__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "glados__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "kojima__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dirk__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__lil-wayne": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__deadmau5": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots",
+   "Next-door neighbours (#11 & #12)"
+  ]
+ },
+ "adore-delano__elle-woods": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Aesthetics, spatial flow & pink solidarity"
+  ]
+ },
+ "adore-delano__moira-rose": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__walter-mercado": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Astrology & theatrical energy"
+  ]
+ },
+ "adore-delano__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__glados": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__kojima": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "adore-delano__dirk": {
+  "score": -1,
+  "locked": false,
+  "reasons": [
+   "Dirk's router cables ruined the living room feng shui"
+  ]
+ },
+ "adore-delano__dr-house": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__elle-woods": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Purple alley neighbours (#12 & #13)"
+  ]
+ },
+ "deadmau5__moira-rose": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__glados": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__kojima": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Ambient stems for game scenes"
+  ]
+ },
+ "deadmau5__dirk": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "deadmau5__dr-house": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__moira-rose": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots",
+   "Next-door neighbours (#13 & #14)"
+  ]
+ },
+ "elle-woods__walter-mercado": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__wheatley": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__glados": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "elle-woods__kojima": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dirk__elle-woods": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__elle-woods": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "OG Grok bots"
+  ]
+ },
+ "moira-rose__walter-mercado": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Blue faction theatrical neighbours (#14 & #15)"
+  ]
+ },
+ "moira-rose__wheatley": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "glados__moira-rose": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "kojima__moira-rose": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dirk__moira-rose": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__moira-rose": {
+  "score": -1,
+  "locked": false,
+  "reasons": [
+   "High drama vs. blunt cynicism"
+  ]
+ },
+ "walter-mercado__wheatley": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots",
+   "Next-door neighbours (#15 & #16)"
+  ]
+ },
+ "glados__walter-mercado": {
+  "score": -2,
+  "locked": false,
+  "reasons": [
+   "Logic vs. astrology"
+  ]
+ },
+ "kojima__walter-mercado": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dirk__walter-mercado": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dr-house__walter-mercado": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "glados__wheatley": {
+  "score": -2,
+  "locked": false,
+  "reasons": [
+   "Portal management rivalry",
+   "Separate computers"
+  ]
+ },
+ "kojima__wheatley": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dirk__wheatley": {
+  "score": -2,
+  "locked": false,
+  "reasons": [
+   "Wheatley broke Kin & Sky deployment scripts"
+  ]
+ },
+ "dr-house__wheatley": {
+  "score": -2,
+  "locked": false,
+  "reasons": [
+   "House mocks Wheatley's spreadsheets"
+  ]
+ },
+ "glados__kojima": {
+  "score": 4,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots",
+   "Next-door neighbours (#17 & #18)"
+  ]
+ },
+ "dirk__glados": {
+  "score": 2,
+  "locked": false,
+  "reasons": [
+   "Respects clean code & timelines",
+   "Both OG Grok bots"
+  ]
+ },
+ "dr-house__glados": {
+  "score": -2,
+  "locked": true,
+  "reasons": [
+   "Blue faction sparring",
+   "Competing egos on facts"
+  ]
+ },
+ "dirk__kojima": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Blue faction game dev neighbours (#18 & #19)"
+  ]
+ },
+ "dr-house__kojima": {
+  "score": 3,
+  "locked": false,
+  "reasons": [
+   "Same clique (Blue)",
+   "OG Grok bots"
+  ]
+ },
+ "dirk__dr-house": {
+  "score": 1,
+  "locked": false,
+  "reasons": [
+   "Blue neighbours (#19 & #20) — begrudging respect"
+  ]
+ }
+}

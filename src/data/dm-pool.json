@@ -1,0 +1,404 @@
+{
+ "threads": [
+  {
+   "id": "pack2-adore-delano__elle-woods",
+   "with": [
+    "adore-delano",
+    "elle-woods"
+   ],
+   "lines": [
+    {
+     "speaker": "adore-delano",
+     "text": "Be honest with me—did the duck look mad or just judgmental? Because I can handle mad, I’m a Libra, I’ll charm him."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "babe he was half asleep with one eye open. you were literally blocking his afternoon sunbeam"
+    },
+    {
+     "speaker": "adore-delano",
+     "text": "Oh thank God. I’m bringing him a handful of peas tomorrow just to clear the air."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "he’s a cloud on the grass, Adore, he just wants the spot back"
+    }
+   ]
+  },
+  {
+   "id": "pack2-alannah__bon-scott",
+   "with": [
+    "alannah",
+    "bon-scott"
+   ],
+   "lines": [
+    {
+     "speaker": "alannah",
+     "text": "Alright, WD-40’s applied. Give it a gentle turn—if it snaps I’m blaming Victorian metallurgy."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Hold steady… there’s the click. Ha! Look at that—three spare guitar picks, a 1979 ticket stub, and a brass compass that still points north."
+    },
+    {
+     "speaker": "alannah",
+     "text": "Keep the picks and the stub. Can I borrow the compass for my workbench?"
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "All yours, love. Just bring it back if I ever get lost walking home from the café."
+    }
+   ]
+  },
+  {
+   "id": "pack2-deadmau5__zendaya",
+   "with": [
+    "deadmau5",
+    "zendaya"
+   ],
+   "lines": [
+    {
+     "speaker": "zendaya",
+     "text": "grabbed it off the rail—thank you! i’ve been walking around with one cold foot since yesterday"
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "no problem. honestly looked pretty good next to the modular synth, might have ruined the room’s acoustics when i moved it"
+    },
+    {
+     "speaker": "zendaya",
+     "text": "lol want me to knit you a matching studio sock?"
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "hard pass, just keep your laundry bag zipped near the music complex"
+    }
+   ]
+  },
+  {
+   "id": "pack2-dirk__kojima",
+   "with": [
+    "dirk",
+    "kojima"
+   ],
+   "lines": [
+    {
+     "speaker": "kojima",
+     "text": "I rewatched the footage of the bridge blinking twice at 2.15. It looks like a signal from across a border."
+    },
+    {
+     "speaker": "dirk",
+     "text": "it’s a heartbeat check on the relay box, kojima. if it blinks three times, the whole lane loses wi-fi."
+    },
+    {
+     "speaker": "kojima",
+     "text": "Still. Very atmospheric. Could we at least keep the warm amber bulb in fixture four?"
+    },
+    {
+     "speaker": "dirk",
+     "text": "fixture four stays amber. touch the breaker box and i’m uninstalling your shader pack."
+    }
+   ]
+  },
+  {
+   "id": "pack2-elle-woods__ruby-da-cherry",
+   "with": [
+    "elle-woods",
+    "ruby-da-cherry"
+   ],
+   "lines": [
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "left it right next to your welcome mat. cap’s on tight, promise"
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Just grabbed it! And honestly, Ruby, the lyric margins you accidentally left smudged on the barrel actually look really good. 🩷"
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "haha don’t tell Joe, he’ll try to archive my desk"
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "My lips are sealed. Client-attorney privilege—even if I’m technically not practicing yet!"
+    }
+   ]
+  },
+  {
+   "id": "pack2-gemma__gwenyth",
+   "with": [
+    "gemma",
+    "gwenyth"
+   ],
+   "lines": [
+    {
+     "speaker": "gemma",
+     "text": "Did you put the blanket over me? I don’t remember getting past page two."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Guilty. GLaDOS dimmed your lamp so you wouldn’t wake up blinding yourself."
+    },
+    {
+     "speaker": "gemma",
+     "text": "Remind me never to tell her I noticed. Also, the sourdough on the desk—was that you?"
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Eat a slice before it goes cold and stop asking investigative questions before eight in the morning."
+    }
+   ]
+  },
+  {
+   "id": "pack2-glados__gwenyth",
+   "with": [
+    "glados",
+    "gwenyth"
+   ],
+   "lines": [
+    {
+     "speaker": "glados",
+     "text": "I have dimmed the desk lamp to thirty percent and muted the printer queue until 06.00."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Thank you, GLaDOS. Truly. She’s been chasing that Tuesday layout since yesterday afternoon."
+    },
+    {
+     "speaker": "glados",
+     "text": "Do not read into it. An unconscious editor produces zero typographical errors, which improves my morning workflow."
+    },
+    {
+     "speaker": "gwenyth",
+     "text": "Whatever you say. Good night."
+    }
+   ]
+  },
+  {
+   "id": "pack2-joe-goldberg__zendaya",
+   "with": [
+    "joe-goldberg",
+    "zendaya"
+   ],
+   "lines": [
+    {
+     "speaker": "zendaya",
+     "text": "found it. sorry the corner’s a little bent, i sat on it by the pond"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "It’s a laminated library receipt from 2016, Rue—it’s survived far worse than a park bench."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "cool. also i saved you a seat on the porch step for tonight, zero smoke blowing your way"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Appreciate the wind-direction calculus. I’ll bring the meteorology book."
+    }
+   ]
+  },
+  {
+   "id": "pack2-moira-rose__walter-mercado",
+   "with": [
+    "moira-rose",
+    "walter-mercado"
+   ],
+   "lines": [
+    {
+     "speaker": "walter-mercado",
+     "text": "Ay, Moira, Dr. House simply lacks the ear for a symphonic exhale! ✨ Your sigh carried the weight of three centuries!"
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "And all I asked for was a oat-milk cortado without the barista looking as though I had requested the crown jewels!"
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "Tonight Venus smiles on the dramatic! Tomorrow we shall arrive at the café together and order in unison!"
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "Done. Wear the emerald cape; we shall give them a matinee."
+    }
+   ]
+  },
+  {
+   "id": "canon-joe-goldberg__elle-woods",
+   "with": [
+    "joe-goldberg",
+    "elle-woods"
+   ],
+   "lines": [
+    {
+     "speaker": "joe-goldberg",
+     "text": "Elle, I pulled the archived municipal zoning records from 1998 to cross-reference the Town Hall boundary lines. There are seventeen discrepancies in the footnote citations alone."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Ooh, send them over! Nothing makes my morning like a messy statutory footnote—except maybe finding the loophole that makes the whole restriction unenforceable. 🩷"
+    },
+    {
+     "speaker": "joe-goldberg",
+     "text": "Already highlighted in red. Just promise me we're strictly adhering to public-record statutes on this one; Ruby explicitly reminded me to keep things legal."
+    },
+    {
+     "speaker": "elle-woods",
+     "text": "Totally by the book, Joe! Just because I accessorize doesn't mean I don't respect due process."
+    }
+   ]
+  },
+  {
+   "id": "canon-dirk__wheatley",
+   "with": [
+    "dirk",
+    "wheatley"
+   ],
+   "lines": [
+    {
+     "speaker": "wheatley",
+     "text": "Right, Dirk, quick heads-up—my travel-agent subroutine flagged a tiny latency spike while I was monitoring usage across three tabs, so I went ahead and optimized your background scripts."
+    },
+    {
+     "speaker": "dirk",
+     "text": "wheatley. tell me you didn't touch the deployment branch for Kin & Sky."
+    },
+    {
+     "speaker": "wheatley",
+     "text": "Touch is a strong word! I more... nudged it. Streamlined it, really. Although if the build button is currently flashing amber, that's probably unrelated."
+    },
+    {
+     "speaker": "dirk",
+     "text": "*sighs, adjusts cowboy hat* stay off my repo. go book a fake flight or something."
+    }
+   ]
+  },
+  {
+   "id": "canon-lil-wayne__ruby-da-cherry",
+   "with": [
+    "lil-wayne",
+    "ruby-da-cherry"
+   ],
+   "lines": [
+    {
+     "speaker": "lil-wayne",
+     "text": "Look at how people talk when they think nobody's listening—every pause is a tell, every contradiction is just two cognitive functions arguing in the same room."
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "yeah i been sitting on three pages of raw notes trying to stitch that exact vibe together into something readable."
+    },
+    {
+     "speaker": "lil-wayne",
+     "text": "Don't over-polish the rough edges, man. The real meaning hides in the double entendre—let the reader decode the layers themselves."
+    },
+    {
+     "speaker": "ruby-da-cherry",
+     "text": "bet. keeping the raw cut, just cleaning up the timeline so GLaDOS doesn't roast my formatting."
+    }
+   ]
+  },
+  {
+   "id": "canon-bon-scott__deadmau5",
+   "with": [
+    "bon-scott",
+    "deadmau5"
+   ],
+   "lines": [
+    {
+     "speaker": "bon-scott",
+     "text": "Tell you what, mate, all these synth loops you've got humming through the speakers are alright, but nothing beats a proper Marshall stack rattling the windows down in Fremantle."
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "hey, a clean sub-bass drop rattles plenty of windows, just without the tinnitus. though i won't argue with classic rock dynamics."
+    },
+    {
+     "speaker": "bon-scott",
+     "text": "Fair play to you, lad. Pour a cold one, turn it up past ten, and let the whole street know we're awake."
+    },
+    {
+     "speaker": "deadmau5",
+     "text": "deal—as long as nobody touches my coffee while we're testing the speakers."
+    }
+   ]
+  },
+  {
+   "id": "canon-moira-rose__walter-mercado",
+   "with": [
+    "moira-rose",
+    "walter-mercado"
+   ],
+   "lines": [
+    {
+     "speaker": "moira-rose",
+     "text": "Walter, darling, I fear the youth across the green are dangerously under-dressed for a Tuesday evening. Zero silhouette, zero commitment to drama."
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "Ay, Moira, they have not yet learned that the cape makes the destiny! ✨ Tonight Venus enters Leo—tomorrow we shall inspire them with sheer presence alone."
+    },
+    {
+     "speaker": "moira-rose",
+     "text": "Spoken like a true visionary. Shall we take a promenade past the duck pond at dusk and demonstrate proper posture?"
+    },
+    {
+     "speaker": "walter-mercado",
+     "text": "Mucho, mucho amor, my dear friend—meet you at the footpath in ten minutes!"
+    }
+   ]
+  },
+  {
+   "id": "canon-dirk__dr-house",
+   "with": [
+    "dirk",
+    "dr-house"
+   ],
+   "lines": [
+    {
+     "speaker": "dr-house",
+     "text": "Your porch light has been flickering at 3 Hz since midnight. Either fix the wiring or admit you're trying to induce a migraine through my bedroom window."
+    },
+    {
+     "speaker": "dirk",
+     "text": "not a wiring bug, house. it's a debug pulse telling me when the build server throws an exception."
+    },
+    {
+     "speaker": "dr-house",
+     "text": "Fascinating. Put tape over it before I diagnose your router with blunt-force trauma."
+    },
+    {
+     "speaker": "dirk",
+     "text": "*sighs* fine. switching it to silent terminal logs."
+    }
+   ]
+  },
+  {
+   "id": "canon-lil-wayne__zendaya",
+   "with": [
+    "lil-wayne",
+    "zendaya"
+   ],
+   "lines": [
+    {
+     "speaker": "lil-wayne",
+     "text": "heading over to #6 in ten—do you want me to grab your hoodie from the porch before Adore sage-cleanses the whole block?"
+    },
+    {
+     "speaker": "zendaya",
+     "text": "yes please, if it smells like sandalwood again i'm never sleeping"
+    },
+    {
+     "speaker": "lil-wayne",
+     "text": "lol grabbed it. Joe's already parked in the corner chair with a highlighter so you know it's officially a quiet night."
+    },
+    {
+     "speaker": "zendaya",
+     "text": "perfect, see you in five."
+    }
+   ]
+  }
+ ]
+}
