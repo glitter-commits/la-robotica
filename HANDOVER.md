@@ -155,3 +155,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: town-schedule.json: Gemma + Alannah fallback days (from repo canon), Gwenyth's mornings at her Loop house, Nyx visits her there ("place": "home:gwenyth"), Nova's morning is a round of every resident's morning post ("place": "round:morning"). New src/data/autonomy.json (first generation: Nyx, Rue/zendaya). schedule.js reads "place"; homes.js/residents.js JSON imports Node-safe. Menu + checks updated
 - Tested: check:data, check-town, build pass; routinesFor run in Node (Nyx beside Gwenyth's door at 9 am). sync-unreal not run (no Alt/ in cloud)
 - Next / unfinished: on Ruby's PC run node scripts/sync-unreal.mjs (schedule changed) and copy place-menu.json + autonomy.json to Alt/Content/Data; Rue's brain not chosen yet
+
+## 20/12/2026 · Claude (cloud) · Faster web load: slimmer models, split JS, decor after residents
+- Changed: new scripts/vite-slim-models.mjs (build-only: dist GLBs get meshopt + WebP q90, same texture size; models/ files untouched for Unreal); vite.config.js (plugin + three.js own chunk); residents.js/garden.js meshopt decoder, three-vrm lazy, nyx.vrm (22 MB, unused while nyx.glb exists) no longer shipped; main.js decor loads after residents. devDeps: gltf-transform, meshoptimizer, sharp
+- Tested: build, check-town, check:data pass; headless Pixel 7 on 9 Mbps: download 31→24 MB, all residents in ~55→40 s, dist 63→31 MB, main JS 989→192 KB (+654 KB three chunk); before/after screenshots match; no page errors
+- Next / unfinished: PR waits for Ruby's go; if Cloudflare's build can't load sharp it falls back to meshopt only (warning in log)

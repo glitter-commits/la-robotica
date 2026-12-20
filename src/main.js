@@ -306,13 +306,6 @@ async function loadBodies() {
 
   // Adore's CozyHarvest garden loads after Nova and alongside the residents.
   void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
-  // Ruby's Sketchfab set pieces (star dome, crystals, well, cottage and more) load the same way.
-  void dressTown(scene, town.obstacles)
-    .then((dressed) => {
-      decor = dressed
-    })
-    .catch((error) => console.warn('Could not dress the town', error))
-
   // Nearest neighbours first, three downloads at a time, so the people around Nova
   // swap from stand-ins to their real bodies within a few seconds.
   const queue = npcs.slice().sort((a, b) =>
@@ -321,6 +314,15 @@ async function loadBodies() {
   await Promise.all([0, 1, 2].map(async () => {
     while (queue.length) await loadResident(queue.shift())
   }))
+
+  // Ruby's Sketchfab set pieces (star dome, crystals, well, cottage and more, about 16 MB) load
+  // once the residents are in. Started together, they took most of a phone's bandwidth and
+  // held the neighbours back as stand-ins for longer.
+  void dressTown(scene, town.obstacles)
+    .then((dressed) => {
+      decor = dressed
+    })
+    .catch((error) => console.warn('Could not dress the town', error))
 
   async function loadResident(npc) {
     await yieldFrame()

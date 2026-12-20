@@ -1,6 +1,6 @@
 import { Box3, CapsuleGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { createGestureProp } from './gestures.js'
 import { makeLabel } from './labels.js'
 import { buildings, plazaSpot } from './places.js'
@@ -13,14 +13,30 @@ const modelUrls = import.meta.glob(['../models/residents/*.glb', '!../models/res
   eager: true,
 })
 
-const vrmUrls = import.meta.glob('../models/residents/*.vrm', {
+// A .vrm only loads when that resident has no .glb, so nyx.vrm (22 MB) stays on disk but is not
+// shipped while nyx.glb exists. Remove it from this list if nyx.glb ever goes.
+const vrmUrls = import.meta.glob(['../models/residents/*.vrm', '!../models/residents/nyx.vrm'], {
   import: 'default',
   query: '?url',
   eager: true,
 })
 
 const loader = new GLTFLoader()
-loader.register((parser) => new VRMLoaderPlugin(parser))
+// The build slims resident GLBs with meshopt + WebP (scripts/vite-slim-models.mjs).
+loader.setMeshoptDecoder(MeshoptDecoder)
+
+// three-vrm is only fetched if a resident really needs a VRM body.
+let vrmTools = null
+async function vrmLoader() {
+  if (!vrmTools) {
+    vrmTools = import('@pixiv/three-vrm').then(({ VRMLoaderPlugin, VRMUtils }) => {
+      const vrmGltfLoader = new GLTFLoader()
+      vrmGltfLoader.register((parser) => new VRMLoaderPlugin(parser))
+      return { loader: vrmGltfLoader, VRMUtils }
+    })
+  }
+  return vrmTools
+}
 
 // Bodies live in models/residents/ and ship as Vite asset URLs beside the bundle.
 // public/models/residents/ is not served. A wrong path on Pages returns the HTML
@@ -50,11 +66,11 @@ async function readModelBuffer(url) {
   }
 }
 
-function parseModel(buffer, url) {
+function parseModel(buffer, url, using = loader) {
   const base = resolveAssetUrl(url)
   const resourcePath = base.slice(0, base.lastIndexOf('/') + 1)
   return new Promise((resolve, reject) => {
-    loader.parse(buffer, resourcePath, resolve, reject)
+    using.parse(buffer, resourcePath, resolve, reject)
   })
 }
 
@@ -165,7 +181,8 @@ async function loadGlb(url, hover = false) {
 }
 
 async function loadVrm(url) {
-  const gltf = await parseModel(await readModelBuffer(url), url)
+  const { loader: vrmGltfLoader, VRMUtils } = await vrmLoader()
+  const gltf = await parseModel(await readModelBuffer(url), url, vrmGltfLoader)
   const vrm = gltf.userData.vrm
   if (!vrm) return null
   VRMUtils.rotateVRM0(vrm)
