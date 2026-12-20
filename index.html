@@ -47,9 +47,18 @@
         <button type="button" id="homes-copy">Copy for Unreal</button>
       </div>
     </section>
+    <button type="button" id="feed-toggle" class="homes-toggle feed-toggle" aria-controls="feed-panel" aria-expanded="false">Feed</button>
+    <section id="feed-panel" class="card homes-panel feed-panel" hidden aria-label="TownLink Feed">
+      <header class="homes-head">
+        <p class="eyebrow">TownLink Feed</p>
+        <button type="button" id="feed-close" class="homes-close" aria-label="Close">×</button>
+      </header>
+      <ol id="feed-list" class="feed-list"></ol>
+    </section>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close · H for homes · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close · tap someone to hear them · H for homes · F for feed · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys">This is a simple preview. The full game is the Unreal build.</p>
     </footer>
     <div class="touch" id="touch">
       <div class="stick" id="stick" role="application" aria-label="Move Nova Kandy">

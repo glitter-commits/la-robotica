@@ -560,3 +560,52 @@ h1 {
     max-height: 55vh;
   }
 }
+
+/* House style tag in the Homes card (villa pack, drawn in Unreal). */
+.homes-list .style {
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 3px;
+  color: #150c1f;
+  font-size: 0.7rem;
+}
+
+/* Read-only TownLink Feed. */
+.feed-toggle {
+  right: calc(96px + env(safe-area-inset-right, 0px));
+}
+
+.feed-panel {
+  width: min(360px, calc(100vw - 32px));
+}
+
+.feed-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-list li {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(236, 196, 114, 0.25);
+}
+
+.feed-list p {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+}
+
+.feed-list strong {
+  color: #ecc472;
+}
+
+.feed-list .feed-reply {
+  padding-left: 12px;
+  opacity: 0.85;
+}
+
+.feed-panel[hidden] {
+  display: none;
+}

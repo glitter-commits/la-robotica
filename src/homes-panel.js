@@ -27,9 +27,18 @@ export function createHomesPanel({ toggle, panel, onNote }) {
         button.type = 'button'
         button.dataset.house = home.house
         button.className = home.house === picked ? 'picked' : ''
-        button.innerHTML = `<span class="num"></span><span class="who"></span>`
+        button.innerHTML = `<span class="num"></span><span class="who"></span><span class="style"></span>`
         button.querySelector('.num').textContent = home.house
         button.querySelector('.who').textContent = home.name
+        // House style from lantern-lane.json (drawn in Unreal): show it as a small tinted tag.
+        const style = button.querySelector('.style')
+        if (home.style) {
+          style.textContent = home.style
+          style.style.background = home.tint ?? 'transparent'
+          style.title = `${home.style} house${home.mirror ? ', mirrored' : ''}`
+        } else {
+          style.remove()
+        }
         item.append(button)
         return item
       }),

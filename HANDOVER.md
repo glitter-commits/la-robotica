@@ -101,3 +101,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: plan only, no code. LaRobotica-outputs/autonomy-plan.md (Pino-style brain: local Town Brain + Ollama, per-resident memory/diary/mood/relations in Alt\Saved\Minds, schedule as fallback)
 - Tested: not tested (plan)
 - Next / unfinished: Ruby to approve milestone 1 "Nyx runs her own day" via CODE27 bridge
+
+## 20/12/2026 · Claude (cloud) · Web preview cheap fixes
+- Changed: new src/feed-panel.js (read-only TownLink Feed, F key) + index.html/style.css; tap a resident to hear a line (src/main.js); house style tags in the Homes card (src/homes-panel.js); footer says the full game is the Unreal build
+- Tested: npm run build, check-town.mjs pass; headless browser: 32 feed posts, 4 style tags, tap on Dirk showed his line, no page errors
+- Next / unfinished: web still doesn't draw the 20 Loop houses (so no tinting) or interiors; PR waits for Ruby's "merge"

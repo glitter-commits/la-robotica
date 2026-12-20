@@ -7,6 +7,7 @@ import {
   RingGeometry,
   Scene,
   SRGBColorSpace,
+  Vector3,
   WebGLRenderer,
 } from 'three'
 import { createCycle } from './cycle.js'
@@ -14,6 +15,7 @@ import { dressTown } from './decor.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
+import { createFeedPanel } from './feed-panel.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createMinimap } from './minimap.js'
@@ -47,6 +49,12 @@ createHomesPanel({
   toggle: document.querySelector('#homes-toggle'),
   panel: document.querySelector('#homes-panel'),
   onNote: showNote,
+})
+
+createFeedPanel({
+  toggle: document.querySelector('#feed-toggle'),
+  panel: document.querySelector('#feed-panel'),
+  residents,
 })
 
 function webglAvailable() {
@@ -196,6 +204,36 @@ function showSpeech(npc) {
   speechTimer = 6.5
   npc.wave({ x: player.group.position.x, z: player.group.position.z })
 }
+
+// Tap (or click) a resident to hear one of their lines, from any distance.
+const TAP_SLOP = 8
+const TAP_RADIUS = 48
+const tapPoint = new Vector3()
+let tapStart = null
+renderer.domElement.addEventListener('pointerdown', (event) => {
+  tapStart = { x: event.clientX, y: event.clientY, t: performance.now() }
+})
+renderer.domElement.addEventListener('pointerup', (event) => {
+  const start = tapStart
+  tapStart = null
+  if (!start || performance.now() - start.t > 400) return
+  if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_SLOP) return
+  const rect = renderer.domElement.getBoundingClientRect()
+  let best = null
+  let bestDistance = TAP_RADIUS
+  for (const npc of npcs) {
+    tapPoint.set(npc.x, 1, npc.z).project(camera)
+    if (tapPoint.z > 1) continue
+    const sx = rect.left + ((tapPoint.x + 1) / 2) * rect.width
+    const sy = rect.top + ((1 - tapPoint.y) / 2) * rect.height
+    const distance = Math.hypot(sx - event.clientX, sy - event.clientY)
+    if (distance < bestDistance) {
+      best = npc
+      bestDistance = distance
+    }
+  }
+  if (best) showSpeech(best)
+})
 
 function yieldFrame() {
   return new Promise((resolve) => {
