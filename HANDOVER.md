@@ -110,3 +110,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: plan only, no code. Project files LaRobotica-outputs/interiors-plan-19-12-2026.md (19 homes + 11 workplaces still need interiors; use Neon Moon, 80s stage, hand-painted shop; leave Sims/MiSide/Disney/Cobalt Loft)
 - Tested: GLB headers read for licence, size and tris; Unreal not opened
 - Next / unfinished: Ruby answers crystal/forest-zip origin and picks first rooms; repo interiors.json lacks Alt's clinic + alchemy entries
+
+## 20/12/2026 · Claude (cloud) · Glass HUD, Homes inspect, living Feed, loading bar (web only)
+- Changed: new src/hud/ (hud.css, toast, camera-glide, loading, avatar, icons, motion, index); rewrote src/homes-panel.js + src/feed-panel.js; index.html (loader, dock, focus chip); small hooks in src/main.js (world hooks, glide.apply after follow cam, 'larobotica:load-progress' events, feed.tick). exportHomes()/Copy for Unreal JSON unchanged
+- Tested: npm run build, check-town.mjs pass; headless Chromium desktop + phone: H/F keys, house tap glides camera, walking releases it, feed post drops + badge, post tap focuses author, Run/Wave visible, no page errors
+- Next / unfinished: web still has no Loop houses, so "inspect home" glides to the resident; sibling motion PR also sends load-progress (drop one reportLoad on merge); PR waits for Ruby's go
