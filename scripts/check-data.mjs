@@ -12,6 +12,7 @@ const layout = read('town-layout')
 const lane = read('lantern-lane')
 const interiors = read('interiors')
 const schedule = read('town-schedule')
+const autonomy = read('autonomy')
 
 const failures = []
 const notes = []
@@ -63,12 +64,26 @@ for (const entry of schedule.residents) {
     for (const other of slot.visiting ?? []) {
       expect(residentIds.has(residentId(other)), `${id} ${block} visits "${other}", who is not in lantern-lane.json`)
     }
-    const key = placeKey(slot.location)
-    expect(key !== 'plaza' || /plaza|fountain/i.test(slot.location), `${id} ${block} location "${slot.location}" does not match any place`)
+    if (slot.place !== undefined) {
+      const place = String(slot.place)
+      const ok = place.startsWith('home:') ? residentIds.has(place.slice(5))
+        : place.startsWith('round:') ? BLOCKS.includes(place.slice(6))
+        : buildingIds.has(place)
+      expect(ok, `${id} ${block} place "${place}" should be a building id, home:<resident id> or round:<block>`)
+    } else {
+      const key = placeKey(slot.location)
+      expect(key !== 'plaza' || /plaza|fountain/i.test(slot.location), `${id} ${block} location "${slot.location}" does not match any place`)
+    }
   }
 }
 for (const home of lane.homes) {
   if (!scheduled.has(home.id)) notes.push(`${home.name} (${home.id}) has no daily schedule yet, so they only have their home on the place menu`)
+}
+
+// Autonomy: first-generation residents are real residents with a note each.
+for (const id of autonomy.firstGeneration.residents) {
+  expect(residentIds.has(id), `autonomy.json first-generation resident "${id}" is not in lantern-lane.json`)
+  expect(Boolean(autonomy.firstGeneration.notes?.[id]), `autonomy.json has no note for first-generation resident "${id}"`)
 }
 
 // The place menu must match the files it is built from.

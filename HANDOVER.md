@@ -150,3 +150,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: merged main into the PR 32 branch (HANDOVER.md entries kept in order); check-data.mjs house-rule scan now reads only src/data/*.json, since main added the stories/ folder; regenerated place-menu.json (repair shop, observatory and other rooms now have interiors)
 - Tested: npm run check:data, node scripts/check-town.mjs, npm run build pass. Not tested in Unreal
 - Next / unfinished: Ruby's go to merge; three canon questions (Gemma/Alannah routines, Gwenyth's home, Nova's main street)
+
+## 20/12/2026 · Claude (cloud) · Ruby's canon answers + Rue joins Nyx as first-gen autonomy
+- Changed: town-schedule.json: Gemma + Alannah fallback days (from repo canon), Gwenyth's mornings at her Loop house, Nyx visits her there ("place": "home:gwenyth"), Nova's morning is a round of every resident's morning post ("place": "round:morning"). New src/data/autonomy.json (first generation: Nyx, Rue/zendaya). schedule.js reads "place"; homes.js/residents.js JSON imports Node-safe. Menu + checks updated
+- Tested: check:data, check-town, build pass; routinesFor run in Node (Nyx beside Gwenyth's door at 9 am). sync-unreal not run (no Alt/ in cloud)
+- Next / unfinished: on Ruby's PC run node scripts/sync-unreal.mjs (schedule changed) and copy place-menu.json + autonomy.json to Alt/Content/Data; Rue's brain not chosen yet

@@ -55,7 +55,22 @@ export function placeKey(location) {
   return 'plaza'
 }
 
+// A schedule slot can name its place id directly ("place": "home:gwenyth" for a visit to
+// someone else's house); otherwise the free-text location is matched by placeKey.
+export function slotPlace(entry) {
+  if (typeof entry.place === 'string' && (entry.place.startsWith('home:') || byId[entry.place])) return entry.place
+  return placeKey(entry.location)
+}
+
 function spotFor(key, id, lateral) {
+  if (key.startsWith('home:')) {
+    // Visiting someone else's house: stand beside their door, not on it.
+    const host = key.slice(5)
+    const door = spotFor('home', host, lateral)
+    if (host === id) return door
+    const side = 1.2 + Math.max(0, lateral)
+    return { x: door.x + Math.cos(door.facing) * side, z: door.z - Math.sin(door.facing) * side, facing: door.facing }
+  }
   if (key === 'home') {
     // Home is their house on Lantern Loop (from lantern-lane.json plus any moves made in Homes).
     const house = houseOf(id)
@@ -125,7 +140,7 @@ export function routinesFor(block, hour) {
         ? { location: resident.schedule.night.location, activity: 'Walking home to Lantern Loop', status: 'idle' }
         : { location: resident.schedule.night.location, activity: 'Still asleep at home', status: 'sleeping' }
     }
-    const key = chilling ? townLayout.chillSpot.building : placeKey(entry.location)
+    const key = chilling ? townLayout.chillSpot.building : slotPlace(entry)
     const slotKey = key === 'home' ? `home:${id}` : key
     const slot = counts[slotKey] ?? 0
     counts[slotKey] = slot + 1

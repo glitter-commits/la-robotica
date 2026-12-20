@@ -4,7 +4,7 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
 import { createGestureProp } from './gestures.js'
 import { makeLabel } from './labels.js'
 import { buildings, plazaSpot } from './places.js'
-import lanternLane from './data/lantern-lane.json'
+import lanternLane from './data/lantern-lane.json' with { type: 'json' }
 
 // caishen-ye.glb stays on disk. He is no longer a resident, so the town does not load that file.
 const modelUrls = import.meta.glob(['../models/residents/*.glb', '!../models/residents/caishen-ye.glb'], {
