@@ -1,6 +1,7 @@
 import townLayout from './data/town-layout.json' with { type: 'json' }
 
-export const WORLD_LIMIT = 40
+// Walkable square: wide enough to take in Lantern Loop east of the creek (see lane-layout.js).
+export const WORLD_LIMIT = 82
 
 // Building spots follow Ruby's map (LaRobotica-Map-18-12-2026.pdf), north up, fountain plaza at the centre.
 // They live in src/data/town-layout.json so the Unreal town can load the same layout.

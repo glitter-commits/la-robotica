@@ -11,6 +11,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { createCycle } from './cycle.js'
+import { createPost } from './post.js'
 import { dressTown } from './decor.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
@@ -99,7 +100,8 @@ app.appendChild(renderer.domElement)
 const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 220)
 const scene = new Scene()
 const town = createTown(scene)
-const cycle = createCycle({ ...town, renderer })
+const post = createPost(renderer, scene, camera)
+const cycle = createCycle({ ...town, renderer, camera, post })
 let decor = null
 const player = createPlayer(scene)
 const follow = createFollowCamera(camera)
@@ -348,6 +350,7 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight
   camera.updateProjectionMatrix()
   renderer.setSize(window.innerWidth, window.innerHeight)
+  post.setSize(window.innerWidth, window.innerHeight)
 })
 
 let last = performance.now()
@@ -423,7 +426,7 @@ function frame(now) {
   clockText.textContent = `${cycleInfo.clock} · ${cycleInfo.block}`
   clipLabel.textContent = player.clipName
   minimap.draw(player.group.position.x, player.group.position.z, player.yaw, near?.resident.id ?? null)
-  renderer.render(scene, camera)
+  post.render()
   requestAnimationFrame(frame)
 }
 
