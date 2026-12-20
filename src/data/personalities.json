@@ -12,8 +12,9 @@
     "sway": "0..1, how much they shift their weight",
     "curiosity": "0..1, how readily they turn to look at you",
     "blinkRate": "1 = normal",
-    "quirks": "idle beats picked at random: glance, look-around, head-tilt, shoulder-roll, stretch, look-up, look-down, nod-to-beat, bounce, sway, scan, fidget, chin-up, look-away, weight-shift",
-    "greetings": "first line when you talk to them in a part of the day"
+    "quirks": "idle beats picked at random: glance, look-around, head-tilt, shoulder-roll, stretch, look-up, look-down, nod-to-beat, bounce, sway, scan, fidget, chin-up, look-away, weight-shift, phone, stretch-arms, sky (everyone also checks their phone, stretches in the morning and looks at the sky after dark now and then)",
+    "greetings": "first line when you talk to them in a part of the day",
+    "gait": "optional overrides for how they walk (src/gait.js): speed m/s, accel m/s², bob m, hipSway rad, counter rad, cadence steps/s, steady 0..1, turn, dawdle chance/s. Left out = worked out from energy, tempo, sway and curiosity"
   },
   "defaults": {
     "energy": 0.6,

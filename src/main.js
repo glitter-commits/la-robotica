@@ -22,6 +22,7 @@ import { createLoadingScreen } from './hud/loading.js'
 import { toast } from './hud/toast.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
+import { createLiveliness } from './liveliness.js'
 import { createMinimap } from './minimap.js'
 import { greetingFor } from './life.js'
 import { createNpc } from './npc.js'
@@ -134,6 +135,7 @@ const npcs = []
 const missing = []
 const minimap = createMinimap(document.querySelector('#map'), residents)
 let speechTimer = 0
+const lively = createLiveliness({ scene, camera, player, npcs })
 let speechId = null
 let speechIndex = 0
 
@@ -226,6 +228,7 @@ function showSpeech(npc) {
   speech.hidden = false
   speechTimer = 6.5
   npc.wave({ x: player.group.position.x, z: player.group.position.z })
+  lively.talk(npc)
 }
 
 // Tap (or click) a resident to hear one of their lines, from any distance.
@@ -365,15 +368,18 @@ function frame(now) {
       x: player.group.position.x,
       z: player.group.position.z,
       radius: 0.45,
-    }, routines[npc.resident.id])
+    }, routines[npc.resident.id], npcs)
   }
+  lively.update(dt, { near, block: cycleInfo.block, dark: cycleInfo.block === 'night' })
   if (town.animate) town.animate(dt)
   decor?.update(dt, cycleInfo)
+  lively.beforeCamera(Boolean(cameraHold))
   if (cameraHold) {
     camera.position.set(cameraHold.px, cameraHold.py, cameraHold.pz)
     camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)
   } else {
     follow.update(dt, player.group.position, player.yaw, town.obstacles)
+    lively.afterCamera(dt, town.obstacles)
     glide.apply(dt, player.group.position, town.obstacles)
   }
 
