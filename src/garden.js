@@ -1,5 +1,6 @@
 import { Box3, Group } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { buildings, faceFrame, facePoint } from './places.js'
 
 // CozyHarvest garden beside Adore's Greenhouse. The meshes live in models/garden/
@@ -14,6 +15,8 @@ const urls = import.meta.glob('../models/garden/**/*.glb', {
 import townLayout from './data/town-layout.json' with { type: 'json' }
 const CROPS = townLayout.gardenCrops
 const loader = new GLTFLoader()
+// The build slims these GLBs with meshopt (scripts/vite-slim-models.mjs).
+loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map()
 
 function urlFor(folder, name) {
