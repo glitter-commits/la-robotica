@@ -32,7 +32,7 @@ import { buildings, facePoint } from './places.js'
 import { palette } from './palette.js'
 import { furnishTown, makeBench } from './yards.js'
 import { onLane } from './lane-layout.js'
-import { buildLanternLane } from './lantern-lane.js'
+import { buildLanternLane, softPoolTexture } from './lantern-lane.js'
 import { createSky } from './sky.js'
 
 function mulberry32(seed) {
@@ -105,7 +105,7 @@ export function createTown(scene) {
     return material
   }
 
-  const ground = new Mesh(new PlaneGeometry(200, 200), flat(0x7a8452, 0x100818))
+  const ground = new Mesh(new PlaneGeometry(420, 420), flat(0x7a8452, 0x100818))
   ground.rotation.x = -Math.PI / 2
   root.add(ground)
 
@@ -306,11 +306,12 @@ export function createTown(scene) {
   const rings = new InstancedMesh(new CylinderGeometry(0.16, 0.16, 0.04, 8), gold, Math.max(1, lamps.length))
   const poolMaterial = new MeshBasicMaterial({
     color: palette.gold,
+    map: softPoolTexture(),
     transparent: true,
     opacity: 0.02,
     depthWrite: false,
   })
-  const pools = new InstancedMesh(new CircleGeometry(1.35, 14), poolMaterial, Math.max(1, lamps.length))
+  const pools = new InstancedMesh(new CircleGeometry(1.8, 16), poolMaterial, Math.max(1, lamps.length))
   lamps.forEach(([x, z], index) => {
     dummy.position.set(x, 1.25, z)
     dummy.rotation.set(0, 0, 0)

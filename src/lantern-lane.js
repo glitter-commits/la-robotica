@@ -99,6 +99,25 @@ function asphaltTexture() {
   return texture
 }
 
+// Soft round glow for light pools under lanterns (bright middle, fades to nothing).
+let poolTexture = null
+export function softPoolTexture() {
+  if (poolTexture) return poolTexture
+  const size = 64
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.35, 'rgba(255,255,255,0.55)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, size, size)
+  poolTexture = new CanvasTexture(canvas)
+  return poolTexture
+}
+
 function rippleTexture() {
   const size = 128
   const canvas = document.createElement('canvas')
@@ -181,7 +200,7 @@ function ellipseStrip(inner, outer, y, segments = 128, uvScale = 0.25) {
     uvs.push(run * uvScale, 0, run * uvScale, (outer - inner) * uvScale)
     if (i < segments) {
       const k = i * 2
-      indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2)
+      indices.push(k, k + 2, k + 1, k + 1, k + 2, k + 3)
     }
   }
   const geo = new BufferGeometry()
@@ -652,8 +671,8 @@ export function buildLanternLane(ctx) {
 
   const headGeo = new BoxGeometry(0.26, 0.36, 0.26)
   const headMat = new MeshBasicMaterial({ color: 0xffffff })
-  const poolMat = new MeshBasicMaterial({ color: 0xffc27a, transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending })
-  const poolGeo = new CircleGeometry(1.6, 18)
+  const poolMat = new MeshBasicMaterial({ color: 0xffc27a, map: softPoolTexture(), transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending })
+  const poolGeo = new PlaneGeometry(3.6, 3.6)
   let homeMeshes = null
   let headMesh = null
   let poolMesh = null
@@ -753,6 +772,7 @@ export function buildLanternLane(ctx) {
   })
 
   const scratch = new Color()
+  const UNLIT = new Color(0xd8cdb8)
   let time = 0
   function animate(dt, env) {
     time += dt
@@ -775,13 +795,13 @@ export function buildLanternLane(ctx) {
         : 0.94 + Math.sin(time * 3.1 + p) * 0.04
       const level = 0.35 + lampsOn * 2.6 * wobble
       scratch.copy(lantern.color).multiplyScalar(level)
-      if (lampsOn < 0.05) scratch.lerp(new Color(0xd8cdb8), 0.6)
+      if (lampsOn < 0.05) scratch.lerp(UNLIT, 0.6)
       colors[i * 3] = scratch.r
       colors[i * 3 + 1] = scratch.g
       colors[i * 3 + 2] = scratch.b
     }
     headMesh.instanceColor.needsUpdate = true
-    poolMat.opacity = lampsOn * 0.2
+    poolMat.opacity = lampsOn * 0.32
     greenLight.intensity = lampsOn * 5
     bridgeLight.intensity = lampsOn * 3.5 * (0.92 + Math.sin(time * 6.1) * 0.05)
   }

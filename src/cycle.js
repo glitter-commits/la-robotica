@@ -189,7 +189,7 @@ export function createCycle(parts) {
       parts.stringMaterial.opacity = 0.04 + lampsOn * 0.96
     }
     if (parts.wireMaterial) parts.wireMaterial.opacity = 0.08 + lampsOn * 0.85
-    if (parts.poolMaterial) parts.poolMaterial.opacity = 0.02 + lampsOn * 0.22
+    if (parts.poolMaterial) parts.poolMaterial.opacity = lampsOn * 0.38
     if (parts.haloMaterial) parts.haloMaterial.opacity = info.nightAmount * 0.55
     if (parts.fireMaterial) parts.fireMaterial.opacity = 0.55 + lampsOn * 0.4
     if (parts.fireLight) parts.fireLight.intensity = 0.35 + lampsOn * 4.4
