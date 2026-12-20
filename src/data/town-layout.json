@@ -345,5 +345,204 @@
     "Pumpkin",
     "Wheat",
     "Tomato"
-  ]
+  ],
+  "placeActionsNote": "Role tags: what can be done at each place and who may do it (resident ids from lantern-lane.json, or \"anyone\"). Residents only pick actions they are allowed. Draft labels, Ruby can change them. Keyed by building id; place-menu.mjs copies them into place-menu.json.",
+  "placeActions": {
+    "den": [
+      {
+        "id": "debug_signal",
+        "label": "Debug the town signal",
+        "who": [
+          "nyx"
+        ]
+      },
+      {
+        "id": "brew_potion",
+        "label": "Tinker at the alchemy bench",
+        "who": [
+          "nyx"
+        ]
+      }
+    ],
+    "townlink-desk": [
+      {
+        "id": "publish_bulletin",
+        "label": "Publish the TownLink bulletin",
+        "who": [
+          "gemma"
+        ]
+      },
+      {
+        "id": "read_bulletin",
+        "label": "Read the latest bulletin",
+        "who": "anyone"
+      }
+    ],
+    "clock-bench": [
+      {
+        "id": "tune_chimes",
+        "label": "Tune the clock chimes",
+        "who": [
+          "alannah"
+        ]
+      },
+      {
+        "id": "sit_and_watch",
+        "label": "Sit and watch the square",
+        "who": "anyone"
+      }
+    ],
+    "records": [
+      {
+        "id": "file_records",
+        "label": "File the town records",
+        "who": [
+          "moira-rose"
+        ]
+      }
+    ],
+    "town-hall": [
+      {
+        "id": "run_meeting",
+        "label": "Run a town meeting",
+        "who": [
+          "glados",
+          "elle-woods"
+        ]
+      },
+      {
+        "id": "attend_meeting",
+        "label": "Sit in on a meeting",
+        "who": "anyone"
+      }
+    ],
+    "workshop": [
+      {
+        "id": "fix_gadget",
+        "label": "Fix a gadget on the bench",
+        "who": [
+          "dirk"
+        ]
+      }
+    ],
+    "observatory": [
+      {
+        "id": "read_the_stars",
+        "label": "Read tonight's stars",
+        "who": [
+          "walter-mercado"
+        ]
+      },
+      {
+        "id": "stargaze",
+        "label": "Stargaze through the telescope",
+        "who": "anyone"
+      }
+    ],
+    "library": [
+      {
+        "id": "shelve_books",
+        "label": "Shelve the returns",
+        "who": [
+          "joe-goldberg"
+        ]
+      },
+      {
+        "id": "read_a_book",
+        "label": "Read a book",
+        "who": "anyone"
+      }
+    ],
+    "editing": [
+      {
+        "id": "cut_footage",
+        "label": "Cut footage in the edit suite",
+        "who": [
+          "kojima",
+          "zendaya"
+        ]
+      }
+    ],
+    "creative": [
+      {
+        "id": "brainstorm",
+        "label": "Brainstorm on the whiteboard",
+        "who": "anyone"
+      }
+    ],
+    "record-shop": [
+      {
+        "id": "spin_records",
+        "label": "Spin records at the counter",
+        "who": [
+          "bon-scott"
+        ]
+      },
+      {
+        "id": "dig_crates",
+        "label": "Dig through the crates",
+        "who": "anyone"
+      }
+    ],
+    "sesh": [
+      {
+        "id": "join_sesh",
+        "label": "Join the sesh",
+        "who": "anyone"
+      }
+    ],
+    "studio": [
+      {
+        "id": "mix_track",
+        "label": "Mix a track",
+        "who": [
+          "deadmau5"
+        ]
+      }
+    ],
+    "clinic": [
+      {
+        "id": "see_patients",
+        "label": "See patients",
+        "who": [
+          "dr-house"
+        ]
+      }
+    ],
+    "nook": [
+      {
+        "id": "repair_device",
+        "label": "Repair a device",
+        "who": [
+          "gwenyth"
+        ]
+      }
+    ],
+    "cafe": [
+      {
+        "id": "grab_coffee",
+        "label": "Grab a coffee",
+        "who": "anyone"
+      },
+      {
+        "id": "open_mic",
+        "label": "Play the open mic",
+        "who": "anyone"
+      }
+    ],
+    "greenhouse": [
+      {
+        "id": "tend_plants",
+        "label": "Tend the greenhouse plants",
+        "who": [
+          "adore-delano"
+        ]
+      },
+      {
+        "id": "water_beds",
+        "label": "Water the garden beds",
+        "who": "anyone"
+      }
+    ]
+  }
 }

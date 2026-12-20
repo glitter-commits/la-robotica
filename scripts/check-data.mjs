@@ -27,6 +27,18 @@ expect(houses.every((house, i) => house === i + 1), `lantern-lane.json houses sh
 // Town layout: unique building ids, every building in exactly one Unreal site.
 const buildingIds = new Set(layout.buildings.map((building) => building.id))
 expect(buildingIds.size === layout.buildings.length, 'town-layout.json has a repeated building id')
+// Role tags: placeActions keyed by real building ids, who = "anyone" or real resident ids.
+for (const [place, actions] of Object.entries(layout.placeActions ?? {})) {
+  expect(buildingIds.has(place), `town-layout.json placeActions: unknown building "${place}"`)
+  const seen = new Set()
+  for (const action of actions) {
+    expect(action.id && !seen.has(action.id), `town-layout.json placeActions.${place}: missing or repeated action id`)
+    seen.add(action.id)
+    const who = action.who === 'anyone' ? [] : action.who
+    expect(action.who === 'anyone' || Array.isArray(who), `placeActions.${place}.${action.id}: who must be "anyone" or a list`)
+    for (const id of who ?? []) expect(residentIds.has(id), `placeActions.${place}.${action.id}: unknown resident "${id}"`)
+  }
+}
 const siteMembers = layout.unrealSites.flatMap((site) => site.members)
 for (const id of siteMembers) expect(buildingIds.has(id), `unrealSites names "${id}", which is not a building`)
 for (const id of buildingIds) {
