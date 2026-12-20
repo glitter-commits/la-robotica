@@ -20,6 +20,7 @@ import { createFeedPanel } from './feed-panel.js'
 import { createCameraGlide } from './hud/camera-glide.js'
 import { bindFocusChip, createWorldHooks, fillIcons } from './hud/index.js'
 import { createLoadingScreen } from './hud/loading.js'
+import { bindSpeechLift } from './hud/speech-lift.js'
 import { toast } from './hud/toast.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
@@ -31,6 +32,7 @@ import { createPlayer } from './player.js'
 import lines from './lines.json'
 import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, portraitSrc, residents } from './residents.js'
 import { routinesFor } from './schedule.js'
+import { housePlot } from './lane-layout.js'
 import { createTown } from './town.js'
 
 const app = document.querySelector('#app')
@@ -107,6 +109,7 @@ const player = createPlayer(scene)
 const follow = createFollowCamera(camera)
 const glide = createCameraGlide(camera)
 bindFocusChip(glide, world)
+bindSpeechLift()
 let lastCycle = null
 world.now = () => lastCycle
 world.activity = (id) => npcs.find((npc) => npc.resident.id === id)?.activity ?? null
@@ -115,6 +118,12 @@ world.focus = (id, name) => {
   if (id === PLAYER_ID) return glide.focus(() => player.group.position, name)
   const npc = npcs.find((item) => item.resident.id === id)
   return npc ? glide.focus(() => ({ x: npc.x, z: npc.z }), name) : false
+}
+// Glide to a Loop house itself (Homes drawer), framed from the road in front.
+world.focusHouse = (house, name) => {
+  const plot = housePlot(house)
+  const front = { x: Math.sin(plot.rot), z: Math.cos(plot.rot) }
+  return glide.focus(() => plot, name, { distance: 12, lookY: 1.4, lift: 4.6, side: front })
 }
 const input = createInput()
 input.attachTouch(
@@ -185,6 +194,7 @@ const view = {
       x: npc.x,
       z: npc.z,
       activity: npc.activity,
+      inside: npc.inside,
     }))
   },
   get missing() {
@@ -198,6 +208,7 @@ function nearestNpc() {
   let best = null
   let bestDistance = TALK_RADIUS
   for (const npc of npcs) {
+    if (npc.inside) continue
     const distance = Math.hypot(npc.x - player.group.position.x, npc.z - player.group.position.z)
     if (distance < bestDistance) {
       best = npc
@@ -250,6 +261,7 @@ renderer.domElement.addEventListener('pointerup', (event) => {
   let best = null
   let bestDistance = TAP_RADIUS
   for (const npc of npcs) {
+    if (npc.inside) continue
     tapPoint.set(npc.x, 1, npc.z).project(camera)
     if (tapPoint.z > 1) continue
     const sx = rect.left + ((tapPoint.x + 1) / 2) * rect.width
@@ -375,12 +387,13 @@ function frame(now) {
     npcs.map((npc) => npc.circle),
   )
   const routines = routinesFor(cycleInfo.block, cycleInfo.hour)
+  const awake = npcs.filter((npc) => !npc.inside)
   for (const npc of npcs) {
     npc.update(dt, town.obstacles, {
       x: player.group.position.x,
       z: player.group.position.z,
       radius: 0.45,
-    }, routines[npc.resident.id], npcs)
+    }, routines[npc.resident.id], awake)
   }
   lively.update(dt, { near, block: cycleInfo.block, dark: cycleInfo.block === 'night' })
   if (town.animate) town.animate(dt)

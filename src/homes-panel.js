@@ -1,4 +1,4 @@
-// The Homes drawer: tap a home to glide the camera to whoever lives there and see what they're
+// The Homes drawer: tap a home to glide the camera to that house on Lantern Loop and see what its resident is
 // up to today. "Swap homes" then lets two residents trade houses. "Back to usual homes" and
 // "Copy for Unreal" stay at the bottom. The export shape is exportHomes() from homes.js, unchanged.
 import scheduleData from './data/town-schedule.json'
@@ -71,7 +71,7 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
     const picked = homes.find((home) => home.house === inspected)
     hint.textContent = swapping && picked
       ? `Who should ${picked.name} swap homes with? Tap their house.`
-      : 'Tap a home to visit whoever lives there.'
+      : 'Tap a home to glide over and have a look.'
     reset.disabled = !isMoved()
     wander.checked = neighboursWander()
     renderDetail(picked)
@@ -134,7 +134,7 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
     const look = document.createElement('button')
     look.type = 'button'
     look.className = 'ghost'
-    look.innerHTML = `${icons.eye}<span>Look again</span>`
+    look.innerHTML = `${icons.eye}<span>Find them</span>`
     look.addEventListener('click', () => world.focus(home.id, home.name))
     const swap = document.createElement('button')
     swap.type = 'button'
@@ -154,7 +154,8 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
     if (!home) return
     inspected = house
     swapping = false
-    world.focus(home.id, home.name)
+    // Glide to the house itself; "Find them" glides to wherever the resident is now.
+    if (!world.focusHouse(house, `${home.name}'s home, No. ${house}`)) world.focus(home.id, home.name)
     render()
   }
 

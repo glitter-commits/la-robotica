@@ -1161,3 +1161,24 @@ button.toast {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Phones: lift the dock and arrivals pill above the speech card while someone talks. */
+@media (pointer: coarse), (max-width: 760px) {
+  .dock,
+  .arrivals {
+    transition: bottom 0.28s var(--ease);
+  }
+
+  .is-speaking .dock {
+    bottom: var(--speech-lift, 16px);
+  }
+
+  .is-speaking .arrivals {
+    bottom: calc(var(--speech-lift, 16px) + 54px);
+  }
+
+  .is-speaking .homes-panel {
+    bottom: calc(var(--speech-lift, 16px) + 54px);
+    max-height: min(40vh, 420px);
+  }
+}
