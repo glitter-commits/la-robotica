@@ -115,3 +115,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/hud/ (hud.css, toast, camera-glide, loading, avatar, icons, motion, index); rewrote src/homes-panel.js + src/feed-panel.js; index.html (loader, dock, focus chip); small hooks in src/main.js (world hooks, glide.apply after follow cam, 'larobotica:load-progress' events, feed.tick). exportHomes()/Copy for Unreal JSON unchanged
 - Tested: npm run build, check-town.mjs pass; headless Chromium desktop + phone: H/F keys, house tap glides camera, walking releases it, feed post drops + badge, post tap focuses author, Run/Wave visible, no page errors
 - Next / unfinished: web still has no Loop houses, so "inspect home" glides to the resident; sibling motion PR also sends load-progress (drop one reportLoad on merge); PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Web lighting, sky and Lantern Loop drawn
+- Changed: new src/sky.js, post.js (bloom + grade, ?post=off/on), lantern-lane.js, lane-layout.js, gum-trees.js; cycle.js rewritten (Aussie sun through the north, moon shadows, sky/fog/light keys by clock hour); town.js lit + shadows + calls the lane; places.js WORLD_LIMIT 82; minimap shows creek/lane/Loop; main.js 5 lines (post)
+- Tested: npm run build, check-town.mjs pass; headless shots at 9, 12, 17.5, 20.5, 21 h (desktop + Pixel 7); walked over the footbridge, creek blocks elsewhere; no page errors. sync-unreal not run (no Alt/ in cloud); no JSON changed
+- Next / unfinished: Loop homes are drawn from lantern-lane.json order (moves follow); residents still live/work in the village, nobody walks home yet; PR waits for Ruby's go
