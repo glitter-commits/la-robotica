@@ -7,15 +7,24 @@ import {
   RingGeometry,
   Scene,
   SRGBColorSpace,
+  Vector3,
   WebGLRenderer,
 } from 'three'
 import { createCycle } from './cycle.js'
+import { createPost } from './post.js'
 import { dressTown } from './decor.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
+import { createFeedPanel } from './feed-panel.js'
+import { createCameraGlide } from './hud/camera-glide.js'
+import { bindFocusChip, createWorldHooks, fillIcons } from './hud/index.js'
+import { createLoadingScreen } from './hud/loading.js'
+import { bindSpeechLift } from './hud/speech-lift.js'
+import { toast } from './hud/toast.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
+import { createLiveliness } from './liveliness.js'
 import { createMinimap } from './minimap.js'
 import { greetingFor } from './life.js'
 import { createNpc } from './npc.js'
@@ -23,6 +32,7 @@ import { createPlayer } from './player.js'
 import lines from './lines.json'
 import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, portraitSrc, residents } from './residents.js'
 import { routinesFor } from './schedule.js'
+import { housePlot } from './lane-layout.js'
 import { createTown } from './town.js'
 
 const app = document.querySelector('#app')
@@ -37,17 +47,30 @@ const speechLine = document.querySelector('#speech-line')
 const mapCaption = document.querySelector('#map-caption')
 const talkButton = document.querySelector('#btn-wave')
 
-// Moving house is cosy and local: a short note in the status line, nothing else changes.
+// Status line notes (toasts in hud/toast.js now carry Homes and Feed news).
 let noteTimer = 0
-function showNote(text) {
-  status.textContent = text
-  noteTimer = 5
-}
+fillIcons()
+const loading = createLoadingScreen()
+// Homes and Feed reach the 3D town (camera glide, clock, who is doing what) through these hooks.
+const world = createWorldHooks()
 createHomesPanel({
   toggle: document.querySelector('#homes-toggle'),
   panel: document.querySelector('#homes-panel'),
-  onNote: showNote,
+  residents,
+  world,
 })
+
+const feedPanel = createFeedPanel({
+  toggle: document.querySelector('#feed-toggle'),
+  panel: document.querySelector('#feed-panel'),
+  residents,
+  world,
+})
+
+// Progress for the loading screen (hud/loading.js listens for this).
+function reportLoad(done, total, label) {
+  window.dispatchEvent(new CustomEvent('larobotica:load-progress', { detail: { done, total, label } }))
+}
 
 function webglAvailable() {
   try {
@@ -62,6 +85,7 @@ function webglAvailable() {
 
 if (!webglAvailable()) {
   status.textContent = 'This browser cannot show the town. Turn WebGL on, or try Chrome, Firefox, or Safari.'
+  loading.fail(status.textContent)
 } else {
   mountTown()
 }
@@ -78,10 +102,29 @@ app.appendChild(renderer.domElement)
 const camera = new PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 220)
 const scene = new Scene()
 const town = createTown(scene)
-const cycle = createCycle({ ...town, renderer })
+const post = createPost(renderer, scene, camera)
+const cycle = createCycle({ ...town, renderer, camera, post })
 let decor = null
 const player = createPlayer(scene)
 const follow = createFollowCamera(camera)
+const glide = createCameraGlide(camera)
+bindFocusChip(glide, world)
+bindSpeechLift()
+let lastCycle = null
+world.now = () => lastCycle
+world.activity = (id) => npcs.find((npc) => npc.resident.id === id)?.activity ?? null
+world.release = () => glide.release()
+world.focus = (id, name) => {
+  if (id === PLAYER_ID) return glide.focus(() => player.group.position, name)
+  const npc = npcs.find((item) => item.resident.id === id)
+  return npc ? glide.focus(() => ({ x: npc.x, z: npc.z }), name) : false
+}
+// Glide to a Loop house itself (Homes drawer), framed from the road in front.
+world.focusHouse = (house, name) => {
+  const plot = housePlot(house)
+  const front = { x: Math.sin(plot.rot), z: Math.cos(plot.rot) }
+  return glide.focus(() => plot, name, { distance: 12, lookY: 1.4, lift: 4.6, side: front })
+}
 const input = createInput()
 input.attachTouch(
   document.querySelector('#stick'),
@@ -103,6 +146,7 @@ const npcs = []
 const missing = []
 const minimap = createMinimap(document.querySelector('#map'), residents)
 let speechTimer = 0
+const lively = createLiveliness({ scene, camera, player, npcs })
 let speechId = null
 let speechIndex = 0
 
@@ -150,6 +194,7 @@ const view = {
       x: npc.x,
       z: npc.z,
       activity: npc.activity,
+      inside: npc.inside,
     }))
   },
   get missing() {
@@ -163,6 +208,7 @@ function nearestNpc() {
   let best = null
   let bestDistance = TALK_RADIUS
   for (const npc of npcs) {
+    if (npc.inside) continue
     const distance = Math.hypot(npc.x - player.group.position.x, npc.z - player.group.position.z)
     if (distance < bestDistance) {
       best = npc
@@ -195,7 +241,39 @@ function showSpeech(npc) {
   speech.hidden = false
   speechTimer = 6.5
   npc.wave({ x: player.group.position.x, z: player.group.position.z })
+  lively.talk(npc)
 }
+
+// Tap (or click) a resident to hear one of their lines, from any distance.
+const TAP_SLOP = 8
+const TAP_RADIUS = 48
+const tapPoint = new Vector3()
+let tapStart = null
+renderer.domElement.addEventListener('pointerdown', (event) => {
+  tapStart = { x: event.clientX, y: event.clientY, t: performance.now() }
+})
+renderer.domElement.addEventListener('pointerup', (event) => {
+  const start = tapStart
+  tapStart = null
+  if (!start || performance.now() - start.t > 400) return
+  if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_SLOP) return
+  const rect = renderer.domElement.getBoundingClientRect()
+  let best = null
+  let bestDistance = TAP_RADIUS
+  for (const npc of npcs) {
+    if (npc.inside) continue
+    tapPoint.set(npc.x, 1, npc.z).project(camera)
+    if (tapPoint.z > 1) continue
+    const sx = rect.left + ((tapPoint.x + 1) / 2) * rect.width
+    const sy = rect.top + ((1 - tapPoint.y) / 2) * rect.height
+    const distance = Math.hypot(sx - event.clientX, sy - event.clientY)
+    if (distance < bestDistance) {
+      best = npc
+      bestDistance = distance
+    }
+  }
+  if (best) showSpeech(best)
+})
 
 function yieldFrame() {
   return new Promise((resolve) => {
@@ -213,6 +291,9 @@ async function loadOne(id) {
 }
 
 async function loadBodies() {
+  const total = npcs.length + 1
+  let done = 0
+  reportLoad(done, total, 'Waking Nova Kandy')
   try {
     const nova = await loadOne(PLAYER_ID)
     view.clips = nova ? nova.animations.map((clip) => clip.name) : []
@@ -220,6 +301,8 @@ async function loadBodies() {
   } catch (error) {
     console.warn('Could not load Nova Kandy', error)
   }
+  done += 1
+  reportLoad(done, total, 'Nova Kandy is ready')
 
   // Adore's CozyHarvest garden loads after Nova and alongside the residents.
   void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
@@ -230,12 +313,23 @@ async function loadBodies() {
     })
     .catch((error) => console.warn('Could not dress the town', error))
 
-  for (const npc of npcs) {
+  // Nearest neighbours first, three downloads at a time, so the people around Nova
+  // swap from stand-ins to their real bodies within a few seconds.
+  const queue = npcs.slice().sort((a, b) =>
+    Math.hypot(a.x - player.group.position.x, a.z - player.group.position.z) -
+    Math.hypot(b.x - player.group.position.x, b.z - player.group.position.z))
+  await Promise.all([0, 1, 2].map(async () => {
+    while (queue.length) await loadResident(queue.shift())
+  }))
+
+  async function loadResident(npc) {
     await yieldFrame()
     const loaded = await loadOne(npc.resident.id)
+    done += 1
+    reportLoad(done, total, `${npc.resident.name} is here`)
     if (!loaded) {
       missing.push(npc.resident.id)
-      continue
+      return
     }
     try {
       if (!npc.adoptModel(loaded)) missing.push(npc.resident.id)
@@ -260,6 +354,7 @@ function boot() {
   }
   view.count = npcs.length
   status.textContent = 'The plaza is open.'
+  loading.ready()
   void loadBodies()
 }
 
@@ -267,6 +362,7 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight
   camera.updateProjectionMatrix()
   renderer.setSize(window.innerWidth, window.innerHeight)
+  post.setSize(window.innerWidth, window.innerHeight)
 })
 
 let last = performance.now()
@@ -275,10 +371,14 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000)
   last = now
   const control = input.snapshot()
+  // Walking takes the camera back from Homes/Feed inspect shots.
+  if (glide.active && (Math.abs(control.x) > 0.1 || Math.abs(control.z) > 0.1)) glide.release()
   const near = nearestNpc()
   if (control.wavePressed && near) showSpeech(near)
   const cycleInfo = cycle.update(dt)
   currentBlock = cycleInfo.block
+  lastCycle = cycleInfo
+  feedPanel.tick(cycleInfo)
   player.update(
     dt,
     control,
@@ -287,20 +387,25 @@ function frame(now) {
     npcs.map((npc) => npc.circle),
   )
   const routines = routinesFor(cycleInfo.block, cycleInfo.hour)
+  const awake = npcs.filter((npc) => !npc.inside)
   for (const npc of npcs) {
     npc.update(dt, town.obstacles, {
       x: player.group.position.x,
       z: player.group.position.z,
       radius: 0.45,
-    }, routines[npc.resident.id])
+    }, routines[npc.resident.id], awake)
   }
+  lively.update(dt, { near, block: cycleInfo.block, dark: cycleInfo.block === 'night' })
   if (town.animate) town.animate(dt)
   decor?.update(dt, cycleInfo)
+  lively.beforeCamera(Boolean(cameraHold))
   if (cameraHold) {
     camera.position.set(cameraHold.px, cameraHold.py, cameraHold.pz)
     camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)
   } else {
     follow.update(dt, player.group.position, player.yaw, town.obstacles)
+    lively.afterCamera(dt, town.obstacles)
+    glide.apply(dt, player.group.position, town.obstacles)
   }
 
   if (noteTimer > 0) noteTimer -= dt
@@ -334,12 +439,12 @@ function frame(now) {
   clockText.textContent = `${cycleInfo.clock} · ${cycleInfo.block}`
   clipLabel.textContent = player.clipName
   minimap.draw(player.group.position.x, player.group.position.z, player.yaw, near?.resident.id ?? null)
-  renderer.render(scene, camera)
+  post.render()
   requestAnimationFrame(frame)
 }
 
 requestAnimationFrame(frame)
 boot()
 const neighbourNews = maybeNeighbourMove()
-if (neighbourNews) setTimeout(() => showNote(neighbourNews), 4000)
+if (neighbourNews) setTimeout(() => toast({ text: neighbourNews, icon: 'home' }), 4000)
 }

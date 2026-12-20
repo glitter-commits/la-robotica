@@ -1,5 +1,7 @@
 import scheduleData from './data/town-schedule.json' with { type: 'json' }
 import { buildings, faceFrame, facePoint } from './places.js'
+import { getHomes, houseOf } from './homes.js'
+import { doorSpot } from './lane-layout.js'
 
 const byId = Object.fromEntries(buildings.map((building) => [building.id, building]))
 
@@ -55,6 +57,9 @@ export function placeKey(location) {
 
 function spotFor(key, id, lateral) {
   if (key === 'home') {
+    // Home is their house on Lantern Loop (from lantern-lane.json plus any moves made in Homes).
+    const house = houseOf(id)
+    if (house) return { ...doorSpot(house), house }
     const building = byId[homeBuilding[id]] ?? byId.workshop
     const frame = faceFrame(building)
     return {
@@ -90,6 +95,16 @@ import townLayout from './data/town-layout.json' with { type: 'json' }
 const { from, to, residents } = townLayout.chillSpot
 const CHILL_SPOT = { start: Number(from.split(':')[0]), end: Number(to.split(':')[0]), ids: new Set(residents) }
 
+// Wind-down: late in the evening (from 8 PM; a town hour is 20 seconds, and the walk takes a few), anyone who sleeps at home starts the walk back
+// to the Loop, so the lane empties out before night instead of everyone teleporting at 10 PM.
+const WIND_DOWN = 20
+// Morning: sleepers stay in until this hour, then head out to work.
+const WAKE_UP = 7
+
+function sleepsAtHome(resident) {
+  return placeKey(resident.schedule.night.location) === 'home'
+}
+
 export function routinesFor(block, hour) {
   const name = block === 'morning' || block === 'afternoon' || block === 'evening' || block === 'night'
     ? block
@@ -100,9 +115,16 @@ export function routinesFor(block, hour) {
     const id = residentId(resident.id)
     if (id === 'nova-kandy') continue
     const chilling = typeof hour === 'number' && hour >= CHILL_SPOT.start && hour < CHILL_SPOT.end && CHILL_SPOT.ids.has(id)
-    const entry = chilling
+    let entry = chilling
       ? { location: 'Music complex: sesh & rap den', activity: 'Hangs out at the chill spot', status: 'sesh' }
       : resident.schedule[name]
+    const late = typeof hour === 'number' && name === 'evening' && hour >= WIND_DOWN
+    const early = typeof hour === 'number' && name === 'morning' && hour < WAKE_UP
+    if (!chilling && sleepsAtHome(resident) && (late || early)) {
+      entry = late
+        ? { location: resident.schedule.night.location, activity: 'Walking home to Lantern Loop', status: 'idle' }
+        : { location: resident.schedule.night.location, activity: 'Still asleep at home', status: 'sleeping' }
+    }
     const key = chilling ? townLayout.chillSpot.building : placeKey(entry.location)
     const slotKey = key === 'home' ? `home:${id}` : key
     const slot = counts[slotKey] ?? 0
@@ -110,10 +132,34 @@ export function routinesFor(block, hour) {
     const point = spotFor(key, id, (slot - 1) * 1.15)
     routines[id] = {
       ...point,
+      key: `${name}|${entry.location}|${entry.status}|${point.x.toFixed(1)},${point.z.toFixed(1)}`,
+      inside: Boolean(point.house) && entry.status === 'sleeping',
       block: name,
       activity: entry.activity,
       status: entry.status,
       location: entry.location,
+    }
+  }
+  // Loop residents with no schedule yet (Gemma, Alannah): a plain day at their workplace,
+  // home to the Loop for the night, so they don't stand in one spot around the clock.
+  for (const home of getHomes()) {
+    const id = home.id
+    if (routines[id] || id === 'nova-kandy' || !homeBuilding[id]) continue
+    const work = byId[homeBuilding[id]]
+    const late = typeof hour === 'number' && name === 'evening' && hour >= WIND_DOWN
+    const early = typeof hour === 'number' && name === 'morning' && hour < WAKE_UP
+    const atHome = name === 'night' || late || early
+    const point = atHome ? spotFor('home', id, 0) : spotFor(work.id, id, 0.6)
+    const status = name === 'night' || early ? 'sleeping' : atHome ? 'idle' : 'working'
+    const activity = name === 'night' || early ? 'Asleep at home' : late ? 'Walking home to Lantern Loop' : `At ${work.name}`
+    routines[id] = {
+      ...point,
+      key: `${name}|${atHome ? 'home' : work.id}|${status}|${point.x.toFixed(1)},${point.z.toFixed(1)}`,
+      inside: Boolean(point.house) && status === 'sleeping',
+      block: name,
+      activity,
+      status,
+      location: atHome ? 'Home' : work.name,
     }
   }
   return routines

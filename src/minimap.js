@@ -1,12 +1,17 @@
-import { WORLD_LIMIT, buildings } from './places.js'
+import { buildings } from './places.js'
+import { CREEK, LANE, LOOP, housePlot, HOUSE_COUNT } from './lane-layout.js'
+
+// Shows the village and Lantern Loop together: x from about -38 (west) to 80 (east).
+const MAP_CENTRE_X = 21
+const MAP_HALF = 60
 
 export function createMinimap(canvas, people) {
   const ctx = canvas.getContext('2d')
   const size = canvas.width
-  const scale = size / (WORLD_LIMIT * 2.15)
+  const scale = size / (MAP_HALF * 2)
 
   function toMap(x, z) {
-    return [size / 2 + x * scale, size / 2 - z * scale]
+    return [size / 2 + (x - MAP_CENTRE_X) * scale, size / 2 - z * scale]
   }
 
   function draw(px, pz, yaw, nearId) {
@@ -16,12 +21,37 @@ export function createMinimap(canvas, people) {
     ctx.strokeStyle = '#6a5480'
     ctx.lineWidth = 2
     ctx.beginPath()
-    ctx.arc(size / 2, size / 2, 8 * scale, 0, Math.PI * 2)
+    const [cx, cy] = toMap(0, 0)
+    ctx.arc(cx, cy, 8 * scale, 0, Math.PI * 2)
     ctx.stroke()
     ctx.strokeStyle = '#46325e'
     ctx.beginPath()
-    ctx.arc(size / 2, size / 2, 15.5 * scale, 0, Math.PI * 2)
+    ctx.arc(cx, cy, 15.5 * scale, 0, Math.PI * 2)
     ctx.stroke()
+    // Creek, Gum-Tree Lantern Lane and Lantern Loop with its 20 homes.
+    const [creekX0, creekY0] = toMap(CREEK.x0, CREEK.z1)
+    const [creekX1, creekY1] = toMap(CREEK.x1, CREEK.z0)
+    ctx.fillStyle = '#2c4a6a'
+    ctx.fillRect(creekX0, creekY0, Math.max(1.5, creekX1 - creekX0), creekY1 - creekY0)
+    ctx.strokeStyle = '#8a7a68'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    LANE.points.forEach(([x, z], i) => {
+      const [lx, ly] = toMap(x, z)
+      if (i === 0) ctx.moveTo(lx, ly)
+      else ctx.lineTo(lx, ly)
+    })
+    ctx.stroke()
+    const [loopX, loopY] = toMap(LOOP.x, LOOP.z)
+    ctx.beginPath()
+    ctx.ellipse(loopX, loopY, LOOP.a * scale, LOOP.b * scale, 0, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.fillStyle = '#3a284c'
+    for (let n = 1; n <= HOUSE_COUNT; n += 1) {
+      const plot = housePlot(n)
+      const [hx, hy] = toMap(plot.x, plot.z)
+      ctx.fillRect(hx - 1.6 * scale, hy - 1.6 * scale, 3.2 * scale, 3.2 * scale)
+    }
     ctx.fillStyle = '#3a284c'
     for (const building of buildings) {
       const [mx, my] = toMap(building.x, building.z)

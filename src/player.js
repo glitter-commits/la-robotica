@@ -14,7 +14,12 @@ import { WORLD_LIMIT } from './places.js'
 const WALK_SPEED = 1.85
 const RUN_SPEED = 4.35
 const FADE_SECONDS = 0.22
+// Nova gets going and slows down over a few frames instead of starting and stopping dead.
+const ACCEL_RATE = 7.5
+const RUN_ACCEL_RATE = 5
+const BRAKE_RATE = 9
 const wish = new Vector3()
+const targetVelocity = new Vector3()
 
 export function cameraRelativeWish(cameraYaw, inputX, inputZ, target) {
   const forwardX = Math.sin(cameraYaw)
@@ -66,6 +71,9 @@ export function createPlayer(scene) {
   let yaw = 0
   let life = null
   const spareBob = new Group()
+  const velocity = new Vector3()
+  let speedNow = 0
+  let stepPhase = 0
 
   function fadeTo(name) {
     const next = actions.get(name)
@@ -108,19 +116,26 @@ export function createPlayer(scene) {
   function update(dt, input, cameraYaw, boxes, circles) {
     cameraRelativeWish(cameraYaw, input.x, input.z, wish)
     const length = wish.length()
-    const moving = length > 0.12
-    let moved = false
-    if (moving) {
+    const pushing = length > 0.12
+    targetVelocity.set(0, 0, 0)
+    if (pushing) {
       wish.multiplyScalar(1 / length)
       const targetYaw = Math.atan2(wish.x, wish.z)
       const delta = Math.atan2(Math.sin(targetYaw - yaw), Math.cos(targetYaw - yaw))
       yaw += delta * (1 - Math.exp(-10 * dt))
-      const speed = (input.run ? RUN_SPEED : WALK_SPEED) * Math.min(length, 1)
-      const beforeX = group.position.x
-      const beforeZ = group.position.z
+      const top = (input.run ? RUN_SPEED : WALK_SPEED) * Math.min(length, 1)
+      targetVelocity.copy(wish).multiplyScalar(top)
+    }
+    const rate = !pushing ? BRAKE_RATE : input.run ? RUN_ACCEL_RATE : ACCEL_RATE
+    velocity.lerp(targetVelocity, 1 - Math.exp(-rate * dt))
+    if (!pushing && velocity.lengthSq() < 0.0025) velocity.set(0, 0, 0)
+    let moved = false
+    const beforeX = group.position.x
+    const beforeZ = group.position.z
+    if (velocity.lengthSq() > 0) {
       const next = moveWithCollision(
-        beforeX + wish.x * speed * dt,
-        beforeZ + wish.z * speed * dt,
+        beforeX + velocity.x * dt,
+        beforeZ + velocity.z * dt,
         0.38,
         boxes,
         circles,
@@ -128,14 +143,28 @@ export function createPlayer(scene) {
       )
       group.position.x = next.x
       group.position.z = next.z
-      moved = Math.hypot(next.x - beforeX, next.z - beforeZ) > 0.0008
     }
+    const travelled = Math.hypot(group.position.x - beforeX, group.position.z - beforeZ)
+    speedNow = dt > 0 ? travelled / dt : 0
+    // Walking into a wall bleeds off speed so Nova doesn't moonwalk against it.
+    if (velocity.lengthSq() > 0 && speedNow < velocity.length() * 0.5) velocity.multiplyScalar(Math.exp(-6 * dt))
+    moved = speedNow > 0.25
+    const moving = pushing || speedNow > 0.4
     group.rotation.y = yaw
     // Nova waves with the same layered wave as everyone else instead of the stiff baked clip.
     const ownWave = Boolean(life?.rigged)
     if (ownWave && (input.wavePressed || (input.wave && !life.waving))) life.startWave()
-    fadeTo(chooseClip(input, moving && moved, ownWave))
+    const running = input.run && speedNow > (WALK_SPEED + RUN_SPEED) / 2 - 0.4
+    fadeTo(chooseClip({ ...input, run: running }, moving && moved, ownWave))
+    // Feet keep pace with the body as it speeds up and slows down.
+    const walkAction = actions.get('walk')
+    const runAction = actions.get('run')
+    if (walkAction) walkAction.timeScale = clipName === 'walk' ? Math.min(1.25, Math.max(0.55, speedNow / WALK_SPEED)) : 1
+    if (runAction) runAction.timeScale = clipName === 'run' ? Math.min(1.15, Math.max(0.7, speedNow / RUN_SPEED)) : 1
     if (mixer) mixer.update(dt)
+    const stepAction = clipName === 'run' ? runAction : clipName === 'walk' ? walkAction : null
+    if (stepAction) stepPhase = (stepAction.time / stepAction.getClip().duration) * 2
+    else if (moved) stepPhase += dt * (speedNow > 2.6 ? 3.2 : 1.9)
     if (ownWave) life.update(dt, { walking: moving && moved })
   }
 
@@ -154,6 +183,17 @@ export function createPlayer(scene) {
     },
     get clipName() {
       return clipName
+    },
+    // Metres per second actually travelled this frame.
+    get speed() {
+      return speedNow
+    },
+    get running() {
+      return clipName === 'run'
+    },
+    // Counts up by 1 per footstep (two per walk/run clip loop).
+    get stepPhase() {
+      return stepPhase
     },
     get hasClips() {
       return actions.size > 0

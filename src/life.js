@@ -33,7 +33,11 @@ export const WAVE_STYLES = ['big', 'small', 'royal', 'salute', 'double', 'point'
 export const QUIRKS = [
   'glance', 'look-around', 'head-tilt', 'shoulder-roll', 'stretch', 'look-up', 'look-down',
   'nod-to-beat', 'bounce', 'sway', 'scan', 'fidget', 'chin-up', 'look-away', 'weight-shift',
+  'phone', 'stretch-arms', 'sky',
 ]
+// Everyday beats anyone might do now and then, on top of their own quirks:
+// TownLink buzzes, a morning stretch, a look up at the stars after dark.
+const EVERYDAY_CHANCE = 0.3
 
 export function personalityFor(id) {
   return { ...personalities.defaults, ...(personalities.residents[id] ?? {}) }
@@ -104,6 +108,12 @@ const ARM_POSES = {
   salute: { upper: dir(-0.78, 0.25, 0.5), fore: dir(0.6, 0.62, 0.2), release: dir(-0.55, 0.75, 0.45), wobble: 0, hz: 0 },
   double: { upper: dir(-0.6, 0.75, 0.25), fore: dir(-0.1, 1, 0.1), wobble: 0.55, hz: 2.7 },
   point: { upper: dir(-0.25, 0.02, 0.97), fore: dir(-0.08, 0.18, 1), wobble: 0, hz: 0, pump: 0.22 },
+}
+
+// Arm targets for idle beats that use the arms (right arm; mirrored for the left).
+const QUIRK_ARMS = {
+  phone: { upper: dir(-0.08, -0.92, 0.3), fore: dir(0.34, 0.3, 0.9) },
+  'stretch-arms': { upper: dir(-0.22, 0.97, 0.06), fore: dir(0.08, 1, -0.04), both: true },
 }
 
 export function createLife(model, root, bob, id) {
@@ -182,21 +192,35 @@ export function createLife(model, root, bob, id) {
     return wave.length
   }
 
-  function pickQuirk(sleepy) {
+  function everydayQuirk(ctx) {
+    if (ctx.dark) return 'sky'
+    if (ctx.block === 'morning' && Math.random() < 0.5) return armsReady ? 'stretch-arms' : 'stretch'
+    return armsReady ? 'phone' : 'look-down'
+  }
+
+  function startQuirk(name) {
+    quirk = name
+    quirkAge = 0
+    quirkLength = {
+      'nod-to-beat': 3.6, sway: 3.6, 'weight-shift': 3.6, 'look-around': 3.2, scan: 3.2,
+      phone: 4.6 + Math.random() * 2.5, 'stretch-arms': 2.8, sky: 3.4,
+    }[name] ?? 1.8
+    quirkLength /= 0.7 + tempo * 0.3
+  }
+
+  function pickQuirk(sleepy, ctx = {}) {
     const list = (p.quirks ?? []).filter((q) => QUIRKS.includes(q))
-    if (!list.length || sleepy) {
+    if (sleepy) {
       quirkTimer = 6 + Math.random() * 6
       return
     }
-    quirk = list[Math.floor(Math.random() * list.length)]
-    quirkAge = 0
-    quirkLength = quirk === 'nod-to-beat' || quirk === 'sway' || quirk === 'weight-shift' ? 3.6 : quirk === 'look-around' || quirk === 'scan' ? 3.2 : 1.8
-    quirkLength /= 0.7 + tempo * 0.3
+    if (!list.length || Math.random() < EVERYDAY_CHANCE) startQuirk(everydayQuirk(ctx))
+    else startQuirk(list[Math.floor(Math.random() * list.length)])
   }
 
   // Quirk pose offsets for this frame: head yaw/pitch/roll, chest pitch, hips roll, bounce.
   function quirkPose() {
-    const out = { yaw: 0, pitch: 0, roll: 0, chest: 0, hips: 0, lift: 0, shoulders: 0 }
+    const out = { yaw: 0, pitch: 0, roll: 0, chest: 0, hips: 0, lift: 0, shoulders: 0, arms: 0 }
     if (!quirk) return out
     const u = quirkAge / quirkLength
     const env = bell(u)
@@ -226,6 +250,17 @@ export function createLife(model, root, bob, id) {
       case 'chin-up': out.pitch = -0.18 * env; out.chest = -0.05 * env; break
       case 'look-away': out.yaw = (seed % 2 < 1 ? 0.85 : -0.85) * env; out.roll = 0.08 * env; out.pitch = -0.1 * env; break
       case 'weight-shift': out.hips = Math.sin(u * Math.PI) * 0.09 * (seed % 2 < 1 ? 1 : -1); break
+      case 'phone': {
+        // Eyes down to the screen, a little scroll nod, then a glance back up near the end.
+        const e = bell(u, 0.12)
+        out.pitch = (0.42 + Math.sin(t * 1.3) * 0.04) * e - smooth((u - 0.82) / 0.1) * 0.3 * e
+        out.chest = 0.05 * e
+        out.roll = (seed % 2 < 1 ? 0.06 : -0.06) * e
+        out.arms = e
+        break
+      }
+      case 'stretch-arms': out.chest = -0.2 * env; out.pitch = -0.28 * env; out.lift = 0.025 * env; out.arms = env; break
+      case 'sky': out.pitch = -0.6 * env; out.chest = -0.1 * env; out.yaw = Math.sin(u * Math.PI) * 0.25 * env; break
       default: break
     }
     return out
@@ -304,8 +339,10 @@ export function createLife(model, root, bob, id) {
       }
     } else if (!wave && !ctx.walking) {
       quirkTimer -= dt
-      if (quirkTimer <= 0) pickQuirk(sleepy)
+      if (quirkTimer <= 0) pickQuirk(sleepy, ctx)
     }
+    // Walking off or being greeted cuts an idle beat short instead of scrolling while strolling.
+    if (quirk && (ctx.walking || wave) && quirkAge < quirkLength - 0.35) quirkAge = Math.max(quirkAge, quirkLength - 0.35)
 
     // Where to look: the player when close and roughly in front, otherwise idle glances.
     let wantYaw = 0
@@ -321,6 +358,11 @@ export function createLife(model, root, bob, id) {
         wantYaw = Math.max(-1.15, Math.min(1.15, rel))
         wantPitch += distance < 1.4 ? 0.12 : 0.04
       }
+    }
+    // Nobody to greet: glance at a neighbour passing close by.
+    if (!wantYaw && ctx.lookAt) {
+      const rel = wrapAngle(Math.atan2(ctx.lookAt.x - root.position.x, ctx.lookAt.z - root.position.z) - facing)
+      if (Math.abs(rel) < 1.9) wantYaw = Math.max(-1.05, Math.min(1.05, rel)) * (ctx.chatting ? 1 : 0.8)
     }
     glanceTimer -= dt
     if (glanceTimer <= 0) {
@@ -353,7 +395,7 @@ export function createLife(model, root, bob, id) {
       // Bodies without a usable skeleton (Wheatley, the capsules): lean the whole body instead.
       bob.rotation.set(0, 0, 0)
       bob.rotation.x = (lookPitch * 0.3 + pose.pitch * 0.6 + pose.chest) * 0.8
-      bob.rotation.z = -(pose.roll * 0.5 + shift * 0.6)
+      bob.rotation.z = -(pose.roll * 0.5 + shift * 0.6) + (ctx.gait ? Math.sin(ctx.gait.phase) * ctx.gait.hipSway * ctx.gait.amount * 1.6 : 0)
       bob.rotation.y = lookYaw * 0.35 + pose.yaw * 0.3
       bob.position.y = pose.lift * 2 + (wave ? Math.abs(Math.sin(wave.age * 7)) * 0.05 * (1 - wave.age / wave.length) : 0)
       return
@@ -370,6 +412,22 @@ export function createLife(model, root, bob, id) {
     turnBone(bones.spine, root, Z, -shift * 0.6)
     turnBone(bones.spine, root, X, lean * 0.6 + breath * 0.012)
     turnBone(bones.chest, root, X, lean * 0.4 + breath * 0.022 * (0.8 + energy * 0.4) + pose.chest)
+    // Walking: hips roll and twist with each stride, shoulders answer, the head keeps level.
+    let gaitRoll = 0
+    if (ctx.gait && ctx.gait.amount > 0.01) {
+      const g = ctx.gait
+      const s = Math.sin(g.phase)
+      gaitRoll = s * g.hipSway * g.amount
+      turnBone(bones.hips, root, Z, gaitRoll)
+      turnBone(bones.hips, root, Y, s * g.counter * 0.6 * g.amount)
+      turnBone(bones.chest, root, Y, -s * g.counter * g.amount)
+      turnBone(bones.spine, root, Z, -gaitRoll * 0.5)
+      if (bones.hips.parent) {
+        bones.hips.parent.getWorldScale(vB)
+        const lift = (Math.abs(Math.cos(g.phase)) - 0.5) * g.bob * g.amount
+        bones.hips.position.y += lift / Math.max(0.001, vB.y)
+      }
+    }
     turnBone(bones.leftShoulder, root, Z, breath * 0.018 + pose.shoulders)
     turnBone(bones.rightShoulder, root, Z, -breath * 0.018 - pose.shoulders)
 
@@ -381,7 +439,18 @@ export function createLife(model, root, bob, id) {
     turnBone(bones.neck, root, X, (lookPitch + pose.pitch) * 0.4)
     turnBone(bones.head, root, X, (lookPitch + pose.pitch) * 0.6)
     // Keep the eyes level against the weight shift, plus the personal tilt.
-    turnBone(bones.head, root, Z, shift * 0.5 + (p.tilt ?? 0) + pose.roll)
+    turnBone(bones.head, root, Z, shift * 0.5 + (p.tilt ?? 0) + pose.roll - gaitRoll * (ctx.gait?.steady ?? 0) * 0.6)
+
+    if (quirk && QUIRK_ARMS[quirk] && armsReady && pose.arms > 0.001 && !pose.wave) {
+      const qa = QUIRK_ARMS[quirk]
+      const side = p.hand === 'left' ? 1 : -1
+      const info = { weight: pose.arms, holdAge: quirkAge, settle: 0, fade: 1, style: quirk, u: quirkAge / quirkLength }
+      const armPose = { ...qa, wobble: 0, hz: 0 }
+      driveArm(side, armPose, info, 0)
+      if (qa.both) driveArm(-side, armPose, info, 0)
+      // Thumb scrolling.
+      if (quirk === 'phone') turnBone(side < 0 ? bones.rightHand : bones.leftHand, root, X, Math.sin(quirkAge * 5.5) * 0.08 * pose.arms)
+    }
 
     if (pose.wave && pose.wave.style !== 'nod' && armsReady) {
       const style = pose.wave.style
@@ -402,11 +471,18 @@ export function createLife(model, root, bob, id) {
   return {
     update,
     startWave,
+    // Play one idle beat now (for tests and scripted moments).
+    playQuirk(name) {
+      if (QUIRKS.includes(name)) startQuirk(name)
+    },
     get waving() {
       return Boolean(wave)
     },
     get rigged() {
       return rigged
+    },
+    get quirk() {
+      return quirk
     },
     personality: p,
   }

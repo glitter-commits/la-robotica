@@ -97,6 +97,50 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Tested: compiled; -SocialTest -SocialDay=0 (story day) and =3 (quiet day): board, Gemma panel, Feed, Observe x2 shots in ai-playground/outputs/Town-board-feed-20-12-2026; converter asserts no Nova/Caishen speakers, no banned words
 - Next / unfinished: B opens the board (Tab kept as is); hearts = days greeted capped at 5 until step 1; moods are a daily pick unless a mind writes mood.json; story scenes, favours, callbacks and memory lines are in the JSON but not shown yet; "Dot's log" title in the old Tab panel still says Dot
 
+## 19/12/2026 · Claude (cloud) · Resident autonomy plan
+- Changed: plan only, no code. LaRobotica-outputs/autonomy-plan.md (Pino-style brain: local Town Brain + Ollama, per-resident memory/diary/mood/relations in Alt\Saved\Minds, schedule as fallback)
+- Tested: not tested (plan)
+- Next / unfinished: Ruby to approve milestone 1 "Nyx runs her own day" via CODE27 bridge
+
+## 20/12/2026 · Claude (cloud) · Web preview cheap fixes
+- Changed: new src/feed-panel.js (read-only TownLink Feed, F key) + index.html/style.css; tap a resident to hear a line (src/main.js); house style tags in the Homes card (src/homes-panel.js); footer says the full game is the Unreal build
+- Tested: npm run build, check-town.mjs pass; headless browser: 32 feed posts, 4 style tags, tap on Dirk showed his line, no page errors
+- Next / unfinished: web still doesn't draw the 20 Loop houses (so no tinting) or interiors; PR waits for Ruby's "merge"
+## 19/12/2026 · Claude (cloud) · Interiors plan (held)
+- Changed: plan only, no code. Project files LaRobotica-outputs/interiors-plan-19-12-2026.md (19 homes + 11 workplaces still need interiors; use Neon Moon, 80s stage, hand-painted shop; leave Sims/MiSide/Disney/Cobalt Loft)
+- Tested: GLB headers read for licence, size and tris; Unreal not opened
+- Next / unfinished: Ruby answers crystal/forest-zip origin and picks first rooms; repo interiors.json lacks Alt's clinic + alchemy entries
+
+## 20/12/2026 · Claude (cloud) · Glass HUD, Homes inspect, living Feed, loading bar (web only)
+- Changed: new src/hud/ (hud.css, toast, camera-glide, loading, avatar, icons, motion, index); rewrote src/homes-panel.js + src/feed-panel.js; index.html (loader, dock, focus chip); small hooks in src/main.js (world hooks, glide.apply after follow cam, 'larobotica:load-progress' events, feed.tick). exportHomes()/Copy for Unreal JSON unchanged
+- Tested: npm run build, check-town.mjs pass; headless Chromium desktop + phone: H/F keys, house tap glides camera, walking releases it, feed post drops + badge, post tap focuses author, Run/Wave visible, no page errors
+- Next / unfinished: web still has no Loop houses, so "inspect home" glides to the resident; sibling motion PR also sends load-progress (drop one reportLoad on merge); PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Web lighting, sky and Lantern Loop drawn
+- Changed: new src/sky.js, post.js (bloom + grade, ?post=off/on), lantern-lane.js, lane-layout.js, gum-trees.js; cycle.js rewritten (Aussie sun through the north, moon shadows, sky/fog/light keys by clock hour); town.js lit + shadows + calls the lane; places.js WORLD_LIMIT 82; minimap shows creek/lane/Loop; main.js 5 lines (post)
+- Tested: npm run build, check-town.mjs pass; headless shots at 9, 12, 17.5, 20.5, 21 h (desktop + Pixel 7); walked over the footbridge, creek blocks elsewhere; no page errors. sync-unreal not run (no Alt/ in cloud); no JSON changed
+- Next / unfinished: Loop homes are drawn from lantern-lane.json order (moves follow); residents still live/work in the village, nobody walks home yet; PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Web residents move naturally (Thread 2)
+- Changed: new src/gait.js (own walk speed, accel, bob, sway per resident), bubbles.js (talk/think/chat/phone/star over heads), dust.js, camera-feel.js (Shift-run FOV pull-back, cosy talk two-shot), liveliness.js; life.js (phone, stretch-arms, sky beats, neighbour glances, stride sway), npc.js (ease in/out, dawdles, neighbour chats, notice-and-nod), player.js (smooth accel/brake), main.js hooks + nearest-first 3-at-a-time resident loading
+- Tested: npm run build, check-town.mjs pass; headless desktop + Pixel 7 touch: run, Talk, bubbles, dust, no page errors; pose harness shots of phone/stretch/sky. Homes "Copy for Unreal" untouched
+- Next / unfinished: Unreal port of gait/bubbles not done; on phones the Feed/Homes buttons overlap the speech card (HUD lane); PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Phone speech-card fix, residents walk home to the Loop
+- Changed: new src/hud/speech-lift.js + hud.css (dock/arrivals lift above the speech card on phones); lane-layout.js doorSpot/routeBetween (lane, footbridge, ring road); schedule.js "home" = Loop door from homes.js, wind-down 20:00, wake 07:00, Gemma/Alannah default day; npc.js waypoints, brisk long walks, unstick side-step, go inside at night; Homes drawer glides to the house ("Find them" = resident). exportHomes untouched
+- Tested: npm run build, check-town.mjs pass; headless Pixel 7 + desktop: dock clear of card, house glide; clock 20:30→23:18 residents crossed the bridge, Kojima went inside; no page errors
+- Next / unfinished: Gwenyth sleeps above the repair shop per schedule (not her Loop house); Unreal has no walk-home yet; PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Gwenyth sleeps at her Loop house
+- Changed: src/data/town-schedule.json Gwenyth night location → "Gwenyth's home on Lantern Loop" (Ruby's yes)
+- Tested: npm run build, check-town.mjs pass; sync-unreal --check as shown in PR 42
+- Next / unfinished: run node scripts/sync-unreal.mjs on Ruby's PC so Unreal gets it
+
+## 20/12/2026 · Claude (cloud) · Status report: changelog, roadmap, screenshots
+- Changed: docs only, no code. Project files LaRobotica-outputs/status-20-12-2026/ (STATUS-20-12-2026.md + 6 fresh web screenshots)
+- Tested: npm run build; headless desktop + Pixel 7 shots from main after PR 42, no page errors; Unreal not opened
+- Next / unfinished: Ruby picks the next roadmap item; open PRs #13 and #32 still waiting
+
 ## 19/12/2026 · Claude (cloud) · Place menu + data checks for resident autonomy
 - Changed: new scripts/place-menu.mjs builds src/data/place-menu.json (38 places with Unreal site, interior, chill-spot hours, regulars; each resident's menu and usual day as place ids). New scripts/check-data.mjs (cross-file links, schedule spots, menu up to date, house-rule words). npm scripts check:data, place-menu. src/schedule.js exports placeKey/residentId, JSON import made Node-safe
 - Tested: npm run check:data, node scripts/check-town.mjs, npm run build all pass; broken interiors key caught as a failure. Not tested in Unreal
