@@ -135,3 +135,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/data/town-schedule.json Gwenyth night location → "Gwenyth's home on Lantern Loop" (Ruby's yes)
 - Tested: npm run build, check-town.mjs pass; sync-unreal --check as shown in PR 42
 - Next / unfinished: run node scripts/sync-unreal.mjs on Ruby's PC so Unreal gets it
+
+## 20/12/2026 · Claude (cloud) · Status report: changelog, roadmap, screenshots
+- Changed: docs only, no code. Project files LaRobotica-outputs/status-20-12-2026/ (STATUS-20-12-2026.md + 6 fresh web screenshots)
+- Tested: npm run build; headless desktop + Pixel 7 shots from main after PR 42, no page errors; Unreal not opened
+- Next / unfinished: Ruby picks the next roadmap item; open PRs #13 and #32 still waiting
