@@ -16,6 +16,8 @@ import {
   LineBasicMaterial,
   Mesh,
   MeshBasicMaterial,
+  MeshLambertMaterial,
+  PCFSoftShadowMap,
   MeshStandardMaterial,
   Object3D,
   PlaneGeometry,
@@ -29,6 +31,9 @@ import {
 import { buildings, facePoint } from './places.js'
 import { palette } from './palette.js'
 import { furnishTown, makeBench } from './yards.js'
+import { onLane } from './lane-layout.js'
+import { buildLanternLane } from './lantern-lane.js'
+import { createSky } from './sky.js'
 
 function mulberry32(seed) {
   return function rand() {
@@ -42,6 +47,7 @@ function mulberry32(seed) {
 
 function blocked(x, z, pad) {
   if (Math.hypot(x, z) < 8.2) return true
+  if (onLane(x, z, pad)) return true
   return buildings.some((building) => {
     const dx = Math.abs(x - building.x) - building.w / 2
     const dz = Math.abs(z - building.z) - building.d / 2
@@ -53,7 +59,9 @@ function blocked(x, z, pad) {
 export function createTown(scene) {
   const sky = new Color(palette.sky)
   scene.background = sky
-  scene.fog = new Fog(palette.sky, 34, 108)
+  scene.fog = new Fog(palette.sky, 45, 150)
+  const skyDome = createSky()
+  scene.add(skyDome.dome)
 
   const root = new Group()
   const obstacles = []
@@ -81,8 +89,10 @@ export function createTown(scene) {
   }
   const brightCache = new Map()
 
+  // Lit (Lambert) so the sun, shadows and lanterns read on everything; cycle.js still eases
+  // each colour toward its night shade after dark so the purple night look stays.
   function flat(color, night) {
-    const material = new MeshBasicMaterial({ color })
+    const material = new MeshLambertMaterial({ color })
     flats.push({ material, day: new Color(color), night: new Color(night) })
     return material
   }
@@ -95,32 +105,32 @@ export function createTown(scene) {
     return material
   }
 
-  const ground = new Mesh(new PlaneGeometry(104, 104), flat(palette.ground, 0x100818))
+  const ground = new Mesh(new PlaneGeometry(200, 200), flat(0x7a8452, 0x100818))
   ground.rotation.x = -Math.PI / 2
   root.add(ground)
 
-  const plaza = new Mesh(new CircleGeometry(8, 48), flat(0x3b3152, 0x1a1028))
+  const plaza = new Mesh(new CircleGeometry(8, 48), flat(0x8a7c8e, 0x1a1028))
   plaza.rotation.x = -Math.PI / 2
   plaza.position.y = 0.02
   root.add(plaza)
 
-  const innerRing = new Mesh(new RingGeometry(8.05, 9.15, 56), flat(0x6a5d78, 0x2a2234))
+  const innerRing = new Mesh(new RingGeometry(8.05, 9.15, 56), flat(0xb3a592, 0x2a2234))
   innerRing.rotation.x = -Math.PI / 2
   innerRing.position.y = 0.025
   root.add(innerRing)
 
-  const boulevard = new Mesh(new RingGeometry(14.4, 16.6, 64), flat(palette.path, 0x241428))
+  const boulevard = new Mesh(new RingGeometry(14.4, 16.6, 64), flat(0xa89478, 0x241428))
   boulevard.rotation.x = -Math.PI / 2
   boulevard.position.y = 0.02
   root.add(boulevard)
 
-  const outerRoad = new Mesh(new RingGeometry(23.4, 25.5, 72), flat(0x3e3154, 0x1c1228))
+  const outerRoad = new Mesh(new RingGeometry(23.4, 25.5, 72), flat(0x625c68, 0x1c1228))
   outerRoad.rotation.x = -Math.PI / 2
   outerRoad.position.y = 0.018
   root.add(outerRoad)
 
-  const spokeMat = flat(palette.path, 0x241428)
-  const spokeEdge = flat(0x2c223c, 0x140c1c)
+  const spokeMat = flat(0xa89478, 0x241428)
+  const spokeEdge = flat(0x6a5e58, 0x140c1c)
   for (const spec of buildings) {
     const angle = Math.atan2(spec.x, spec.z)
     const outer = Math.max(10, Math.hypot(spec.x, spec.z) - Math.max(spec.w, spec.d) * 0.45 - 1.2)
@@ -137,7 +147,7 @@ export function createTown(scene) {
   }
 
   const rand = mulberry32(20261216)
-  const cobble = new InstancedMesh(new CircleGeometry(0.34, 5), flat(0x4a3d60, 0x22182e), 120)
+  const cobble = new InstancedMesh(new CircleGeometry(0.34, 5), flat(0x9a8ca0, 0x22182e), 120)
   const cobbleDummy = new Object3D()
   let cobbleCount = 0
   while (cobbleCount < 120) {
@@ -551,11 +561,34 @@ export function createTown(scene) {
   moon.add(halo)
   root.add(sun, moon)
 
+  const glowList = Object.values(glows)
+  const lane = buildLanternLane({ root, flats, glows: glowList, obstacles, blocked })
+  // Everything solid casts and catches the sun's shadow; flat ground bits only catch it.
+  root.traverse((child) => {
+    if (!child.isMesh || child.material?.transparent) return
+    child.receiveShadow = true
+    const flatShape = child.geometry?.type && /Plane|Ring|Circle/.test(child.geometry.type)
+    if (!flatShape && child.geometry?.type !== 'BufferGeometry') child.castShadow = true
+  })
+
   scene.add(root)
   const ambient = new AmbientLight(0x8a74aa, 0.7)
   const hemi = new HemisphereLight(0xe4d8f4, 0x2a1838, 0.8)
   const sunLight = new DirectionalLight(0xfff1cc, 1.2)
   sunLight.position.set(-8, 18, 10)
+  sunLight.castShadow = true
+  const small = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+  sunLight.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048)
+  sunLight.shadow.camera.left = -26
+  sunLight.shadow.camera.right = 26
+  sunLight.shadow.camera.top = 26
+  sunLight.shadow.camera.bottom = -26
+  sunLight.shadow.camera.near = 1
+  sunLight.shadow.camera.far = 120
+  sunLight.shadow.bias = -0.0006
+  sunLight.shadow.normalBias = 0.04
+  sunLight.shadow.radius = 3
+  scene.add(sunLight.target)
   const lampLights = [
     new PointLight(palette.gold, 1.1, 18, 2),
     new PointLight(palette.gold, 0.9, 16, 2),
@@ -568,8 +601,11 @@ export function createTown(scene) {
   lampLights[3].position.set(fireAt.x, 1.2, fireAt.z)
   scene.add(ambient, hemi, sunLight, ...lampLights)
 
+  // Shared state cycle.js writes each frame (lampsOn, night) for the lane's lanterns.
+  const env = { lampsOn: 0, night: 0 }
   let flicker = 0
   function animate(dt) {
+    lane.animate(dt, env)
     flicker += dt
     const pulse = 1 + Math.sin(flicker * 10) * 0.12
     flames.forEach((flame, index) => {
@@ -580,7 +616,10 @@ export function createTown(scene) {
   return {
     obstacles,
     flats,
-    glows: Object.values(glows),
+    glows: glowList,
+    skyDome,
+    env,
+    shadowMapType: PCFSoftShadowMap,
     lampMaterial,
     stars,
     sun,
