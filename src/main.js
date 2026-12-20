@@ -16,6 +16,10 @@ import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
 import { createFeedPanel } from './feed-panel.js'
+import { createCameraGlide } from './hud/camera-glide.js'
+import { bindFocusChip, createWorldHooks, fillIcons } from './hud/index.js'
+import { createLoadingScreen } from './hud/loading.js'
+import { toast } from './hud/toast.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createMinimap } from './minimap.js'
@@ -39,23 +43,30 @@ const speechLine = document.querySelector('#speech-line')
 const mapCaption = document.querySelector('#map-caption')
 const talkButton = document.querySelector('#btn-wave')
 
-// Moving house is cosy and local: a short note in the status line, nothing else changes.
+// Status line notes (toasts in hud/toast.js now carry Homes and Feed news).
 let noteTimer = 0
-function showNote(text) {
-  status.textContent = text
-  noteTimer = 5
-}
+fillIcons()
+const loading = createLoadingScreen()
+// Homes and Feed reach the 3D town (camera glide, clock, who is doing what) through these hooks.
+const world = createWorldHooks()
 createHomesPanel({
   toggle: document.querySelector('#homes-toggle'),
   panel: document.querySelector('#homes-panel'),
-  onNote: showNote,
+  residents,
+  world,
 })
 
-createFeedPanel({
+const feedPanel = createFeedPanel({
   toggle: document.querySelector('#feed-toggle'),
   panel: document.querySelector('#feed-panel'),
   residents,
+  world,
 })
+
+// Progress for the loading screen (hud/loading.js listens for this).
+function reportLoad(done, total, label) {
+  window.dispatchEvent(new CustomEvent('larobotica:load-progress', { detail: { done, total, label } }))
+}
 
 function webglAvailable() {
   try {
@@ -70,6 +81,7 @@ function webglAvailable() {
 
 if (!webglAvailable()) {
   status.textContent = 'This browser cannot show the town. Turn WebGL on, or try Chrome, Firefox, or Safari.'
+  loading.fail(status.textContent)
 } else {
   mountTown()
 }
@@ -90,6 +102,17 @@ const cycle = createCycle({ ...town, renderer })
 let decor = null
 const player = createPlayer(scene)
 const follow = createFollowCamera(camera)
+const glide = createCameraGlide(camera)
+bindFocusChip(glide, world)
+let lastCycle = null
+world.now = () => lastCycle
+world.activity = (id) => npcs.find((npc) => npc.resident.id === id)?.activity ?? null
+world.release = () => glide.release()
+world.focus = (id, name) => {
+  if (id === PLAYER_ID) return glide.focus(() => player.group.position, name)
+  const npc = npcs.find((item) => item.resident.id === id)
+  return npc ? glide.focus(() => ({ x: npc.x, z: npc.z }), name) : false
+}
 const input = createInput()
 input.attachTouch(
   document.querySelector('#stick'),
@@ -251,6 +274,9 @@ async function loadOne(id) {
 }
 
 async function loadBodies() {
+  const total = npcs.length + 1
+  let done = 0
+  reportLoad(done, total, 'Waking Nova Kandy')
   try {
     const nova = await loadOne(PLAYER_ID)
     view.clips = nova ? nova.animations.map((clip) => clip.name) : []
@@ -258,6 +284,8 @@ async function loadBodies() {
   } catch (error) {
     console.warn('Could not load Nova Kandy', error)
   }
+  done += 1
+  reportLoad(done, total, 'Nova Kandy is ready')
 
   // Adore's CozyHarvest garden loads after Nova and alongside the residents.
   void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
@@ -271,6 +299,8 @@ async function loadBodies() {
   for (const npc of npcs) {
     await yieldFrame()
     const loaded = await loadOne(npc.resident.id)
+    done += 1
+    reportLoad(done, total, `${npc.resident.name} is here`)
     if (!loaded) {
       missing.push(npc.resident.id)
       continue
@@ -298,6 +328,7 @@ function boot() {
   }
   view.count = npcs.length
   status.textContent = 'The plaza is open.'
+  loading.ready()
   void loadBodies()
 }
 
@@ -313,10 +344,14 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000)
   last = now
   const control = input.snapshot()
+  // Walking takes the camera back from Homes/Feed inspect shots.
+  if (glide.active && (Math.abs(control.x) > 0.1 || Math.abs(control.z) > 0.1)) glide.release()
   const near = nearestNpc()
   if (control.wavePressed && near) showSpeech(near)
   const cycleInfo = cycle.update(dt)
   currentBlock = cycleInfo.block
+  lastCycle = cycleInfo
+  feedPanel.tick(cycleInfo)
   player.update(
     dt,
     control,
@@ -339,6 +374,7 @@ function frame(now) {
     camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)
   } else {
     follow.update(dt, player.group.position, player.yaw, town.obstacles)
+    glide.apply(dt, player.group.position, town.obstacles)
   }
 
   if (noteTimer > 0) noteTimer -= dt
@@ -379,5 +415,5 @@ function frame(now) {
 requestAnimationFrame(frame)
 boot()
 const neighbourNews = maybeNeighbourMove()
-if (neighbourNews) setTimeout(() => showNote(neighbourNews), 4000)
+if (neighbourNews) setTimeout(() => toast({ text: neighbourNews, icon: 'home' }), 4000)
 }

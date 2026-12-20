@@ -6,9 +6,27 @@
     <title>LaRobotica</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23150c1f'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ecc472'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/hud/hud.css" />
   </head>
   <body>
     <div id="app"></div>
+    <div id="loader" class="loader" role="progressbar" aria-label="Loading the town">
+      <div class="loader-card">
+        <img src="/headshots/nova-kandy.png" alt="" class="loader-face" />
+        <p class="eyebrow">LaRobotica</p>
+        <p class="loader-title">Loading the town…</p>
+        <div class="loader-track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loader-bar" class="loader-bar"></div></div>
+        <p id="loader-step" class="loader-step">Sweeping the plaza</p>
+      </div>
+    </div>
+    <div id="arrivals" class="arrivals" hidden>
+      <span id="arrivals-text">Neighbours arriving</span>
+      <span class="arrivals-track"><span id="arrivals-bar" class="arrivals-bar"></span></span>
+    </div>
+    <div id="focus-chip" class="focus-chip" hidden>
+      <span id="focus-text">Looking at</span>
+      <button type="button" id="focus-back">Back to Nova</button>
+    </div>
     <div class="hud">
       <header class="card title-card">
         <img id="nova-badge" src="/headshots/nova-kandy.png" alt="Nova Kandy" />
@@ -33,31 +51,36 @@
         <p id="speech-line"></p>
       </div>
     </div>
-    <button type="button" id="homes-toggle" class="homes-toggle" aria-controls="homes-panel" aria-expanded="false">Homes</button>
+    <nav class="dock" aria-label="Panels">
+      <button type="button" id="feed-toggle" class="dock-btn feed-toggle" aria-controls="feed-panel" aria-expanded="false"><span class="dock-icon" data-icon="feed"></span><span class="dock-label">Feed</span><kbd>F</kbd><span class="badge" hidden>0</span></button>
+      <button type="button" id="homes-toggle" class="dock-btn homes-toggle" aria-controls="homes-panel" aria-expanded="false"><span class="dock-icon" data-icon="home"></span><span class="dock-label">Homes</span><kbd>H</kbd></button>
+    </nav>
     <section id="homes-panel" class="card homes-panel" hidden aria-label="Lantern Lane homes">
       <header class="homes-head">
         <p class="eyebrow">Gum-Tree Lantern Lane</p>
         <button type="button" id="homes-close" class="homes-close" aria-label="Close">×</button>
       </header>
-      <p id="homes-hint" class="homes-hint"></p>
-      <ol id="homes-list" class="homes-list"></ol>
-      <label class="homes-wander"><input type="checkbox" id="homes-wander" /> Let neighbours move on their own now and then</label>
+      <div class="homes-scroll">
+        <p id="homes-hint" class="homes-hint"></p>
+        <div id="homes-detail" class="homes-detail" hidden></div>
+        <ol id="homes-list" class="homes-list"></ol>
+        <label class="homes-wander"><input type="checkbox" id="homes-wander" /> Let neighbours move on their own now and then</label>
+      </div>
       <div class="homes-actions">
-        <button type="button" id="homes-reset">Back to usual homes</button>
-        <button type="button" id="homes-copy">Copy for Unreal</button>
+        <button type="button" id="homes-reset"><span>Back to usual homes</span></button>
+        <button type="button" id="homes-copy" class="primary"><span>Copy for Unreal</span></button>
       </div>
     </section>
-    <button type="button" id="feed-toggle" class="homes-toggle feed-toggle" aria-controls="feed-panel" aria-expanded="false">Feed</button>
     <section id="feed-panel" class="card homes-panel feed-panel" hidden aria-label="TownLink Feed">
       <header class="homes-head">
-        <p class="eyebrow">TownLink Feed</p>
+        <p class="eyebrow"><span class="live-dot"></span>TownLink Feed</p>
         <button type="button" id="feed-close" class="homes-close" aria-label="Close">×</button>
       </header>
       <ol id="feed-list" class="feed-list"></ol>
     </section>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys">WASD or arrows · Shift to run · E to wave, or to talk up close · tap someone to hear them · H for homes · F for feed · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> wave or talk · tap someone to hear them · <kbd>H</kbd> homes · <kbd>F</kbd> feed · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
       <p class="keys">This is a simple preview. The full game is the Unreal build.</p>
     </footer>
     <div class="touch" id="touch">
