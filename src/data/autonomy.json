@@ -1,0 +1,10 @@
+{
+  "about": "Which residents run their own day Pino-style first (they pick daily stops from place-menu.json; their usual day is only the fallback). The Unreal autonomy build on Ruby's PC reads this. Everyone else follows their usual day until they get a brain.",
+  "firstGeneration": {
+    "residents": ["nyx", "zendaya"],
+    "notes": {
+      "nyx": "Milestone 1 in the autonomy plan (19/12/2026): Nyx runs her own day, brain is CODE27 via the Nyx Bridge.",
+      "zendaya": "Rue Bennett. Added as another first-generation Pino replica at Ruby's word, 20/12/2026. Her brain is not chosen yet."
+    }
+  }
+}

@@ -2,7 +2,7 @@
 // src/data/lantern-lane.json is the default order. Moves made in the game are saved in this
 // browser only (localStorage), so the data file never changes and "Back to default" always works.
 // exportHomes() gives the current order in the same shape as lantern-lane.json, so Unreal can read it.
-import lanternLane from './data/lantern-lane.json'
+import lanternLane from './data/lantern-lane.json' with { type: 'json' }
 
 const STORAGE_KEY = 'larobotica.homes.v1'
 const defaults = lanternLane.homes.map((home) => ({ ...home }))

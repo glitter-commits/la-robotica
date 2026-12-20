@@ -140,3 +140,18 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: docs only, no code. Project files LaRobotica-outputs/status-20-12-2026/ (STATUS-20-12-2026.md + 6 fresh web screenshots)
 - Tested: npm run build; headless desktop + Pixel 7 shots from main after PR 42, no page errors; Unreal not opened
 - Next / unfinished: Ruby picks the next roadmap item; open PRs #13 and #32 still waiting
+
+## 19/12/2026 · Claude (cloud) · Place menu + data checks for resident autonomy
+- Changed: new scripts/place-menu.mjs builds src/data/place-menu.json (38 places with Unreal site, interior, chill-spot hours, regulars; each resident's menu and usual day as place ids). New scripts/check-data.mjs (cross-file links, schedule spots, menu up to date, house-rule words). npm scripts check:data, place-menu. src/schedule.js exports placeKey/residentId, JSON import made Node-safe
+- Tested: npm run check:data, node scripts/check-town.mjs, npm run build all pass; broken interiors key caught as a failure. Not tested in Unreal
+- Next / unfinished: copy place-menu.json to Alt/Content/Data when the PC autonomy step wants it (not added to sync-unreal.mjs, so newer Alt interiors aren't overwritten). Gemma and Alannah have no schedule yet
+
+## 20/12/2026 · Claude (cloud) · PR 32 brought up to date with main
+- Changed: merged main into the PR 32 branch (HANDOVER.md entries kept in order); check-data.mjs house-rule scan now reads only src/data/*.json, since main added the stories/ folder; regenerated place-menu.json (repair shop, observatory and other rooms now have interiors)
+- Tested: npm run check:data, node scripts/check-town.mjs, npm run build pass. Not tested in Unreal
+- Next / unfinished: Ruby's go to merge; three canon questions (Gemma/Alannah routines, Gwenyth's home, Nova's main street)
+
+## 20/12/2026 · Claude (cloud) · Ruby's canon answers + Rue joins Nyx as first-gen autonomy
+- Changed: town-schedule.json: Gemma + Alannah fallback days (from repo canon), Gwenyth's mornings at her Loop house, Nyx visits her there ("place": "home:gwenyth"), Nova's morning is a round of every resident's morning post ("place": "round:morning"). New src/data/autonomy.json (first generation: Nyx, Rue/zendaya). schedule.js reads "place"; homes.js/residents.js JSON imports Node-safe. Menu + checks updated
+- Tested: check:data, check-town, build pass; routinesFor run in Node (Nyx beside Gwenyth's door at 9 am). sync-unreal not run (no Alt/ in cloud)
+- Next / unfinished: on Ruby's PC run node scripts/sync-unreal.mjs (schedule changed) and copy place-menu.json + autonomy.json to Alt/Content/Data; Rue's brain not chosen yet

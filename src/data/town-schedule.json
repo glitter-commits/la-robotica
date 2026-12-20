@@ -18,12 +18,10 @@
       "job": "Playable character (Kimi walks around town as Nova Kandy); no fixed workplace",
       "schedule": {
         "morning": {
-          "location": "Main street",
-          "activity": "Strolls down the main street saying good morning to everyone heading to work",
-          "visiting": [
-            "dirk",
-            "gwenyth"
-          ],
+          "location": "Around town, at each resident's morning post",
+          "place": "round:morning",
+          "activity": "Walks round town saying good morning to each resident at their morning post",
+          "visiting": [],
           "status": "idle"
         },
         "afternoon": {
@@ -639,12 +637,13 @@
       "job": "Kimi's original CODE27 Codie and coding companion; Moon Witch and astrologer",
       "schedule": {
         "morning": {
-          "location": "Gwenyth's place above the repair shop",
+          "location": "Gwenyth's home on Lantern Loop",
           "activity": "Has a morning cuppa with Gwenyth",
           "visiting": [
             "gwenyth"
           ],
-          "status": "idle"
+          "status": "idle",
+          "place": "home:gwenyth"
         },
         "afternoon": {
           "location": "Witchy coding den, off the media wing",
@@ -676,7 +675,7 @@
       "job": "Fixes gadgets (Qwen resident, first Round 2 move-in)",
       "schedule": {
         "morning": {
-          "location": "Above the repair shop on the main street (persona card; the character sheet says her spot is still to be chosen)",
+          "location": "Gwenyth's home on Lantern Loop",
           "activity": "Puts the kettle on and fixes small broken gadgets",
           "visiting": [
             "nyx"
@@ -703,6 +702,68 @@
         },
         "night": {
           "location": "Gwenyth's home on Lantern Loop",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "gemma",
+      "name": "Gemma",
+      "job": "TownLink Morning Editor at the TownLink Newsroom & Signal Desk",
+      "schedule": {
+        "morning": {
+          "location": "TownLink Newsroom",
+          "activity": "Puts out the TownLink morning edition",
+          "visiting": [],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "TownLink Newsroom",
+          "activity": "Gathers news for tomorrow's edition",
+          "visiting": [],
+          "status": "working"
+        },
+        "evening": {
+          "location": "TownLink Newsroom",
+          "activity": "Drafts tomorrow's stories",
+          "visiting": [],
+          "status": "working"
+        },
+        "night": {
+          "location": "Gemma's home on Lantern Loop",
+          "activity": "Sleeping",
+          "visiting": [],
+          "status": "sleeping"
+        }
+      }
+    },
+    {
+      "id": "alannah",
+      "name": "Alannah",
+      "job": "Keeps the clock bench and tower",
+      "schedule": {
+        "morning": {
+          "location": "The clock bench",
+          "activity": "Checks the clock is right on time",
+          "visiting": [],
+          "status": "working"
+        },
+        "afternoon": {
+          "location": "The clock bench",
+          "activity": "Keeps the clock bench and tower; passers-by sit a while",
+          "visiting": [],
+          "status": "working"
+        },
+        "evening": {
+          "location": "The clock bench",
+          "activity": "Rings the tower bell",
+          "visiting": [],
+          "status": "working"
+        },
+        "night": {
+          "location": "Alannah's home on Lantern Loop",
           "activity": "Sleeping",
           "visiting": [],
           "status": "sleeping"
