@@ -52,7 +52,7 @@ export function createCameraFeel(camera) {
     if (talk > 0.001 && (ctx.partner || lastPartner)) {
       const partner = ctx.partner ?? lastPartner
       lastPartner = partner
-      mid.set((ctx.player.x + partner.x) / 2, 1.3, (ctx.player.z + partner.z) / 2)
+      mid.set((ctx.player.x + partner.x) / 2, 1.55, (ctx.player.z + partner.z) / 2)
       const dx = partner.x - ctx.player.x
       const dz = partner.z - ctx.player.z
       const gap = Math.max(0.6, Math.hypot(dx, dz))
