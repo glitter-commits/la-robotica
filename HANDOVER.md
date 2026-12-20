@@ -120,3 +120,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/sky.js, post.js (bloom + grade, ?post=off/on), lantern-lane.js, lane-layout.js, gum-trees.js; cycle.js rewritten (Aussie sun through the north, moon shadows, sky/fog/light keys by clock hour); town.js lit + shadows + calls the lane; places.js WORLD_LIMIT 82; minimap shows creek/lane/Loop; main.js 5 lines (post)
 - Tested: npm run build, check-town.mjs pass; headless shots at 9, 12, 17.5, 20.5, 21 h (desktop + Pixel 7); walked over the footbridge, creek blocks elsewhere; no page errors. sync-unreal not run (no Alt/ in cloud); no JSON changed
 - Next / unfinished: Loop homes are drawn from lantern-lane.json order (moves follow); residents still live/work in the village, nobody walks home yet; PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Web residents move naturally (Thread 2)
+- Changed: new src/gait.js (own walk speed, accel, bob, sway per resident), bubbles.js (talk/think/chat/phone/star over heads), dust.js, camera-feel.js (Shift-run FOV pull-back, cosy talk two-shot), liveliness.js; life.js (phone, stretch-arms, sky beats, neighbour glances, stride sway), npc.js (ease in/out, dawdles, neighbour chats, notice-and-nod), player.js (smooth accel/brake), main.js hooks + nearest-first 3-at-a-time resident loading
+- Tested: npm run build, check-town.mjs pass; headless desktop + Pixel 7 touch: run, Talk, bubbles, dust, no page errors; pose harness shots of phone/stretch/sky. Homes "Copy for Unreal" untouched
+- Next / unfinished: Unreal port of gait/bubbles not done; on phones the Feed/Homes buttons overlap the speech card (HUD lane); PR waits for Ruby's go

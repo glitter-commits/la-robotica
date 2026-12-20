@@ -23,6 +23,7 @@ import { createLoadingScreen } from './hud/loading.js'
 import { toast } from './hud/toast.js'
 import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
+import { createLiveliness } from './liveliness.js'
 import { createMinimap } from './minimap.js'
 import { greetingFor } from './life.js'
 import { createNpc } from './npc.js'
@@ -136,6 +137,7 @@ const npcs = []
 const missing = []
 const minimap = createMinimap(document.querySelector('#map'), residents)
 let speechTimer = 0
+const lively = createLiveliness({ scene, camera, player, npcs })
 let speechId = null
 let speechIndex = 0
 
@@ -228,6 +230,7 @@ function showSpeech(npc) {
   speech.hidden = false
   speechTimer = 6.5
   npc.wave({ x: player.group.position.x, z: player.group.position.z })
+  lively.talk(npc)
 }
 
 // Tap (or click) a resident to hear one of their lines, from any distance.
@@ -298,14 +301,23 @@ async function loadBodies() {
     })
     .catch((error) => console.warn('Could not dress the town', error))
 
-  for (const npc of npcs) {
+  // Nearest neighbours first, three downloads at a time, so the people around Nova
+  // swap from stand-ins to their real bodies within a few seconds.
+  const queue = npcs.slice().sort((a, b) =>
+    Math.hypot(a.x - player.group.position.x, a.z - player.group.position.z) -
+    Math.hypot(b.x - player.group.position.x, b.z - player.group.position.z))
+  await Promise.all([0, 1, 2].map(async () => {
+    while (queue.length) await loadResident(queue.shift())
+  }))
+
+  async function loadResident(npc) {
     await yieldFrame()
     const loaded = await loadOne(npc.resident.id)
     done += 1
     reportLoad(done, total, `${npc.resident.name} is here`)
     if (!loaded) {
       missing.push(npc.resident.id)
-      continue
+      return
     }
     try {
       if (!npc.adoptModel(loaded)) missing.push(npc.resident.id)
@@ -368,15 +380,18 @@ function frame(now) {
       x: player.group.position.x,
       z: player.group.position.z,
       radius: 0.45,
-    }, routines[npc.resident.id])
+    }, routines[npc.resident.id], npcs)
   }
+  lively.update(dt, { near, block: cycleInfo.block, dark: cycleInfo.block === 'night' })
   if (town.animate) town.animate(dt)
   decor?.update(dt, cycleInfo)
+  lively.beforeCamera(Boolean(cameraHold))
   if (cameraHold) {
     camera.position.set(cameraHold.px, cameraHold.py, cameraHold.pz)
     camera.lookAt(cameraHold.lx, cameraHold.ly, cameraHold.lz)
   } else {
     follow.update(dt, player.group.position, player.yaw, town.obstacles)
+    lively.afterCamera(dt, town.obstacles)
     glide.apply(dt, player.group.position, town.obstacles)
   }
 
