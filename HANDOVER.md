@@ -115,3 +115,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: new src/hud/ (hud.css, toast, camera-glide, loading, avatar, icons, motion, index); rewrote src/homes-panel.js + src/feed-panel.js; index.html (loader, dock, focus chip); small hooks in src/main.js (world hooks, glide.apply after follow cam, 'larobotica:load-progress' events, feed.tick). exportHomes()/Copy for Unreal JSON unchanged
 - Tested: npm run build, check-town.mjs pass; headless Chromium desktop + phone: H/F keys, house tap glides camera, walking releases it, feed post drops + badge, post tap focuses author, Run/Wave visible, no page errors
 - Next / unfinished: web still has no Loop houses, so "inspect home" glides to the resident; sibling motion PR also sends load-progress (drop one reportLoad on merge); PR waits for Ruby's go
+
+## 20/12/2026 · Claude (cloud) · Web residents move naturally (Thread 2)
+- Changed: new src/gait.js (own walk speed, accel, bob, sway per resident), bubbles.js (talk/think/chat/phone/star over heads), dust.js, camera-feel.js (Shift-run FOV pull-back, cosy talk two-shot), liveliness.js; life.js (phone, stretch-arms, sky beats, neighbour glances, stride sway), npc.js (ease in/out, dawdles, neighbour chats, notice-and-nod), player.js (smooth accel/brake), main.js hooks + nearest-first 3-at-a-time resident loading
+- Tested: npm run build, check-town.mjs pass; headless desktop + Pixel 7 touch: run, Talk, bubbles, dust, no page errors; pose harness shots of phone/stretch/sky. Homes "Copy for Unreal" untouched
+- Next / unfinished: Unreal port of gait/bubbles not done; on phones the Feed/Homes buttons overlap the speech card (HUD lane); PR waits for Ruby's go

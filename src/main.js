@@ -299,14 +299,23 @@ async function loadBodies() {
     })
     .catch((error) => console.warn('Could not dress the town', error))
 
-  for (const npc of npcs) {
+  // Nearest neighbours first, three downloads at a time, so the people around Nova
+  // swap from stand-ins to their real bodies within a few seconds.
+  const queue = npcs.slice().sort((a, b) =>
+    Math.hypot(a.x - player.group.position.x, a.z - player.group.position.z) -
+    Math.hypot(b.x - player.group.position.x, b.z - player.group.position.z))
+  await Promise.all([0, 1, 2].map(async () => {
+    while (queue.length) await loadResident(queue.shift())
+  }))
+
+  async function loadResident(npc) {
     await yieldFrame()
     const loaded = await loadOne(npc.resident.id)
     done += 1
     reportLoad(done, total, `${npc.resident.name} is here`)
     if (!loaded) {
       missing.push(npc.resident.id)
-      continue
+      return
     }
     try {
       if (!npc.adoptModel(loaded)) missing.push(npc.resident.id)
