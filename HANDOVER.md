@@ -175,3 +175,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: models/props/kaykit-furniture.glb, kaykit-mixed.glb, kaykit-nature.glb plus CC0 licences; src/kaykit.js dresses yards, the sesh pavilion and town greenery; interiors.json kaykit lists on music, alchemy, newsroom, cafe, lounge, records, repair; public/credits.html
 - Tested: check:data, check-town, npm run build pass; dist 30.07 → 30.32 MB; headless Chrome on 14 spots, 38 props and 49 plants, no console errors. Unreal not touched
 - Next / unfinished: Ruby's go to merge; Unreal will not spawn the kaykit lists until those meshes are imported
+
+## 21/12/2026 · Cursor · Neon city and European town block
+- Changed: src/decor.js places cybercity-2099.glb and european-town-block.glb on the west paddock (clear of the lane, creek and Loop); public/credits.html (Animateria CC BY 4.0, Katydid Sketchfab Standard); src/main.js records when decor has loaded
+- Tested: check:data, check-town, npm run build pass; headless Chrome desktop and 360px at midnight, both models on the ground, no console errors. Unreal not touched
+- Next / unfinished: Ruby's go to merge; Unreal does not load these two GLBs
