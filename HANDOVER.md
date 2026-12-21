@@ -165,3 +165,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/data/town-layout.json new placeActions (per building: action id, label, who = resident ids or "anyone"; e.g. den/debug_signal nyx, townlink-desk/publish_bulletin gemma, clock-bench/tune_chimes alannah); place-menu.mjs copies them to places[].actions + residents[].can; check-data.mjs validates ids. Copy for Unreal / lantern-lane untouched
 - Tested: check:data, check-town, build pass; sync-unreal --check not runnable in cloud (no Alt/)
 - Next / unfinished: Unreal mind reads can-list (Remote Control thread work); PR waits for Ruby's go
+
+## 21/12/2026 · Claude (cloud) · Door awnings no longer float or cut through heads
+- Changed: src/yards.js addAwning: canopy raised from 1.72 m to 2.05 m (or 0.3 m under the eaves on low buildings), depth 0.85 → 0.52 so it clears the hanging sign, two trim brackets under it; showreel trailer files in project files larobotica-trailer/ (not in repo)
+- Tested: npm run build, check-town.mjs, check:data pass; headless close-ups at Lil Wayne, Kojima, GLaDOS, Moira fronts: residents' heads clear the canopy, brackets visible. Unreal not touched
+- Next / unfinished: PR waits for Ruby's go; Unreal houses may need the same canopy change
