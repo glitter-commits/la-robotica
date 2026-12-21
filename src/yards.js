@@ -303,10 +303,29 @@ function addDoor(ctx, spec, dark, stone, trim) {
   addBox(ctx.root, stone, spec.kind === 'garage' ? 3.4 : 1.7, 0.12, 0.42, stepB.x, stepB.y, stepB.z, stepB.rot)
 }
 
-function addAwning(ctx, spec, material) {
-  const point = facePoint(spec, 0.55, spec.kind === 'garage' ? 0.7 : 0, 1.72)
+// Door canopy: above head height (residents are about 1.75 m tall), tucked under the eaves,
+// short enough to clear the hanging sign, and held up by two brackets so it never floats.
+function addAwning(ctx, spec, material, trim) {
+  const point = facePoint(spec, 0, spec.kind === 'garage' ? 0.7 : 0, 0)
   const width = spec.kind === 'garage' ? 2.8 : spec.kind === 'hall' ? 2.4 : 1.55
-  addBox(ctx.root, material, width, 0.07, 0.85, point.x, point.y, point.z, point.rot)
+  const y = Math.min(2.05, spec.h - 0.3)
+  const depth = 0.52
+  const group = new Group()
+  group.position.set(point.x, 0, point.z)
+  group.rotation.y = point.rot
+  const plank = new Mesh(new BoxGeometry(width, 0.07, depth), material)
+  plank.position.set(0, y, 0.02 + depth / 2)
+  group.add(plank)
+  const dz = depth - 0.08
+  const dy = 0.3
+  const length = Math.hypot(dz, dy)
+  for (const side of [-1, 1]) {
+    const bracket = new Mesh(new BoxGeometry(0.06, 0.06, length), trim)
+    bracket.position.set(side * (width / 2 - 0.12), y - 0.035 - dy / 2, 0.03 + dz / 2)
+    bracket.rotation.x = -Math.atan2(dy, dz)
+    group.add(bracket)
+  }
+  ctx.root.add(group)
 }
 
 function addSign(ctx, spec, trim) {
@@ -719,7 +738,7 @@ export function furnishTown(ctx, buildings) {
       addChimney(group, spec, stone, trim)
     }
     addDoor(ctx, spec, dark, stone, trim)
-    addAwning(ctx, spec, ctx.flat(colors.awning, colors.night))
+    addAwning(ctx, spec, ctx.flat(colors.awning, colors.night), trim)
     addWindows(ctx, spec, colors.glow)
     addSign(ctx, spec, trim)
   }
