@@ -326,6 +326,8 @@ async function loadBodies() {
   void dressTown(scene, town.obstacles)
     .then((dressed) => {
       decor = dressed
+      view.decor = dressed.root.children.map((child) => child.name)
+      view.decorSpans = dressed.root.children.map((child) => ({ name: child.name, ...child.userData.span }))
     })
     .catch((error) => console.warn('Could not dress the town', error))
 
