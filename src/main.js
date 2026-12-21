@@ -13,6 +13,7 @@ import {
 import { createCycle } from './cycle.js'
 import { createPost } from './post.js'
 import { dressTown } from './decor.js'
+import { applyLook, dressKaykit } from './kaykit.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
@@ -106,6 +107,7 @@ const post = createPost(renderer, scene, camera)
 const cycle = createCycle({ ...town, renderer, camera, post })
 let decor = null
 const player = createPlayer(scene)
+applyLook(player)
 const follow = createFollowCamera(camera)
 const glide = createCameraGlide(camera)
 bindFocusChip(glide, world)
@@ -306,6 +308,9 @@ async function loadBodies() {
 
   // Adore's CozyHarvest garden loads after Nova and alongside the residents.
   void plantGarden(scene, town.obstacles).catch((error) => console.warn('Could not plant the garden', error))
+  // KayKit props are a few hundred KB, so they dress the town with the garden
+  // instead of waiting behind the resident downloads.
+  void dressKaykit(scene, town.obstacles).catch((error) => console.warn('Could not place KayKit props', error))
   // Nearest neighbours first, three downloads at a time, so the people around Nova
   // swap from stand-ins to their real bodies within a few seconds.
   const queue = npcs.slice().sort((a, b) =>

@@ -170,3 +170,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/yards.js addAwning: canopy raised from 1.72 m to 2.05 m (or 0.3 m under the eaves on low buildings), depth 0.85 → 0.52 so it clears the hanging sign, two trim brackets under it; showreel trailer files in project files larobotica-trailer/ (not in repo)
 - Tested: npm run build, check-town.mjs, check:data pass; headless close-ups at Lil Wayne, Kojima, GLaDOS, Moira fronts: residents' heads clear the canopy, brackets visible. Unreal not touched
 - Next / unfinished: PR waits for Ruby's go; Unreal houses may need the same canopy change
+
+## 21/12/2026 · Cursor · KayKit props and greenery (web only)
+- Changed: models/props/kaykit-furniture.glb, kaykit-mixed.glb, kaykit-nature.glb plus CC0 licences; src/kaykit.js dresses yards, the sesh pavilion and town greenery; interiors.json kaykit lists on music, alchemy, newsroom, cafe, lounge, records, repair; public/credits.html
+- Tested: check:data, check-town, npm run build pass; dist 30.07 → 30.32 MB; headless Chrome on 14 spots, 38 props and 49 plants, no console errors. Unreal not touched
+- Next / unfinished: Ruby's go to merge; Unreal will not spawn the kaykit lists until those meshes are imported
