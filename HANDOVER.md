@@ -180,3 +180,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/decor.js places cybercity-2099.glb and european-town-block.glb on the west paddock (clear of the lane, creek and Loop); public/credits.html (Animateria CC BY 4.0, Katydid Sketchfab Standard); src/main.js records when decor has loaded
 - Tested: check:data, check-town, npm run build pass; headless Chrome desktop and 360px at midnight, both models on the ground, no console errors. Unreal not touched
 - Next / unfinished: Ruby's go to merge; Unreal does not load these two GLBs
+
+## 21/12/2026 · Cursor · Web favours, memory lines, opening story
+- Changed: src/town-bonds.js, bond-session.js, bond-hud.js, memory-lines.js, town-bonds.test.js; main.js, index.html, hud.css. Hearts rise once each in-game day, cap 5, no decay
+- Tested: npm test 13/13, check:data, npm run build; Playwright 1280×800 and 360×800, favour plus The Spare Chair, no console errors. Unreal not touched
+- Next / unfinished: PR waits for Ruby's go; after the scene, that resident's story callback plays on the next hello

@@ -102,6 +102,7 @@ h1 {
 
 /* Speech card: a glass bubble with a little tail, instead of the old painted bubble. */
 .speech-card {
+  align-items: flex-start;
   padding: 14px 20px 14px 14px;
   min-height: 0;
   border: 1px solid var(--glass-edge);
@@ -145,6 +146,193 @@ h1 {
   font-family: Georgia, "Iowan Old Style", Palatino, serif;
   font-size: 1.02rem;
   color: var(--ink);
+}
+
+.speech-face {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex: none;
+}
+
+.speech-face img,
+.monogram {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  background: #3a2748;
+  color: var(--gold);
+  font-family: var(--ui-font);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.monogram[hidden],
+.speech-face img[hidden] {
+  display: none;
+}
+
+.speech-kicker,
+.favour-kicker {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-family: var(--ui-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.speech-hearts {
+  display: flex;
+  gap: 3px;
+  margin: 0 0 6px;
+  line-height: 1;
+}
+
+.speech-hearts .heart {
+  color: rgba(236, 196, 114, 0.28);
+  font-size: 0.82rem;
+}
+
+.speech-hearts .heart.is-lit {
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(236, 196, 114, 0.55);
+}
+
+.favour {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-edge);
+}
+
+#favour-text,
+.favour-reply,
+#story-line {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.favour-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.favour-choices button,
+.story-next {
+  font: inherit;
+  font-family: var(--ui-font);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.favour-choices button:hover,
+.story-next:hover {
+  background: rgba(236, 196, 114, 0.32);
+}
+
+.favour-reply {
+  margin-top: 8px;
+}
+
+.story-card {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  top: calc(128px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 28px));
+  max-height: min(68vh, 520px);
+  overflow: auto;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08), transparent 42%), var(--glass-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  font-family: var(--ui-font);
+}
+
+.story-card[hidden] {
+  display: none;
+}
+
+.story-card h2 {
+  margin: 2px 0 4px;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.story-place {
+  margin: 0 0 12px;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+}
+
+.story-body {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+#story-who {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-family: var(--ui-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.story-next {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
+
+@media (max-width: 480px) {
+  .speech-face,
+  .speech-face img,
+  .monogram {
+    width: 56px;
+    height: 56px;
+  }
+
+  .favour-choices {
+    flex-direction: column;
+  }
+
+  .favour-choices button {
+    width: 100%;
+  }
+
+  .story-card {
+    top: calc(108px + env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - 108px - var(--stick-size) - 48px - env(safe-area-inset-bottom, 0px));
+  }
+
+  .story-card h2 {
+    font-size: 1.24rem;
+  }
 }
 
 /* Help bar with key chips. */

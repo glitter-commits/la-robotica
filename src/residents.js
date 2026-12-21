@@ -81,9 +81,34 @@ const capsule = new CapsuleGeometry(0.26, 1.16, 4, 8)
 export const PLAYER_ID = 'nova-kandy'
 export const TALK_RADIUS = 2.35
 
+// Gemma and Alannah don't have a headshot in the repo yet. An empty string
+// means "draw a monogram" so the page never requests a missing portrait.
+const portraits = new Set([
+  'adore-delano',
+  'bon-scott',
+  'caishen-ye',
+  'deadmau5',
+  'dirk',
+  'dr-house',
+  'elle-woods',
+  'glados',
+  'gwenyth',
+  'joe-goldberg',
+  'kojima',
+  'lil-wayne',
+  'moira-rose',
+  'nova-kandy',
+  'nyx',
+  'ruby-da-cherry',
+  'rue-bennett',
+  'walter-mercado',
+  'wheatley',
+])
+
 export function portraitSrc(id) {
-  if (id === 'zendaya') return '/headshots/rue-bennett.png'
-  return `/headshots/${id}.png`
+  const file = id === 'zendaya' ? 'rue-bennett' : id
+  if (!portraits.has(file)) return ''
+  return `/headshots/${file}.png`
 }
 
 function spot(buildingId, lateral = 0, gap = 0.95) {

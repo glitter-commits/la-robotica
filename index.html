@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -45,12 +45,39 @@
       </aside>
     </div>
     <div id="speech" class="speech-card" hidden>
-      <img id="speech-portrait" alt="" />
+      <div class="speech-face">
+        <img id="speech-portrait" alt="" />
+        <span id="speech-monogram" class="monogram" hidden></span>
+      </div>
       <div class="speech-copy">
+        <p id="speech-kicker" class="speech-kicker" hidden>Remembers you</p>
         <p id="speech-who"></p>
+        <p id="speech-hearts" class="speech-hearts" aria-label="0 of 5 hearts"></p>
         <p id="speech-line"></p>
+        <div id="favour" class="favour" hidden>
+          <p class="favour-kicker">A small favour</p>
+          <p id="favour-text"></p>
+          <div id="favour-choices" class="favour-choices"></div>
+          <p id="favour-reply" class="favour-reply" hidden></p>
+        </div>
       </div>
     </div>
+    <section id="story" class="story-card" hidden aria-labelledby="story-title">
+      <p class="eyebrow">A little story</p>
+      <h2 id="story-title"></h2>
+      <p id="story-place" class="story-place"></p>
+      <div class="story-body">
+        <div class="speech-face">
+          <img id="story-portrait" alt="" />
+          <span id="story-monogram" class="monogram" hidden></span>
+        </div>
+        <div class="story-copy">
+          <p id="story-who"></p>
+          <p id="story-line"></p>
+        </div>
+      </div>
+      <button type="button" id="story-next" class="story-next">Continue</button>
+    </section>
     <nav class="dock" aria-label="Panels">
       <button type="button" id="feed-toggle" class="dock-btn feed-toggle" aria-controls="feed-panel" aria-expanded="false"><span class="dock-icon" data-icon="feed"></span><span class="dock-label">Feed</span><kbd>F</kbd><span class="badge" hidden>0</span></button>
       <button type="button" id="homes-toggle" class="dock-btn homes-toggle" aria-controls="homes-panel" aria-expanded="false"><span class="dock-icon" data-icon="home"></span><span class="dock-label">Homes</span><kbd>H</kbd></button>
