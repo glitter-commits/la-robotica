@@ -5,6 +5,7 @@ const wrap = (body) =>
 export const icons = {
   home: wrap('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'),
   feed: wrap('<path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
+  cards: wrap('<rect x="4" y="6" width="10" height="14" rx="1.6"/><rect x="10" y="4" width="10" height="14" rx="1.6"/>'),
   close: wrap('<path d="M6 6l12 12M18 6 6 18"/>'),
   swap: wrap('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
   reset: wrap('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>'),

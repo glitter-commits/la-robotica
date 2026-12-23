@@ -18,6 +18,7 @@ import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
 import { createFeedPanel } from './feed-panel.js'
+import { createKittensTable } from './exploding-kittens-ui.js'
 import { createCameraGlide } from './hud/camera-glide.js'
 import { bindFocusChip, createWorldHooks, fillIcons } from './hud/index.js'
 import { createLoadingScreen } from './hud/loading.js'
@@ -72,6 +73,10 @@ const feedPanel = createFeedPanel({
   panel: document.querySelector('#feed-panel'),
   residents,
   world,
+})
+
+createKittensTable({
+  toggle: document.querySelector('#kittens-toggle'),
 })
 
 // Progress for the loading screen (hud/loading.js listens for this).

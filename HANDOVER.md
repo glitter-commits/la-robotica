@@ -185,3 +185,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/town-bonds.js, bond-session.js, bond-hud.js, memory-lines.js, town-bonds.test.js; main.js, index.html, hud.css. Hearts rise once each in-game day, cap 5, no decay
 - Tested: npm test 13/13, check:data, npm run build; Playwright 1280×800 and 360×800, favour plus The Spare Chair, no console errors. Unreal not touched
 - Next / unfinished: PR waits for Ruby's go; after the scene, that resident's story callback plays on the next hello
+
+## 23/12/2026 · Cursor · Exploding Kittens table
+- Changed: src/exploding-kittens.js, exploding-kittens-ai.js, exploding-kittens-ui.js, exploding-kittens.css, exploding-kittens.test.js; Cards dock + K key in index.html/main.js; CHANGELOG.md
+- Tested: npm test 22/22, check:data, check-town, npm run build; Playwright 1280×800 and 360×800 entry, table, See the Future and Defuse, no console errors. Unreal not touched
+- Next / unfinished: PR waits for Ruby's go; Unreal lounge does not open this web table yet
