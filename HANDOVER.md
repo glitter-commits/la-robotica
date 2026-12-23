@@ -195,3 +195,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: 15 public GLBs in models/interiors, models/decor, models/props; src/interiors.js, hangout-props.js, web-interiors.json; Homes Look inside; credits.html. Wheatley sphere left out. cybercity-2099.glb kept.
 - Tested: npm test 24/24, check:data, check-town, npm run build; Playwright 1280×800 and 360×800 town, Moira's loft, Kittens table, no console errors or failed requests
 - Next / unfinished: PR waits for Ruby's go; Unreal still uses its own LoopInteriors meshes
+
+## 24/12/2026 · Codex · Crew lounge and table reactions
+- Changed: src/lounge*.js, lounge.css, main.js, exploding-kittens-ui.js and package.json. Six residents move on a live portrait board, react to music, banter and props, and join the existing table. Session only.
+- Tested: build, npm test 28/28, check:data and headless Chromium lounge and cards at 1280×800 and 360×800 with no console errors. Local asset subset.
+- Next / unfinished: Draft review only. Full town check needs models/residents/nyx.vrm. Unreal and 3D town schedules untouched.

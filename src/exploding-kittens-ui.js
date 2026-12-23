@@ -118,7 +118,8 @@ function riggedTable(kind) {
   return state
 }
 
-export function createKittensTable({ toggle }) {
+export function createKittensTable({ toggle, lounge }) {
+  let lineup = BOT_SEATS
   const root = document.createElement('div')
   root.id = 'kittens'
   root.className = 'ek'
@@ -152,12 +153,14 @@ export function createKittensTable({ toggle }) {
     toggle?.setAttribute('aria-expanded', String(open))
     document.body.classList.toggle('is-kittens', open)
     if (!open) {
+      lounge?.release()
       window.clearTimeout(timer)
       busy = false
     }
   }
 
   function openLobby() {
+    lineup = BOT_SEATS
     state = null
     selected = []
     picking = null
@@ -174,9 +177,10 @@ export function createKittensTable({ toggle }) {
     picking = null
     if (rig) state = rig
     else {
-      const seats = [{ id: 'nova-kandy', name: 'Nova Kandy', bot: false }, ...BOT_SEATS.slice(0, count)]
+      const seats = [{ id: 'nova-kandy', name: 'Nova Kandy', bot: false }, ...lineup.slice(0, count)]
       state = createGame({ players: seats, seed: Date.now() >>> 0 })
     }
+    lounge?.seat(state.players)
     banterLine = 'Cards down. Last one with whiskers wins.'
     setOpen(true)
     paint()
@@ -186,6 +190,7 @@ export function createKittensTable({ toggle }) {
   function recordEnd() {
     if (!state || state.phase !== 'over' || recorded) return
     recorded = true
+    lounge?.release(state.winner)
     const won = state.winner === 'nova-kandy'
     streak = loadStreak()
     if (won) {
@@ -557,6 +562,10 @@ export function createKittensTable({ toggle }) {
   if (demo === 'defuse') startMatch(3, riggedTable('defuse'))
 
   return {
+    deal(guests) {
+      lineup = guests
+      startMatch(guests.length)
+    },
     open: openLobby,
     close: () => setOpen(false),
     isOpen: () => !root.hidden,

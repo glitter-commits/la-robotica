@@ -20,6 +20,8 @@ import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
 import { createHomesPanel } from './homes-panel.js'
 import { createFeedPanel } from './feed-panel.js'
+import { createLounge } from './lounge.js'
+import { mountLounge } from './lounge-ui.js'
 import { createKittensTable } from './exploding-kittens-ui.js'
 import { createCameraGlide } from './hud/camera-glide.js'
 import { bindFocusChip, createWorldHooks, fillIcons } from './hud/index.js'
@@ -77,9 +79,13 @@ const feedPanel = createFeedPanel({
   world,
 })
 
-createKittensTable({
+const lounge = createLounge(residents)
+const cards = createKittensTable({
+  lounge,
   toggle: document.querySelector('#kittens-toggle'),
 })
+
+mountLounge(lounge, cards)
 
 let interiors = {
   enter: async () => false,
