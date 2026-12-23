@@ -1,0 +1,51 @@
+{
+  "about": "Web preview rooms. Keys are resident ids from lantern-lane.json, never house numbers: a room follows its resident when they move. Templates named in interiors.json keep those lofts. Other rooms are web stand-ins until Unreal has matching meshes. Large GLBs lazy-load when you look inside or walk up to the door.",
+  "rooms": {
+    "kojima": {
+      "name": "Kojima's loft",
+      "glb": "loft2-interior",
+      "size": 8.4,
+      "view": "iso"
+    },
+    "dirk": {
+      "name": "Dirk's loft",
+      "glb": "loft6-interior",
+      "size": 9.2,
+      "view": "inside"
+    },
+    "dr-house": {
+      "name": "Dr House's loft",
+      "glb": "loft16-interior",
+      "size": 9.6,
+      "view": "inside"
+    },
+    "walter-mercado": {
+      "name": "Walter's rooms",
+      "glb": "low-poly-isometric-rooms",
+      "size": 8.8,
+      "view": "iso"
+    },
+    "nova-kandy": {
+      "name": "Nova's bedroom",
+      "glb": "modern-bedroom",
+      "size": 7.6,
+      "view": "inside"
+    },
+    "gemma": {
+      "name": "Gemma's rooms",
+      "glb": "interior-isometric-type",
+      "size": 7.4,
+      "view": "iso"
+    },
+    "moira-rose": {
+      "name": "Moira's loft",
+      "glb": "cobalt-loft",
+      "size": 10.4,
+      "view": "inside"
+    }
+  },
+  "dressing": {
+    "furniture": ["tiny-living-pack", "homestuff-1"],
+    "food": ["cookie-pack"]
+  }
+}

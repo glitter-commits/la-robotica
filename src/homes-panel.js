@@ -16,6 +16,7 @@ import { makeAvatar } from './hud/avatar.js'
 import { icons } from './hud/icons.js'
 import { showPanel } from './hud/motion.js'
 import { toast } from './hud/toast.js'
+import { createInteriorPreview, roomFor } from './interiors.js'
 import { routinesFor } from './schedule.js'
 
 const BLOCKS = ['morning', 'afternoon', 'evening', 'night']
@@ -36,6 +37,11 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
   const jobById = new Map(residents.map((resident) => [resident.id, resident]))
   let inspected = null // house number being looked at
   let swapping = false
+  const previewCanvas = document.createElement('canvas')
+  previewCanvas.className = 'room-preview'
+  previewCanvas.hidden = true
+  previewCanvas.setAttribute('aria-label', 'Room preview')
+  const preview = createInteriorPreview(previewCanvas)
 
   function render() {
     const homes = getHomes()
@@ -146,7 +152,21 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
     })
     actions.append(look, swap)
 
-    detail.replaceChildren(head, nowRow, ...(day.children.length ? [day] : []), actions)
+    const room = roomFor(home.id)
+    previewCanvas.hidden = !room
+    if (room) {
+      const visit = document.createElement('button')
+      visit.type = 'button'
+      visit.className = 'ghost'
+      visit.innerHTML = `${icons.home}<span>Look inside</span>`
+      visit.addEventListener('click', () => world.enterRoom?.(home.id))
+      actions.append(visit)
+      void preview.show(home.id)
+    } else {
+      preview.clear()
+    }
+
+    detail.replaceChildren(head, nowRow, previewCanvas, ...(day.children.length ? [day] : []), actions)
   }
 
   function inspect(house) {
@@ -166,6 +186,8 @@ export function createHomesPanel({ toggle, panel, residents = [], world }) {
     else {
       inspected = null
       swapping = false
+      preview.clear()
+      previewCanvas.hidden = true
       world.release?.()
     }
   }

@@ -4,6 +4,12 @@ What has landed in LaRobotica, newest first. Dates are Australia/Perth (AWST), t
 
 ## 23 December 2026
 
+### Staged rooms, village outskirts and hangout props
+
+- The web preview lazy-loads seven resident rooms (Kojima, Dirk, Dr House, Walter, Nova, Gemma and Moira) from Homes and from the Loop doors. Furniture and cookies dress those rooms.
+- The south outskirts gain the full village buildings pack, the hand-painted shop and the medieval houses pack. Cafe and sesh tables get the meal, sandwich and cookie props.
+- CyberCity_2099_V2 was compared with the existing west-paddock city and left unchanged. The Wheatley personality sphere stays out of the public repo.
+
 ### Exploding Kittens table
 
 - The web preview gains a Cards dock button (and the K key) that opens a dark tabletop of Exploding Kittens in Nova's lounge style. Nova plays against two or three bots: Nyx, GLaDOS and Wheatley.
