@@ -27,11 +27,13 @@ import { plantGarden } from './garden.js'
 import { createInput } from './input.js'
 import { createLiveliness } from './liveliness.js'
 import { createMinimap } from './minimap.js'
+import { createStoryPlayer, paintFavour, paintFavourReply, paintHearts, paintPortrait } from './bond-hud.js'
+import { createBondSession } from './bond-session.js'
 import { greetingFor } from './life.js'
 import { createNpc } from './npc.js'
 import { createPlayer } from './player.js'
 import lines from './lines.json'
-import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, portraitSrc, residents } from './residents.js'
+import { PLAYER_ID, TALK_RADIUS, createPlaceholder, loadResidentModel, residents } from './residents.js'
 import { routinesFor } from './schedule.js'
 import { housePlot } from './lane-layout.js'
 import { createTown } from './town.js'
@@ -42,9 +44,13 @@ const clipLabel = document.querySelector('#clip')
 const clockText = document.querySelector('#clock-text')
 const clockIcon = document.querySelector('#clock-icon')
 const speechPortrait = document.querySelector('#speech-portrait')
+const speechMonogram = document.querySelector('#speech-monogram')
 const speech = document.querySelector('#speech')
+const speechKicker = document.querySelector('#speech-kicker')
 const speechWho = document.querySelector('#speech-who')
+const speechHearts = document.querySelector('#speech-hearts')
 const speechLine = document.querySelector('#speech-line')
+const favourBox = document.querySelector('#favour')
 const mapCaption = document.querySelector('#map-caption')
 const talkButton = document.querySelector('#btn-wave')
 
@@ -152,6 +158,31 @@ const lively = createLiveliness({ scene, camera, player, npcs })
 let speechId = null
 let speechIndex = 0
 
+const bonds = createBondSession()
+const nameOf = (id) => residents.find((resident) => resident.id === id)?.name ?? 'A neighbour'
+const storyPlayer = createStoryPlayer({
+  card: document.querySelector('#story'),
+  title: document.querySelector('#story-title'),
+  place: document.querySelector('#story-place'),
+  portrait: document.querySelector('#story-portrait'),
+  monogram: document.querySelector('#story-monogram'),
+  who: document.querySelector('#story-who'),
+  line: document.querySelector('#story-line'),
+  next: document.querySelector('#story-next'),
+}, {
+  scene: bonds.scene,
+  nameOf,
+  onDone() {
+    bonds.finishStory()
+  },
+})
+
+function openStory() {
+  speech.hidden = true
+  speechTimer = 0
+  storyPlayer.show()
+}
+
 const view = {
   ruby: false,
   nyx: false,
@@ -170,7 +201,9 @@ const view = {
     return player.yaw
   },
   setCycle(t) {
-    return cycle.setTime(t)
+    const info = cycle.setTime(t)
+    bonds.watchHour(info.hour)
+    return info
   },
   moveTo(x, z) {
     player.group.position.set(x, 0, z)
@@ -188,6 +221,15 @@ const view = {
     const npc = npcs.find((item) => item.resident.id === id)
     if (npc) showSpeech(npc)
     return Boolean(npc)
+  },
+  heartsOf(id) {
+    return bonds.state.hearts[id] || 0
+  },
+  storyState() {
+    return bonds.state.story
+  },
+  townDay() {
+    return bonds.state.townDay
   },
   people() {
     return npcs.map((npc) => ({
@@ -225,25 +267,46 @@ const greeted = new Set()
 let currentBlock = 'morning'
 
 function showSpeech(npc) {
-  const set = lines[npc.resident.id]
-  if (!set?.length) return
-  const greetKey = `${npc.resident.id}:${currentBlock}`
-  const greeting = greeted.has(greetKey) ? null : greetingFor(npc.resident.id, currentBlock)
-  if (greeting) {
-    greeted.add(greetKey)
-    speechIndex = -1
-  } else {
-    speechIndex = speechId === npc.resident.id ? (speechIndex + 1) % set.length : 0
-  }
-  speechId = npc.resident.id
-  speechWho.textContent = npc.resident.name
-  speechLine.textContent = greeting ?? set[speechIndex]
-  speechPortrait.src = portraitSrc(npc.resident.id)
-  speechPortrait.alt = npc.resident.name
-  speech.hidden = false
-  speechTimer = 6.5
+  if (storyPlayer.isOpen()) return
+  const id = npc.resident.id
+  const set = lines[id] ?? []
+  const result = bonds.greet(id)
   npc.wave({ x: player.group.position.x, z: player.group.position.z })
   lively.talk(npc)
+  if (result.gained && !result.storyReady) toast({ text: `${npc.resident.name} kept a heart for you.`, tone: 'ok' })
+  if (result.greeted === 2 && result.story === 'idle') {
+    toast({ text: 'One more hello, and the lane has a story for you.', icon: 'feed' })
+  }
+  if (result.storyReady) {
+    openStory()
+    return
+  }
+  const greetKey = `${id}:${currentBlock}`
+  const greeting = greeted.has(greetKey) ? null : greetingFor(id, currentBlock)
+  if (!greeted.has(greetKey)) greeted.add(greetKey)
+  let line = result.memory?.text ?? greeting ?? null
+  if (!line) {
+    if (!set.length) return
+    speechIndex = speechId === id ? (speechIndex + 1) % set.length : 0
+    line = set[speechIndex]
+  } else if (!result.memory) {
+    speechIndex = -1
+  }
+  speechId = id
+  speechKicker.hidden = !result.memory
+  speechKicker.textContent = result.memory?.source === 'callback' ? 'Remembers' : 'Remembers you'
+  speechWho.textContent = npc.resident.name
+  speechLine.textContent = line
+  paintPortrait(speechPortrait, speechMonogram, id, npc.resident.name)
+  paintHearts(speechHearts, result.hearts)
+  paintFavour(favourBox, result.favour, (favour, index) => {
+    const answered = bonds.answer(favour.id, index)
+    paintFavourReply(favourBox, answered.reply)
+    paintHearts(speechHearts, answered.hearts)
+    speechTimer = 8
+  })
+  speech.hidden = false
+  speechTimer = result.favour ? 18 : 6.5
 }
 
 // Tap (or click) a resident to hear one of their lines, from any distance.
@@ -364,6 +427,7 @@ function boot() {
   view.count = npcs.length
   status.textContent = 'The plaza is open.'
   loading.ready()
+  if (bonds.state.story === 'ready') openStory()
   void loadBodies()
 }
 
@@ -385,6 +449,7 @@ function frame(now) {
   const near = nearestNpc()
   if (control.wavePressed && near) showSpeech(near)
   const cycleInfo = cycle.update(dt)
+  bonds.watchHour(cycleInfo.hour)
   currentBlock = cycleInfo.block
   lastCycle = cycleInfo
   feedPanel.tick(cycleInfo)

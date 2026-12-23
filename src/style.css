@@ -372,7 +372,9 @@ h1 {
     padding: 18px 22px 30px 16px;
   }
 
-  #speech-portrait {
+  .speech-face,
+  #speech-portrait,
+  .monogram {
     width: 56px;
     height: 56px;
   }
@@ -426,7 +428,9 @@ h1 {
     --speech-gap: 10px;
   }
 
-  #speech-portrait {
+  .speech-face,
+  #speech-portrait,
+  .monogram {
     width: 44px;
     height: 44px;
   }
