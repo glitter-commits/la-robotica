@@ -1,0 +1,80 @@
+#lounge {
+  color-scheme: dark;
+  width: min(396px, 95vw);
+  max-width: none;
+  max-height: 94dvh;
+  box-sizing: border-box;
+  margin: auto 3vw auto auto;
+  padding: 16px;
+  color: #fff4e4;
+  background: linear-gradient(145deg, #321e43, #180e26 70%);
+  border: 1px solid #775779;
+  border-radius: 24px;
+  box-shadow: 0 18px 80px #0d071ae0;
+  font: 14px var(--ui-font);
+}
+#lounge::backdrop { background: #10071c60 }
+#lounge header, #lounge .vibe { display:flex; align-items:center; gap:10px }
+#lounge h2 { margin: 0 auto 0 0; font: bold 22px Georgia,serif }
+#lounge button {
+  color: inherit;
+  background: #412b54;
+  border: 1px solid #694f79;
+  font: 600 14px var(--ui-font);
+  border-radius: 13px;
+  cursor: pointer;
+  min-height: 42px;
+}
+#lounge button:hover { background:#59406e }
+#lounge button:focus-visible { outline:2px solid white }
+#lounge .leave { width:42px; line-height:0; border-radius:50% }
+#lounge .sound { font-size:12px; color:#94ebd3 }
+#lounge .floor, #lounge .plays {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:12px 0;
+  position:relative;
+}
+#lounge .zone {
+  box-sizing:border-box;
+  height:126px;
+  padding:10px 13px;
+  background:radial-gradient(ellipse at top right,#64415d55,transparent 80%),#24162f;
+  border:1px solid #614264;
+  border-radius:16px;
+}
+#lounge .zone:nth-child(2) { background:linear-gradient(135deg,#493069,#251936) }
+#lounge .zone:nth-child(3) { background:linear-gradient(135deg,#243955,#21172f) }
+#lounge strong { color:#f6d397 }
+#lounge small, #lounge .mood, #lounge .previous { display:block; color:#d4bfdc; font-size:12px; margin-top:3px }
+#lounge .token {
+  position:absolute;
+  width:36px;
+  height:36px;
+  min-height:0;
+  padding:0;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:2px solid transparent;
+  border-radius:50%;
+  transition: top .8s ease, left .8s ease;
+}
+#lounge .token[aria-pressed=true] { border-color:#ffd288; box-shadow:0 0 13px #fcb64969 }
+#lounge .vibe { padding:0 4px }
+#lounge .vibe small, #lounge footer small { color:#97e2d4; text-transform:uppercase; font-size:10px; letter-spacing:1.5px; margin:0 0 4px }
+#lounge .energy { margin-left:auto; font-size:12px }
+#lounge progress { display:block; width:72px; height:10px; accent-color:#efbe77; margin-top:5px }
+#lounge [data-play=deal] { color:#23162c; background:#f2cb88 }
+#lounge [data-play=deal]:hover { background:#ffdfab }
+#lounge footer { min-height:70px; border-top:1px solid #ffffff24; padding-top:12px }
+@media (max-width:480px) {
+  #lounge { margin:auto; padding:12px }
+  #lounge h2 { font-size:18px }
+  .dock:has(#lounge-toggle) { gap:4px }
+  .dock:has(#lounge-toggle) .dock-btn { padding:9px 7px; gap:4px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #lounge .token { transition:none }
+}
