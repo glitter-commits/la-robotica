@@ -11,6 +11,7 @@ const read = (name) => JSON.parse(fs.readFileSync(`src/data/${name}.json`, 'utf8
 const layout = read('town-layout')
 const lane = read('lantern-lane')
 const interiors = read('interiors')
+const webInteriors = read('web-interiors')
 const schedule = read('town-schedule')
 const autonomy = read('autonomy')
 
@@ -57,6 +58,12 @@ for (const [key, room] of Object.entries(interiors.interiors)) {
 const usedTemplates = new Set(Object.values(interiors.interiors).map((room) => room.template))
 for (const name of Object.keys(interiors.templates)) {
   if (!usedTemplates.has(name)) notes.push(`interiors.json template "${name}" is not used by any building yet`)
+}
+
+// Web rooms follow residents, never house numbers.
+for (const [id, room] of Object.entries(webInteriors.rooms ?? {})) {
+  expect(residentIds.has(id), `web-interiors.json room "${id}" is not a resident id`)
+  expect(Boolean(room?.glb && room?.name), `web-interiors.json room "${id}" needs a name and glb`)
 }
 
 // Schedule: known residents, full days, valid statuses and visits, every spot lands on a real place.

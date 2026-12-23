@@ -190,3 +190,8 @@ Android build when Ruby's ready, rigged Gemma and Alannah, more interiors, commi
 - Changed: src/exploding-kittens.js, exploding-kittens-ai.js, exploding-kittens-ui.js, exploding-kittens.css, exploding-kittens.test.js; Cards dock + K key in index.html/main.js; CHANGELOG.md
 - Tested: npm test 22/22, check:data, check-town, npm run build; Playwright 1280×800 and 360×800 entry, table, See the Future and Defuse, no console errors. Unreal not touched
 - Next / unfinished: PR waits for Ruby's go; Unreal lounge does not open this web table yet
+
+## 23/12/2026 · Cursor · Staged rooms, village outskirts, hangout props
+- Changed: 15 public GLBs in models/interiors, models/decor, models/props; src/interiors.js, hangout-props.js, web-interiors.json; Homes Look inside; credits.html. Wheatley sphere left out. cybercity-2099.glb kept.
+- Tested: npm test 24/24, check:data, check-town, npm run build; Playwright 1280×800 and 360×800 town, Moira's loft, Kittens table, no console errors or failed requests
+- Next / unfinished: PR waits for Ruby's go; Unreal still uses its own LoopInteriors meshes

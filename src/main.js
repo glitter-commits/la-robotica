@@ -13,6 +13,8 @@ import {
 import { createCycle } from './cycle.js'
 import { createPost } from './post.js'
 import { dressTown } from './decor.js'
+import { dressHangouts } from './hangout-props.js'
+import { createInteriorVisit } from './interiors.js'
 import { applyLook, dressKaykit } from './kaykit.js'
 import { createFollowCamera } from './follow-camera.js'
 import { houseOf, maybeNeighbourMove } from './homes.js'
@@ -79,6 +81,18 @@ createKittensTable({
   toggle: document.querySelector('#kittens-toggle'),
 })
 
+let interiors = {
+  enter: async () => false,
+  leave() {},
+  isOpen: () => false,
+  current: () => null,
+  nearestHouse: () => null,
+}
+world.enterRoom = (id) => interiors.enter(id)
+const enterChip = document.querySelector('#enter-chip')
+const enterLabel = document.querySelector('#enter-label')
+const enterButton = document.querySelector('#enter-room')
+
 // Progress for the loading screen (hud/loading.js listens for this).
 function reportLoad(done, total, label) {
   window.dispatchEvent(new CustomEvent('larobotica:load-progress', { detail: { done, total, label } }))
@@ -119,6 +133,17 @@ const cycle = createCycle({ ...town, renderer, camera, post })
 let decor = null
 const player = createPlayer(scene)
 applyLook(player)
+interiors = createInteriorVisit({
+  overlay: document.querySelector('#interior-visit'),
+  canvas: document.querySelector('#interior-canvas'),
+  title: document.querySelector('#interior-title'),
+  close: document.querySelector('#interior-close'),
+  status: document.querySelector('#interior-status'),
+})
+enterButton?.addEventListener('click', () => {
+  const nearHome = interiors.nearestHouse(player.group.position)
+  if (nearHome) void interiors.enter(nearHome.id)
+})
 const follow = createFollowCamera(camera)
 const glide = createCameraGlide(camera)
 bindFocusChip(glide, world)
@@ -221,6 +246,15 @@ const view = {
   },
   releaseCamera() {
     cameraHold = null
+  },
+  enterRoom(id) {
+    return interiors.enter(id)
+  },
+  leaveRoom() {
+    interiors.leave()
+  },
+  roomState() {
+    return interiors.current()
   },
   talkTo(id) {
     const npc = npcs.find((item) => item.resident.id === id)
@@ -398,6 +432,11 @@ async function loadBodies() {
       view.decorSpans = dressed.root.children.map((child) => ({ name: child.name, ...child.userData.span }))
     })
     .catch((error) => console.warn('Could not dress the town', error))
+  void dressHangouts(scene)
+    .then((root) => {
+      view.hangouts = root.children.map((child) => child.name)
+    })
+    .catch((error) => console.warn('Could not place hangout props', error))
 
   async function loadResident(npc) {
     await yieldFrame()
@@ -449,6 +488,11 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000)
   last = now
   const control = input.snapshot()
+  if (interiors.isOpen()) {
+    post.render()
+    requestAnimationFrame(frame)
+    return
+  }
   // Walking takes the camera back from Homes/Feed inspect shots.
   if (glide.active && (Math.abs(control.x) > 0.1 || Math.abs(control.z) > 0.1)) glide.release()
   const near = nearestNpc()
@@ -494,6 +538,11 @@ function frame(now) {
       .filter(Boolean)
       .join(' · ')
   }
+  const nearHome = interiors.nearestHouse(player.group.position)
+  if (enterChip) {
+    enterChip.hidden = !nearHome
+    if (nearHome && enterLabel) enterLabel.textContent = nearHome.room.name
+  }
   if (near) {
     focusRing.visible = true
     focusRing.position.x = near.x
@@ -501,7 +550,7 @@ function frame(now) {
     talkButton.textContent = 'Talk'
     mapCaption.textContent = near.resident.workplace
   } else {
-    if (speechTimer <= 0 && noteTimer <= 0) status.textContent = 'The plaza is open.'
+    if (speechTimer <= 0 && noteTimer <= 0) status.textContent = nearHome ? `${nearHome.room.name} · I to look inside` : 'The plaza is open.'
     focusRing.visible = false
     talkButton.textContent = 'Wave'
     mapCaption.textContent = 'Town'
@@ -521,6 +570,13 @@ function frame(now) {
   post.render()
   requestAnimationFrame(frame)
 }
+
+window.addEventListener('keydown', (event) => {
+  if (event.repeat || interiors.isOpen()) return
+  if (event.key.toLowerCase() !== 'i') return
+  const nearHome = interiors.nearestHouse(player.group.position)
+  if (nearHome) void interiors.enter(nearHome.id)
+})
 
 requestAnimationFrame(frame)
 boot()

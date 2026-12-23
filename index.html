@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/hud/hud.css" />
     <link rel="stylesheet" href="/src/exploding-kittens.css" />
+    <link rel="stylesheet" href="/src/interiors.css" />
   </head>
   <body>
     <div id="app"></div>
@@ -28,6 +29,20 @@
       <span id="focus-text">Looking at</span>
       <button type="button" id="focus-back">Back to Nova</button>
     </div>
+    <div id="enter-chip" class="enter-chip" hidden>
+      <span id="enter-label">A room is open</span>
+      <button type="button" id="enter-room">Look inside</button>
+    </div>
+    <section id="interior-visit" class="interior-visit" hidden aria-label="Resident room">
+      <header class="interior-bar">
+        <h2 id="interior-title">Room</h2>
+        <button type="button" id="interior-close" class="interior-close">Step outside</button>
+      </header>
+      <canvas id="interior-canvas"></canvas>
+      <footer class="interior-bar">
+        <p id="interior-status">Opening the room…</p>
+      </footer>
+    </section>
     <div class="hud">
       <header class="card title-card">
         <img id="nova-badge" src="/headshots/nova-kandy.png" alt="Nova Kandy" />
@@ -109,7 +124,7 @@
     </section>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> wave or talk · tap someone to hear them · <kbd>H</kbd> homes · <kbd>F</kbd> feed · <kbd>K</kbd> cards · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> wave or talk · tap someone to hear them · <kbd>I</kbd> look inside a home · <kbd>H</kbd> homes · <kbd>F</kbd> feed · <kbd>K</kbd> cards · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
       <p class="keys">This is a simple preview. The full game is the Unreal build.</p>
     </footer>
     <div class="touch" id="touch">

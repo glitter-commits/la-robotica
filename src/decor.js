@@ -50,6 +50,10 @@ export const DECOR = [
     collide: true,
     trimGround: true,
   },
+  // Village outskirts south of the lane, clear of the plaza, creek and Loop.
+  { id: 'village-buildings', x: -24, z: -56, rot: 0.2, size: 14, collide: true },
+  { id: 'hand-painted-shop', x: -6, z: -54, rot: 0.05, size: 7.4, collide: true },
+  { id: 'medieval-houses-pack', x: 18, z: -56, rot: -0.15, size: 11, collide: true },
 ]
 
 const loader = new GLTFLoader()

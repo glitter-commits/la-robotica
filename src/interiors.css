@@ -1,0 +1,108 @@
+.interior-visit {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #150c1f;
+  color: #f6efe4;
+}
+
+.interior-visit[hidden] {
+  display: none;
+}
+
+.interior-visit canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.interior-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(21, 12, 31, 0.92), rgba(21, 12, 31, 0.55));
+}
+
+.interior-bar h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ecc472;
+}
+
+.interior-bar p {
+  margin: 0;
+  color: rgba(246, 239, 228, 0.72);
+  font-size: 0.82rem;
+}
+
+.interior-close,
+.enter-chip button {
+  border: 1px solid rgba(236, 196, 114, 0.45);
+  border-radius: 999px;
+  background: rgba(236, 196, 114, 0.14);
+  color: #f6efe4;
+  font: 600 0.85rem ui-rounded, "Nunito", system-ui, sans-serif;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.enter-chip {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 205, 0.16);
+  background: rgba(26, 15, 38, 0.78);
+  color: #f6efe4;
+  box-shadow: 0 10px 34px rgba(8, 3, 14, 0.38);
+}
+
+.enter-chip[hidden] {
+  display: none;
+}
+
+.room-preview {
+  display: block;
+  width: 100%;
+  height: 148px;
+  margin: 8px 0 10px;
+  border-radius: 12px;
+  background: #150c1f;
+  border: 1px solid rgba(236, 196, 114, 0.28);
+}
+
+.room-preview[hidden] {
+  display: none;
+}
+
+body.is-inside .hud,
+body.is-inside .dock,
+body.is-inside .help-card,
+body.is-inside .touch,
+body.is-inside .enter-chip,
+body.is-inside .homes-panel,
+body.is-inside .feed-panel,
+body.is-inside #kittens {
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .enter-chip {
+    bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+  }
+
+  .room-preview {
+    height: 120px;
+  }
+}
