@@ -2,6 +2,13 @@
 
 What has landed in LaRobotica, newest first. Dates are Australia/Perth (AWST), the days the work joined `main` or was finished.
 
+## 23 December 2026
+
+### Exploding Kittens table
+
+- The web preview gains a Cards dock button (and the K key) that opens a dark tabletop of Exploding Kittens in Nova's lounge style. Nova plays against two or three bots: Nyx, GLaDOS and Wheatley.
+- The core deck is in: Exploding Kitten, Defuse with a chosen reinsert depth, Skip, Attack, See the Future, Shuffle, Nope, Favor, and matching cat pairs. Best win streak is kept in the browser.
+
 ## 18 December 2026
 
 ### Still in progress

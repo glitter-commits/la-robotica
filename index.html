@@ -7,6 +7,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23150c1f'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ecc472'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/hud/hud.css" />
+    <link rel="stylesheet" href="/src/exploding-kittens.css" />
   </head>
   <body>
     <div id="app"></div>
@@ -81,6 +82,7 @@
     <nav class="dock" aria-label="Panels">
       <button type="button" id="feed-toggle" class="dock-btn feed-toggle" aria-controls="feed-panel" aria-expanded="false"><span class="dock-icon" data-icon="feed"></span><span class="dock-label">Feed</span><kbd>F</kbd><span class="badge" hidden>0</span></button>
       <button type="button" id="homes-toggle" class="dock-btn homes-toggle" aria-controls="homes-panel" aria-expanded="false"><span class="dock-icon" data-icon="home"></span><span class="dock-label">Homes</span><kbd>H</kbd></button>
+      <button type="button" id="kittens-toggle" class="dock-btn kittens-toggle" aria-controls="kittens" aria-expanded="false"><span class="dock-icon" data-icon="cards"></span><span class="dock-label">Cards</span><kbd>K</kbd></button>
     </nav>
     <section id="homes-panel" class="card homes-panel" hidden aria-label="Lantern Lane homes">
       <header class="homes-head">
@@ -107,7 +109,7 @@
     </section>
     <footer class="card help-card">
       <p><span id="clip">…</span></p>
-      <p class="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> wave or talk · tap someone to hear them · <kbd>H</kbd> homes · <kbd>F</kbd> feed · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
+      <p class="keys"><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>E</kbd> wave or talk · tap someone to hear them · <kbd>H</kbd> homes · <kbd>F</kbd> feed · <kbd>K</kbd> cards · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></p>
       <p class="keys">This is a simple preview. The full game is the Unreal build.</p>
     </footer>
     <div class="touch" id="touch">

@@ -400,7 +400,7 @@ kbd {
   box-shadow: 0 2px 10px rgba(236, 196, 114, 0.5);
 }
 
-/* Dock: Feed and Homes buttons, bottom right. */
+/* Dock: Feed, Homes and Cards buttons, bottom right. */
 .dock {
   position: fixed;
   z-index: 3;
@@ -1275,6 +1275,20 @@ button.toast {
 
 /* Phones and touch. */
 @media (max-width: 480px) {
+  .dock {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .dock-btn,
+  .homes-toggle.dock-btn,
+  .feed-toggle.dock-btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
   .title-card {
     padding: 6px 12px 6px 6px;
   }
@@ -1338,6 +1352,17 @@ button.toast {
 @media (max-width: 760px) {
   .help-card {
     max-width: calc(100vw - 230px);
+  }
+}
+
+@media (max-width: 480px) {
+  .help-card {
+    max-width: calc(100vw - 24px);
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .arrivals {
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
   }
 }
 
